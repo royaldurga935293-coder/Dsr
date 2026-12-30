@@ -65,8 +65,13 @@
   .dash-cal-btn { background: #1f497d; color: #fff; border: none; border-radius: 6px; padding: 8px 8px; font-size: 12px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
   .dash-clr-btn { background: #e2e8f0; color: #1e293b; border: none; border-radius: 6px; padding: 8px 7px; font-size: 11px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
   .dash-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .btn-rep-photo { width: 100%; background: #1f497d; color: #fff; border: none; border-radius: 7px; padding: 10px 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
-  .btn-wa-sum { width: 100%; background: #25D366; color: #fff; border: none; border-radius: 7px; padding: 10px 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .dash-btn-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .btn-rep-photo { width: 100%; background: #1f497d; color: #fff; border: none; border-radius: 7px; padding: 10px 6px; font-size: 11px; font-weight: bold; cursor: pointer; }
+  .btn-wa-sum { width: 100%; background: #25D366; color: #fff; border: none; border-radius: 7px; padding: 10px 6px; font-size: 11px; font-weight: bold; cursor: pointer; }
+  .btn-party-wa { width: 100%; background: #0f766e; color: #fff; border: none; border-radius: 7px; padding: 10px 6px; font-size: 11px; font-weight: bold; cursor: pointer; }
+
+  .chk-row { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: bold; color: #334155; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 8px; cursor: pointer; }
+  .chk-row input { width: auto; margin: 0; }
 
   .party-row { padding: 8px 0; border-bottom: 1px solid #f1f5f9; }
   .party-row:last-child { border-bottom: none; }
@@ -98,6 +103,8 @@
   .filter-inp { padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; width: 145px; }
   .item { border-bottom: 1px solid #e2e8f0; padding: 9px 2px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .item:last-child { border-bottom: none; }
+  .item-click { cursor: pointer; }
+  .item-click:hover { background: #f8fafc; }
   .grp-tag { display: inline-block; background: #e6fffa; color: #0f766e; border: 1px solid #99f6e4; border-radius: 4px; padding: 1px 6px; font-size: 10px; font-weight: bold; margin-top: 2px; margin-right: 4px; }
   .do-tag { display: inline-block; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 4px; padding: 1px 6px; font-size: 10px; font-weight: bold; margin-top: 2px; }
   .st-toggle-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; border-radius: 4px; padding: 3px 8px; font-size: 11px; font-weight: bold; cursor: pointer; }
@@ -134,6 +141,8 @@
   .slip-cfg-box input { width: 100%; padding: 7px; border: 1px solid #94a3b8; border-radius: 6px; font-size: 13px; font-weight: bold; margin-bottom: 6px; }
   .slip-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .slip-btns button { padding: 10px; border: none; border-radius: 7px; font-weight: bold; font-size: 12px; cursor: pointer; color: #fff; }
+  .do-detail-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 9px 10px; margin-bottom: 10px; font-size: 12px; color: #0f172a; line-height: 1.5; }
+  .do-detail-box b { color: #1e3a8a; }
 </style>
 </head>
 <body>
@@ -143,9 +152,9 @@
     <small id="syncMeta">PAVATI & D.O. ENTRY • MALEGAON</small>
   </div>
   <div class="hdr-btns">
-    <button class="install-btn" id="hdrInstallBtn" onclick="triggerInstallApp()">📲 INSTALL</button>
-    <button class="sync-btn" onclick="pullFromCloud(false)">🔄 SYNC</button>
-    <button class="gear-btn" onclick="toggleSettings()">⚙️ URL</button>
+    <button type="button" class="install-btn" id="hdrInstallBtn" onclick="triggerInstallApp()">📲 INSTALL</button>
+    <button type="button" class="sync-btn" onclick="pullFromCloud(false)">🔄 SYNC</button>
+    <button type="button" class="gear-btn" onclick="toggleSettings()">⚙️ URL</button>
   </div>
 </div>
 
@@ -164,7 +173,7 @@
   <div class="settings-box" id="settingsBox">
     <label style="font-size:12px;font-weight:bold;">Google Apps Script Web App URL:</label>
     <input type="text" id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
-    <button class="btn-url" onclick="saveApiUrl()">Save URL</button>
+    <button type="button" class="btn-url" onclick="saveApiUrl()">Save URL</button>
   </div>
 
   <!-- TAB 1: ENTRY VIEW -->
@@ -180,7 +189,7 @@
         <div class="field">
           <label>Date (Calendar 📅)</label>
           <div class="input-group">
-            <input type="text" id="v_date" readonly class="picker-input" onclick="openCalendarPopup('entry')">
+            <input type="text" id="v_date" readonly inputmode="none" class="picker-input" onpointerdown="event.preventDefault(); openCalendarPopup('entry');" onclick="openCalendarPopup('entry')">
             <button type="button" class="mini-btn" onclick="openCalendarPopup('entry')">📅</button>
           </div>
         </div>
@@ -193,7 +202,7 @@
       <div class="field">
         <label>Party Name (Tap for List)</label>
         <div class="input-group">
-          <input type="text" id="party" readonly class="picker-input" placeholder="Tap for Party List" onclick="openSearchPopup('party')">
+          <input type="text" id="party" readonly inputmode="none" class="picker-input" placeholder="Tap for Party List" onpointerdown="event.preventDefault(); openSearchPopup('party');" onclick="openSearchPopup('party')">
           <button type="button" class="mini-btn" onclick="openSearchPopup('party')">🔍</button>
         </div>
       </div>
@@ -202,14 +211,14 @@
         <div class="field">
           <label>Token No (Tap for List)</label>
           <div class="input-group">
-            <input type="text" id="token" readonly class="picker-input" placeholder="Tap for Token" onclick="openSearchPopup('token')">
+            <input type="text" id="token" readonly inputmode="none" class="picker-input" placeholder="Tap for Token" onpointerdown="event.preventDefault(); openSearchPopup('token');" onclick="openSearchPopup('token')">
             <button type="button" class="mini-btn" onclick="openSearchPopup('token')">🔍</button>
           </div>
         </div>
         <div class="field">
           <label>Quality (Tap for List)</label>
           <div class="input-group">
-            <input type="text" id="quality" readonly class="picker-input" placeholder="Tap for Quality" onclick="openSearchPopup('quality')">
+            <input type="text" id="quality" readonly inputmode="none" class="picker-input" placeholder="Tap for Quality" onpointerdown="event.preventDefault(); openSearchPopup('quality');" onclick="openSearchPopup('quality')">
             <button type="button" class="mini-btn" onclick="openSearchPopup('quality')">🔍</button>
           </div>
         </div>
@@ -235,7 +244,7 @@
           <label id="thanOrTempoLabel">Than</label>
           <div class="input-group">
             <input type="text" id="than" placeholder="e.g. 80" onkeydown="handleThanEnter(event)">
-            <button type="button" class="mini-btn" id="tempoPopBtn" style="display:none;" onclick="openSearchPopup('tempo')">🔍</button>
+            <button type="button" class="mini-btn" id="tempoPopBtn" style="display:none;" onpointerdown="event.preventDefault(); openSearchPopup('tempo');" onclick="openSearchPopup('tempo')">🔍</button>
           </div>
         </div>
       </div>
@@ -245,7 +254,7 @@
         <div class="field">
           <label>Press Name (Tap for List)</label>
           <div class="input-group">
-            <input type="text" id="press_name" readonly class="picker-input" placeholder="Tap for Press" onclick="openSearchPopup('press')">
+            <input type="text" id="press_name" readonly inputmode="none" class="picker-input" placeholder="Tap for Press" onpointerdown="event.preventDefault(); openSearchPopup('press');" onclick="openSearchPopup('press')">
             <button type="button" class="mini-btn" onclick="openSearchPopup('press')">🔍</button>
           </div>
         </div>
@@ -313,7 +322,7 @@
           <option value="ALL">ALL PARTIES</option>
         </select>
         <div class="dash-cal-group">
-          <input type="text" id="dashDateFilter" readonly placeholder="ALL DATES" onclick="openCalendarPopup('dash')">
+          <input type="text" id="dashDateFilter" readonly inputmode="none" placeholder="ALL DATES" onpointerdown="event.preventDefault(); openCalendarPopup('dash');" onclick="openCalendarPopup('dash')">
           <button type="button" class="dash-cal-btn" onclick="openCalendarPopup('dash')">📅</button>
           <button type="button" class="dash-clr-btn" onclick="clearDashDate()">✕</button>
         </div>
@@ -376,12 +385,24 @@
         </select>
       </div>
       <div class="dash-filters">
+        <div class="dash-cal-group">
+          <input type="text" id="doDateFilter" readonly inputmode="none" placeholder="ALL DATES" onpointerdown="event.preventDefault(); openCalendarPopup('do');" onclick="openCalendarPopup('do')">
+          <button type="button" class="dash-cal-btn" onclick="openCalendarPopup('do')">📅</button>
+          <button type="button" class="dash-clr-btn" onclick="clearDoDate()">✕</button>
+        </div>
+        <label class="chk-row">
+          <input type="checkbox" id="doShowOldOk" onchange="renderDoReportTab()">
+          <span>Show Old OK</span>
+        </label>
+      </div>
+      <div class="dash-filters">
         <input type="text" id="doSearchInp" placeholder="Search DO / Party / Token / Press..." oninput="renderDoReportTab()" style="grid-column: 1 / -1;">
       </div>
       <div id="doTabSummary" style="font-size:12px;font-weight:bold;color:#1f497d;margin-bottom:8px;">Showing: 0 DO • Total: 0 • OK: 0 • Pending: 0</div>
-      <div class="dash-btn-row">
-        <button type="button" class="btn-rep-photo" style="background:#0369a1;" onclick="openDoReportPhoto()">🖼️ DO REPORT PHOTO</button>
-        <button type="button" class="btn-wa-sum" onclick="sendDoReportWhatsApp()">💬 DO WA REPORT</button>
+      <div class="dash-btn-row-3">
+        <button type="button" class="btn-rep-photo" style="background:#0369a1;" onclick="openDoReportPhoto()">🖼️ DO PHOTO</button>
+        <button type="button" class="btn-wa-sum" onclick="sendDoReportWhatsApp()">💬 DO WA</button>
+        <button type="button" class="btn-party-wa" onclick="sendPartyWiseDoWhatsApp()">👥 PARTY WA</button>
       </div>
     </div>
 
@@ -395,7 +416,15 @@
 
     <div class="dash-box">
       <div class="dash-box-head">
-        <h3>DO Entries (Tap to View Token & Set OK / Pending)</h3>
+        <h3>Party-Wise DO Report (Tap to Filter)</h3>
+        <small style="color:#64748b;font-weight:bold;">Pending First</small>
+      </div>
+      <div id="doPartySummaryList"><div style="color:#64748b;font-size:12px;">Koi Party data nahi hai.</div></div>
+    </div>
+
+    <div class="dash-box">
+      <div class="dash-box-head">
+        <h3>DO Entries (Tap Status for Token & Update)</h3>
         <small style="color:#64748b;font-weight:bold;">Partial Allowed</small>
       </div>
       <div id="doReportList"><div style="color:#64748b;font-size:12px;">Koi DO entry nahi hai.</div></div>
@@ -410,8 +439,7 @@
       <h3 id="doStatusModalTitle">DO Report Status</h3>
       <button type="button" class="close-x" onclick="closeModal('doStatusModal')">✕</button>
     </div>
-    <div id="doStatusTokenBadge" style="background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:7px;padding:8px 10px;font-size:13px;font-weight:bold;margin-bottom:8px;"></div>
-    <div id="doStatusInfoText" style="font-size:12px;font-weight:bold;color:#334155;margin-bottom:10px;"></div>
+    <div class="do-detail-box" id="doStatusDetailsBox"></div>
     <div class="slip-cfg-box">
       <label>Kitni Bales OK ho gayi hain? (0 se Total Bales ke beech):</label>
       <input type="number" id="doOkBalesInput" min="0" inputmode="numeric" oninput="previewDoSplit()">
@@ -551,6 +579,13 @@ function formatDoPhotoStatusLabel(sp) {
   return `${sp.ok} OK / ${sp.pending} P`;
 }
 
+function shouldHideOkDoNextDay(r, showOldOk) {
+  if (showOldOk) return false;
+  const sp = getDoSplit(r);
+  if (sp.pending > 0 || sp.total <= 0) return false;
+  return String(r.v_date || "").trim() !== todayStr();
+}
+
 function setEntryMode(mode) {
   entryMode = mode === "DO" ? "DO" : "PAVATI";
   const isDo = entryMode === "DO";
@@ -565,15 +600,19 @@ function setEntryMode(mode) {
 
   if (isDo) {
     thanInp.readOnly = true;
+    thanInp.setAttribute("inputmode", "none");
     thanInp.classList.add("picker-input");
     thanInp.placeholder = "Tap for Tempo List";
-    thanInp.onclick = function () { openSearchPopup("tempo"); };
-    thanInp.onkeydown = null;
+    thanInp.onpointerdown = function (e) { e.preventDefault(); openSearchPopup("tempo"); };
+    thanInp.onclick = function (e) { e.preventDefault(); openSearchPopup("tempo"); };
+    thanInp.onkeydown = function (e) { e.preventDefault(); };
     tempoBtn.style.display = "inline-block";
   } else {
     thanInp.readOnly = false;
+    thanInp.removeAttribute("inputmode");
     thanInp.classList.remove("picker-input");
     thanInp.placeholder = "e.g. 80";
+    thanInp.onpointerdown = null;
     thanInp.onclick = null;
     thanInp.onkeydown = function (e) { handleThanEnter(e); };
     tempoBtn.style.display = "none";
@@ -671,7 +710,7 @@ function daysPendingCount(dmy) {
   const dt = parseDmyDate(dmy);
   if (!dt) return 0;
   const now = new Date();
-  const todayMidnight = new Date(now.getFullYear(), now.month(), now.getDate());
+  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const diff = Math.floor((todayMidnight - dt) / (1000 * 60 * 60 * 24));
   return diff > 0 ? diff : 0;
 }
@@ -742,18 +781,14 @@ function savePartyGroupName(partyName, groupName) {
   const g = String(groupName || "").trim();
   if (!p) return;
   const map = getPartyGroupMap();
-  if (g) {
-    map[p] = g;
-  } else {
-    delete map[p];
-  }
+  if (g) map[p] = g;
+  else delete map[p];
   localStorage.setItem(STORAGE_PARTY_GRP_KEY, JSON.stringify(map));
 }
 
 function getPressList() {
   try {
-    const arr = JSON.parse(localStorage.getItem(STORAGE_PRESS_KEY) || "[]");
-    return cleanStrList(arr);
+    return cleanStrList(JSON.parse(localStorage.getItem(STORAGE_PRESS_KEY) || "[]"));
   } catch (e) {
     return [];
   }
@@ -771,8 +806,7 @@ function rememberPressName(pressName) {
 
 function getTempoList() {
   try {
-    const arr = JSON.parse(localStorage.getItem(STORAGE_TEMPO_KEY) || "[]");
-    return cleanStrList(arr);
+    return cleanStrList(JSON.parse(localStorage.getItem(STORAGE_TEMPO_KEY) || "[]"));
   } catch (e) {
     return [];
   }
@@ -794,9 +828,7 @@ function cleanStrList(arr) {
   for (const item of arr) {
     if (item === null || item === undefined) continue;
     const s = String(item).trim();
-    if (s && !out.includes(s)) {
-      out.push(s);
-    }
+    if (s && !out.includes(s)) out.push(s);
   }
   return out;
 }
@@ -813,9 +845,7 @@ function getMasterCache() {
   const cleanPhones = {};
   for (const [k, v] of Object.entries(phonesObj)) {
     const ks = String(k || "").trim();
-    if (ks && v !== null && v !== undefined) {
-      cleanPhones[ks] = String(v).trim();
-    }
+    if (ks && v !== null && v !== undefined) cleanPhones[ks] = String(v).trim();
   }
   return {
     parties: cleanStrList(raw.parties),
@@ -828,28 +858,17 @@ function getMasterCache() {
 function mergeMasterToCache(masterObj) {
   const cache = getMasterCache();
   const src = (masterObj && typeof masterObj === "object") ? masterObj : {};
-
-  cleanStrList(src.parties).forEach(p => {
-    if (!cache.parties.includes(p)) cache.parties.push(p);
-  });
-  cleanStrList(src.tokens).forEach(t => {
-    if (!cache.tokens.includes(t)) cache.tokens.push(t);
-  });
-  cleanStrList(src.qualities).forEach(q => {
-    if (!cache.qualities.includes(q)) cache.qualities.push(q);
-  });
+  cleanStrList(src.parties).forEach(p => { if (!cache.parties.includes(p)) cache.parties.push(p); });
+  cleanStrList(src.tokens).forEach(t => { if (!cache.tokens.includes(t)) cache.tokens.push(t); });
+  cleanStrList(src.qualities).forEach(q => { if (!cache.qualities.includes(q)) cache.qualities.push(q); });
   cleanStrList(src.presses).forEach(pr => rememberPressName(pr));
   cleanStrList(src.tempos).forEach(tm => rememberTempoName(tm));
-
   if (src.phones && typeof src.phones === "object") {
     for (const [k, v] of Object.entries(src.phones)) {
       const ks = String(k || "").trim();
-      if (ks && v !== null && v !== undefined) {
-        cache.phones[ks] = String(v).trim();
-      }
+      if (ks && v !== null && v !== undefined) cache.phones[ks] = String(v).trim();
     }
   }
-
   localStorage.setItem(STORAGE_MASTER_KEY, JSON.stringify(cache));
 }
 
@@ -936,9 +955,7 @@ function recordKey(r) {
 function mergeCloudWithLocal(cloudRecords) {
   const localRecs = getStoredRecords();
   const cloudArr = Array.isArray(cloudRecords) ? cloudRecords.slice().reverse() : [];
-  if (!cloudArr.length && localRecs.length) {
-    return localRecs;
-  }
+  if (!cloudArr.length && localRecs.length) return localRecs;
 
   const localByKey = new Map();
   for (const lr of localRecs) {
@@ -954,28 +971,18 @@ function mergeCloudWithLocal(cloudRecords) {
     const k = recordKey(cr);
     const prev = k ? localByKey.get(k) : null;
     const item = Object.assign({}, prev || {}, cr);
-
     if (!item.entry_type && prev && prev.entry_type) item.entry_type = prev.entry_type;
     if (!item.press_name && prev && prev.press_name) item.press_name = prev.press_name;
-    if ((item.ok_bales === undefined || item.ok_bales === null || item.ok_bales === "") && prev && prev.ok_bales !== undefined) {
-      item.ok_bales = prev.ok_bales;
-    }
-    if ((item.pending_bales === undefined || item.pending_bales === null || item.pending_bales === "") && prev && prev.pending_bales !== undefined) {
-      item.pending_bales = prev.pending_bales;
-    }
-    if (!item.report_status && prev && prev.report_status) {
-      item.report_status = prev.report_status;
-    }
-
+    if ((item.ok_bales === undefined || item.ok_bales === null || item.ok_bales === "") && prev && prev.ok_bales !== undefined) item.ok_bales = prev.ok_bales;
+    if ((item.pending_bales === undefined || item.pending_bales === null || item.pending_bales === "") && prev && prev.pending_bales !== undefined) item.pending_bales = prev.pending_bales;
+    if (!item.report_status && prev && prev.report_status) item.report_status = prev.report_status;
     if (k) seenKeys.add(k);
     merged.push(item);
   }
 
   for (const lr of localRecs) {
     const k = recordKey(lr);
-    if (!k || !seenKeys.has(k)) {
-      merged.push(lr);
-    }
+    if (!k || !seenKeys.has(k)) merged.push(lr);
   }
 
   return merged.slice(0, 300);
@@ -985,33 +992,21 @@ function isDuplicatePno(pnoVal, recordsArr) {
   const target = String(pnoVal || "").trim().toLowerCase();
   if (!target) return false;
   const list = Array.isArray(recordsArr) ? recordsArr : getStoredRecords();
-  return list.some(r => {
-    if (!r) return false;
-    const sameNo = String(r.p_no || "").trim().toLowerCase() === target;
-    const recType = String(r.entry_type || "PAVATI").toUpperCase();
-    return sameNo && recType === entryMode;
-  });
+  return list.some(r => r && String(r.p_no || "").trim().toLowerCase() === target && String(r.entry_type || "PAVATI").toUpperCase() === entryMode);
 }
 
 function applyNextSerialPno(recordsArr) {
   const list = Array.isArray(recordsArr) ? recordsArr : getStoredRecords();
   let maxNo = 0;
   for (const r of list) {
-    if (!r) continue;
-    const recType = String(r.entry_type || "PAVATI").toUpperCase();
-    if (recType !== entryMode) continue;
+    if (!r || String(r.entry_type || "PAVATI").toUpperCase() !== entryMode) continue;
     const raw = String(r.p_no || "").trim();
     if (/^\d+$/.test(raw)) {
       const n = parseInt(raw, 10);
       if (n > maxNo) maxNo = n;
     }
   }
-  const pnoEl = document.getElementById("p_no");
-  if (maxNo > 0) {
-    pnoEl.value = String(maxNo + 1);
-  } else {
-    pnoEl.value = "1";
-  }
+  document.getElementById("p_no").value = maxNo > 0 ? String(maxNo + 1) : "1";
 }
 
 async function pullFromCloud(silent = true) {
@@ -1027,16 +1022,11 @@ async function pullFromCloud(silent = true) {
   try {
     if (!silent) setStatus("Master List aur Data sync ho raha hai...", "#fff3cd");
     await flushPendingQueue(apiUrl);
-
     const fetchUrl = apiUrl + (apiUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
     const res = await fetch(fetchUrl, { method: "GET", cache: "no-store" });
     const rawText = await res.text();
     let data = null;
-    try {
-      data = JSON.parse(rawText);
-    } catch (e) {
-      throw new Error("Server se sahi JSON nahi mila (Apps Script Access 'Anyone' check karein)");
-    }
+    try { data = JSON.parse(rawText); } catch (e) { throw new Error("Server se sahi JSON nahi mila"); }
 
     if (data && data.status === "ok") {
       if (data.master) mergeMasterToCache(data.master);
@@ -1054,9 +1044,7 @@ async function pullFromCloud(silent = true) {
       const qCount = getPendingQueue().length;
       document.getElementById("syncMeta").textContent =
         `P:${mCache.parties.length} • T:${mCache.tokens.length} • Q:${mCache.qualities.length} • Tempo:${tCount} • ${mergedRecs.length} Rows` + (qCount ? ` • ${qCount} Pending` : "");
-      if (!silent) {
-        setStatus(`Synced! Party:${mCache.parties.length}, Token:${mCache.tokens.length}, Quality:${mCache.qualities.length}, Tempo:${tCount}`, "#d4edda");
-      }
+      if (!silent) setStatus(`Synced! Data: ${mergedRecs.length} rows`, "#d4edda");
     } else {
       throw new Error((data && data.message) || "Cloud sync failed");
     }
@@ -1069,12 +1057,13 @@ function openDoStatusModalByRecord(target) {
   if (!target) return;
   activeDoEditItem = target;
   const split = getDoSplit(target);
-  const tokenName = String(target.token || "").trim() || "-";
 
-  document.getElementById("doStatusModalTitle").textContent = `DO-${target.p_no || "-"} • ${target.party}`;
-  document.getElementById("doStatusTokenBadge").textContent = `Token No.: ${tokenName}`;
-  document.getElementById("doStatusInfoText").textContent =
-    `Total DO Bales: ${split.total} | Bales: ${target.bale_no || "-"} | Press: ${target.press_name || "-"}`;
+  document.getElementById("doStatusModalTitle").textContent = `DO-${target.p_no || "-"}  |  ${target.v_date || "-"}`;
+  document.getElementById("doStatusDetailsBox").innerHTML =
+    `<b>Party Name :</b> ${escapeHtml(target.party || "-")}<br>` +
+    `<b>Token No.  :</b> ${escapeHtml(target.token || "-")}<br>` +
+    `<b>Press Name :</b> ${escapeHtml(target.press_name || "-")}<br>` +
+    `<span style="color:#475569;">Tempo: ${escapeHtml(target.than || "-")} • Total: ${split.total} Bales • ${escapeHtml(target.bale_no || "-")}</span>`;
 
   const inp = document.getElementById("doOkBalesInput");
   inp.max = String(split.total);
@@ -1084,27 +1073,18 @@ function openDoStatusModalByRecord(target) {
   document.getElementById("doStatusModal").style.display = "flex";
 }
 
-function openDoStatusModal(idx) {
-  openDoStatusModalByRecord(visibleDoRecords[idx]);
-}
-
-function openRecentDoStatusModal(idx) {
-  openDoStatusModalByRecord(recentDoList[idx]);
-}
+function openDoStatusModal(idx) { openDoStatusModalByRecord(visibleDoRecords[idx]); }
+function openRecentDoStatusModal(idx) { openDoStatusModalByRecord(recentDoList[idx]); }
 
 function previewDoSplit() {
   if (!activeDoEditItem) return;
   const total = Math.max(0, parseInt(activeDoEditItem.bales, 10) || 0);
   let ok = parseInt(document.getElementById("doOkBalesInput").value, 10);
   if (isNaN(ok) || ok < 0) ok = 0;
-  if (ok > total) {
-    ok = total;
-    document.getElementById("doOkBalesInput").value = String(total);
-  }
+  if (ok > total) { ok = total; document.getElementById("doOkBalesInput").value = String(total); }
   const pending = total - ok;
   const st = total > 0 && ok >= total ? "OK" : (ok > 0 ? "PARTIAL" : "PENDING");
-  document.getElementById("doSplitPreview").textContent =
-    `Status: ${st}  →  OK Bales: ${ok}  |  Pending Bales: ${pending}`;
+  document.getElementById("doSplitPreview").textContent = `Status: ${st}  →  OK Bales: ${ok}  |  Pending Bales: ${pending}`;
 }
 
 function setAllDoOk() {
@@ -1132,10 +1112,7 @@ async function saveDoSplitStatus() {
   for (const r of all) {
     if (!r) continue;
     const sameId = activeDoEditItem.sync_id && r.sync_id && r.sync_id === activeDoEditItem.sync_id;
-    const sameDoc = !activeDoEditItem.sync_id &&
-      isDoRecord(r) &&
-      String(r.p_no || "") === String(activeDoEditItem.p_no || "") &&
-      String(r.party || "") === String(activeDoEditItem.party || "");
+    const sameDoc = !activeDoEditItem.sync_id && isDoRecord(r) && String(r.p_no || "") === String(activeDoEditItem.p_no || "") && String(r.party || "") === String(activeDoEditItem.party || "");
     if (sameId || sameDoc) {
       r.ok_bales = ok;
       r.pending_bales = pending;
@@ -1175,18 +1152,36 @@ function populateDoPressDropdown() {
   const sel = document.getElementById("doPressFilter");
   if (!sel) return;
   const cur = sel.value || "ALL";
-  const allDo = getAllDoRows();
-  const presses = Array.from(new Set(allDo.map(r => String(r.press_name || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
+  const presses = Array.from(new Set(getAllDoRows().map(r => String(r.press_name || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
   sel.innerHTML = `<option value="ALL">ALL PRESS (${presses.length})</option>` +
     presses.map(pr => `<option value="${escapeHtml(pr)}">${escapeHtml(pr)}</option>`).join("");
   if (presses.includes(cur)) sel.value = cur;
 }
 
+function clearDoDate() {
+  document.getElementById("doDateFilter").value = "";
+  renderDoReportTab();
+}
+
+function filterDoByParty(ptyName) {
+  document.getElementById("doSearchInp").value = ptyName || "";
+  renderDoReportTab();
+}
+
 function getPriorityScore(r) {
   const sp = getDoSplit(r);
   if (sp.pending <= 0) return -1000;
-  const days = daysPendingCount(r.v_date);
-  return (days * 100) + sp.pending;
+  return (daysPendingCount(r.v_date) * 100) + sp.pending;
+}
+
+function getBaseActiveDoRows() {
+  const dtFilter = document.getElementById("doDateFilter") ? document.getElementById("doDateFilter").value.trim() : "";
+  const showOldOk = document.getElementById("doShowOldOk") ? document.getElementById("doShowOldOk").checked : false;
+  return getAllDoRows().filter(r => {
+    if (dtFilter && String(r.v_date || "").trim() !== dtFilter) return false;
+    if (shouldHideOkDoNextDay(r, showOldOk)) return false;
+    return true;
+  });
 }
 
 function getFilteredDoRows() {
@@ -1194,7 +1189,7 @@ function getFilteredDoRows() {
   const pressFilter = document.getElementById("doPressFilter") ? document.getElementById("doPressFilter").value : "ALL";
   const q = document.getElementById("doSearchInp") ? document.getElementById("doSearchInp").value.trim().toLowerCase() : "";
 
-  const filtered = getAllDoRows().filter(r => {
+  const filtered = getBaseActiveDoRows().filter(r => {
     const sp = getDoSplit(r);
     const pr = String(r.press_name || "").trim();
     if (stFilter === "PENDING" && sp.pending <= 0) return false;
@@ -1211,22 +1206,46 @@ function getFilteredDoRows() {
   return filtered.sort((a, b) => getPriorityScore(b) - getPriorityScore(a));
 }
 
+function getDoSmartLabel() {
+  const st = document.getElementById("doStatusFilter") ? document.getElementById("doStatusFilter").value : "ALL";
+  const pr = document.getElementById("doPressFilter") ? document.getElementById("doPressFilter").value : "ALL";
+  const dt = document.getElementById("doDateFilter") ? document.getElementById("doDateFilter").value.trim() : "";
+  const parts = [`DO ${st}`];
+  if (dt) parts.push(dt);
+  if (pr !== "ALL") parts.push(pr);
+  return parts.join(" | ");
+}
+
 function renderDoReportTab() {
-  const allDo = getAllDoRows();
+  const baseDo = getBaseActiveDoRows();
   visibleDoRecords = getFilteredDoRows();
 
   let allTotalB = 0, allOkB = 0, allPendB = 0;
-  for (const r of allDo) {
+  const pressStats = {};
+  const partyStats = {};
+  for (const r of baseDo) {
     const sp = getDoSplit(r);
     allTotalB += sp.total;
     allOkB += sp.ok;
     allPendB += sp.pending;
+
+    const pr = String(r.press_name || "No Press").trim();
+    if (!pressStats[pr]) pressStats[pr] = { totalB: 0, okB: 0, pendB: 0 };
+    pressStats[pr].totalB += sp.total;
+    pressStats[pr].okB += sp.ok;
+    pressStats[pr].pendB += sp.pending;
+
+    const pty = String(r.party || "No Party").trim();
+    if (!partyStats[pty]) partyStats[pty] = { totalB: 0, okB: 0, pendB: 0 };
+    partyStats[pty].totalB += sp.total;
+    partyStats[pty].okB += sp.ok;
+    partyStats[pty].pendB += sp.pending;
   }
 
   document.getElementById("doKpiTotal").textContent = allTotalB;
   document.getElementById("doKpiPending").textContent = allPendB;
   document.getElementById("doKpiOk").textContent = allOkB;
-  document.getElementById("doTabBadge").textContent = `${allDo.length} DO`;
+  document.getElementById("doTabBadge").textContent = `${baseDo.length} DO`;
 
   let visTotalB = 0, visOkB = 0, visPendB = 0;
   for (const r of visibleDoRecords) {
@@ -1238,33 +1257,31 @@ function renderDoReportTab() {
   document.getElementById("doTabSummary").textContent =
     `Showing: ${visibleDoRecords.length} DO • Total: ${visTotalB} • OK: ${visOkB} • Pending: ${visPendB}`;
 
-  const pressStats = {};
-  for (const r of allDo) {
-    const pr = String(r.press_name || "No Press").trim();
-    const sp = getDoSplit(r);
-    if (!pressStats[pr]) pressStats[pr] = { totalB: 0, okB: 0, pendB: 0 };
-    pressStats[pr].totalB += sp.total;
-    pressStats[pr].okB += sp.ok;
-    pressStats[pr].pendB += sp.pending;
-  }
   const pressEntries = Object.entries(pressStats).sort((a, b) => b[1].pendB - a[1].pendB || b[1].totalB - a[1].totalB);
   const pBox = document.getElementById("doPressSummaryList");
-  if (!pressEntries.length) {
-    pBox.innerHTML = `<div style="color:#64748b;font-size:12px;">Koi Press data nahi hai.</div>`;
-  } else {
-    pBox.innerHTML = pressEntries.map(([prName, stObj]) => `
-      <div class="item">
-        <div>
-          <b>${escapeHtml(prName)}</b><br>
-          <small style="color:#64748b;">Total: ${stObj.totalB} Bales</small>
-        </div>
-        <div style="text-align:right;font-size:11px;font-weight:bold;">
-          <span style="color:#b45309;">Pending: ${stObj.pendB}</span> •
-          <span style="color:#15803d;">OK: ${stObj.okB}</span>
-        </div>
-      </div>
-    `).join("");
-  }
+  pBox.innerHTML = pressEntries.length
+    ? pressEntries.map(([prName, stObj]) => `
+        <div class="item">
+          <div><b>${escapeHtml(prName)}</b><br><small style="color:#64748b;">Total: ${stObj.totalB} Bales</small></div>
+          <div style="text-align:right;font-size:11px;font-weight:bold;">
+            <span style="color:#b45309;">Pending: ${stObj.pendB}</span> •
+            <span style="color:#15803d;">OK: ${stObj.okB}</span>
+          </div>
+        </div>`).join("")
+    : `<div style="color:#64748b;font-size:12px;">Koi Press data nahi hai.</div>`;
+
+  const partyEntries = Object.entries(partyStats).sort((a, b) => b[1].pendB - a[1].pendB || b[1].totalB - a[1].totalB);
+  const ptyBox = document.getElementById("doPartySummaryList");
+  ptyBox.innerHTML = partyEntries.length
+    ? partyEntries.map(([ptyName, stObj]) => `
+        <div class="item item-click" onclick="filterDoByParty('${escapeHtml(ptyName)}')">
+          <div><b>${escapeHtml(ptyName)}</b><br><small style="color:#64748b;">Total: ${stObj.totalB} Bales</small></div>
+          <div style="text-align:right;font-size:11px;font-weight:bold;">
+            <span style="color:#b45309;">Pending: ${stObj.pendB}</span> •
+            <span style="color:#15803d;">OK: ${stObj.okB}</span>
+          </div>
+        </div>`).join("")
+    : `<div style="color:#64748b;font-size:12px;">Koi Party data nahi hai.</div>`;
 
   const listBox = document.getElementById("doReportList");
   if (!visibleDoRecords.length) {
@@ -1276,27 +1293,21 @@ function renderDoReportTab() {
     const sp = getDoSplit(r);
     const btnCls = sp.status === "OK" ? "st-toggle-ok" : (sp.status === "PARTIAL" ? "st-toggle-part" : "st-toggle-pend");
     const ageDays = daysPendingCount(r.v_date);
-    let prioTag = "";
-    if (sp.pending > 0) {
-      if (ageDays >= 3 || sp.pending >= 10) {
-        prioTag = `<span class="prio-high">URGENT (${ageDays}d)</span>`;
-      } else {
-        prioTag = `<span class="prio-med">DUE (${ageDays}d)</span>`;
-      }
-    }
+    const prioTag = sp.pending > 0
+      ? (ageDays >= 3 || sp.pending >= 10 ? `<span class="prio-high">URGENT (${ageDays}d)</span>` : `<span class="prio-med">DUE (${ageDays}d)</span>`)
+      : "";
 
     return `
       <div class="item">
         <div>
           <b>DO-${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})${prioTag}<br>
-          <small style="color:#64748b;">${escapeHtml(r.v_date)} • Total: <b>${sp.total}</b> • OK: <b style="color:#15803d;">${sp.ok}</b> • Pending: <b style="color:#b45309;">${sp.pending}</b></small><br>
+          <small style="color:#64748b;">${escapeHtml(r.v_date)} • Token: <b>${escapeHtml(r.token || "-")}</b> • Total: <b>${sp.total}</b> • OK: <b style="color:#15803d;">${sp.ok}</b> • Pending: <b style="color:#b45309;">${sp.pending}</b></small><br>
           <small style="color:#1f497d;font-weight:bold;">Press: ${escapeHtml(r.press_name || "-")}${r.than ? " • Tempo: " + escapeHtml(r.than) : ""}</small>
         </div>
         <div style="text-align:right;flex-shrink:0;">
           <button type="button" class="${btnCls}" onclick="openDoStatusModal(${idx})">${sp.status} (${sp.ok}/${sp.total})</button>
         </div>
-      </div>
-    `;
+      </div>`;
   }).join("");
 }
 
@@ -1304,9 +1315,7 @@ function populateDashDropdowns() {
   const all = getStoredRecords();
   const pSel = document.getElementById("dashPartyFilter");
   const curP = pSel.value || "ALL";
-
   const parties = Array.from(new Set(all.map(r => String(r.party || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
-
   pSel.innerHTML = `<option value="ALL">ALL PARTIES (${parties.length})</option>` +
     parties.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");
   if (parties.includes(curP)) pSel.value = curP;
@@ -1331,13 +1340,8 @@ function renderDashboard() {
   const partsToday = today.split("/");
   const curMonthYear = partsToday.length === 3 ? `/${partsToday[1]}/${partsToday[2]}` : "";
 
-  let todayBales = 0, todayCnt = 0;
-  let monthBales = 0, monthCnt = 0;
-  let totalBales = 0, totalCnt = all.length;
-  let doOkBales = 0, doPendBales = 0;
-
-  const partyTotals = {};
-  const dateTotals = {};
+  let todayBales = 0, todayCnt = 0, monthBales = 0, monthCnt = 0, totalBales = 0, doOkBales = 0, doPendBales = 0;
+  const partyTotals = {}, dateTotals = {};
 
   for (const r of all) {
     if (!r) continue;
@@ -1352,14 +1356,8 @@ function renderDashboard() {
     }
 
     totalBales += b;
-    if (dt === today) {
-      todayBales += b;
-      todayCnt += 1;
-    }
-    if (curMonthYear && dt.endsWith(curMonthYear)) {
-      monthBales += b;
-      monthCnt += 1;
-    }
+    if (dt === today) { todayBales += b; todayCnt += 1; }
+    if (curMonthYear && dt.endsWith(curMonthYear)) { monthBales += b; monthCnt += 1; }
 
     if (!partyTotals[p]) partyTotals[p] = { bales: 0, count: 0, lastDate: dt };
     partyTotals[p].bales += b;
@@ -1378,11 +1376,9 @@ function renderDashboard() {
   document.getElementById("kpiMonthBales").textContent = monthBales;
   document.getElementById("kpiMonthCount").textContent = `${monthCnt}`;
   document.getElementById("kpiTotalBales").textContent = totalBales;
-  document.getElementById("kpiTotalCount").textContent = `${totalCnt}`;
+  document.getElementById("kpiTotalCount").textContent = `${all.length}`;
   document.getElementById("kpiReportStatus").textContent = `${doOkBales} / ${doPendBales}`;
-  document.getElementById("kpiTopParty").textContent = partyEntries.length
-    ? `Top: ${partyEntries[0][0]} (${partyEntries[0][1].bales})`
-    : "Top: -";
+  document.getElementById("kpiTopParty").textContent = partyEntries.length ? `Top: ${partyEntries[0][0]} (${partyEntries[0][1].bales})` : "Top: -";
 
   const selType = document.getElementById("dashTypeFilter").value;
   const selSt = document.getElementById("dashStatusFilter").value;
@@ -1406,8 +1402,7 @@ function renderDashboard() {
   });
 
   const fBales = dashFilteredRows.reduce((s, r) => s + (parseInt(r.bales, 10) || 0), 0);
-  document.getElementById("dashFilteredSummary").textContent =
-    `Filtered Result: ${dashFilteredRows.length} • ${fBales} Total Bales${selD ? " • " + selD : ""}`;
+  document.getElementById("dashFilteredSummary").textContent = `Filtered Result: ${dashFilteredRows.length} • ${fBales} Total Bales${selD ? " • " + selD : ""}`;
 
   const pBox = document.getElementById("dashPartyList");
   if (!partyEntries.length) {
@@ -1416,34 +1411,19 @@ function renderDashboard() {
     const maxBales = partyEntries[0][1].bales || 1;
     pBox.innerHTML = partyEntries.map(([name, info]) => {
       const pct = Math.max(6, Math.round((info.bales / maxBales) * 100));
-      return `
-        <div class="party-row">
-          <div class="party-top">
-            <span>${escapeHtml(name)}</span>
-            <span style="color:#1f497d;">${info.bales} Bales</span>
-          </div>
-          <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
-          <div class="party-meta">
-            <span>${info.count}</span>
-            <span>Last: ${escapeHtml(info.lastDate || "-")}</span>
-          </div>
-        </div>
-      `;
+      return `<div class="party-row">
+        <div class="party-top"><span>${escapeHtml(name)}</span><span style="color:#1f497d;">${info.bales} Bales</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <div class="party-meta"><span>${info.count}</span><span>Last: ${escapeHtml(info.lastDate || "-")}</span></div>
+      </div>`;
     }).join("");
   }
 
   const dBox = document.getElementById("dashDateList");
   const dateEntries = Object.entries(dateTotals).slice(0, 15);
-  if (!dateEntries.length) {
-    dBox.innerHTML = `<div style="color:#64748b;font-size:12px;">Koi date record nahi hai.</div>`;
-  } else {
-    dBox.innerHTML = dateEntries.map(([dt, info]) => `
-      <div class="item">
-        <div><b>${escapeHtml(dt)}</b><br><small style="color:#64748b;">${info.count}</small></div>
-        <div style="font-weight:bold;color:#16a34a;font-size:14px;">${info.bales} Bales</div>
-      </div>
-    `).join("");
-  }
+  dBox.innerHTML = dateEntries.length
+    ? dateEntries.map(([dt, info]) => `<div class="item"><div><b>${escapeHtml(dt)}</b><br><small style="color:#64748b;">${info.count}</small></div><div style="font-weight:bold;color:#16a34a;font-size:14px;">${info.bales} Bales</div></div>`).join("")
+    : `<div style="color:#64748b;font-size:12px;">Koi date record nahi hai.</div>`;
 }
 
 function getMonthLabelFromRows(rows) {
@@ -1463,89 +1443,47 @@ function buildRegisterReportCanvas(rows, options = {}) {
   const isDoReport = Boolean(options.isDoReport);
   const orderedRows = isDoReport ? rows.slice() : rows.slice().reverse();
   const totalSlots = Math.max(1, orderedRows.length);
-  const rowH = 44;
-
-  const W = 900;
-  const headerBottomY = 205;
-  const tableHeaderH = 48;
-  const totalRowH = 48;
-  const bottomMargin = 28;
+  const rowH = 44, W = 900, headerBottomY = 205, tableHeaderH = 48, totalRowH = 48, bottomMargin = 28;
   const H = headerBottomY + tableHeaderH + (totalSlots * rowH) + totalRowH + bottomMargin;
 
   const canvas = document.createElement("canvas");
-  canvas.width = W;
-  canvas.height = H;
+  canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext("2d");
 
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, W, H);
-
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
   const M = 28;
-  ctx.strokeStyle = "#1a1a1a";
-  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = "#1a1a1a"; ctx.lineWidth = 2.5;
   ctx.strokeRect(M, M, W - (M * 2), H - (M * 2));
 
-  ctx.strokeStyle = "#1a1a1a";
-  ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  ctx.arc(88, 78, 28, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(46, 65, 84, 24);
-  ctx.fillStyle = "#111111";
-  ctx.font = "bold 20px Arial";
-  ctx.textAlign = "center";
-  ctx.fillText("HT", 88, 84);
+  ctx.beginPath(); ctx.arc(88, 78, 28, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(46, 65, 84, 24);
+  ctx.fillStyle = "#111111"; ctx.font = "bold 20px Arial"; ctx.textAlign = "center"; ctx.fillText("HT", 88, 84);
   ctx.textAlign = "left";
+  ctx.font = "bold 42px Georgia, serif"; ctx.fillText("Hanuman Transport", 155, 92);
 
-  ctx.fillStyle = "#111111";
-  ctx.font = "bold 42px Georgia, serif";
-  ctx.fillText("Hanuman Transport", 155, 92);
-
-  ctx.strokeStyle = "#222222";
-  ctx.lineWidth = 1.8;
-  ctx.beginPath();
-  ctx.moveTo(M, 118);
-  ctx.lineTo(W - M, 118);
-  ctx.stroke();
+  ctx.strokeStyle = "#222222"; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(M, 118); ctx.lineTo(W - M, 118); ctx.stroke();
 
   const selP = document.getElementById("dashPartyFilter").value;
   const partyVal = options.partyLabel || (selP === "ALL" ? "ALL PARTIES" : selP);
   const monthVal = getMonthLabelFromRows(orderedRows);
 
-  ctx.font = "bold 19px Arial";
-  ctx.fillStyle = "#111111";
+  ctx.font = "bold 19px Arial"; ctx.fillStyle = "#111111";
+  ctx.fillText("Report", 42, 152);
+  ctx.beginPath(); ctx.moveTo(125, 156); ctx.lineTo(W - 42, 156); ctx.stroke();
+  ctx.fillStyle = "#1a237e"; ctx.fillText(partyVal, 138, 150);
 
-  ctx.fillText("Party Name", 42, 152);
-  ctx.beginPath(); ctx.moveTo(158, 156); ctx.lineTo(W - 42, 156); ctx.stroke();
-  ctx.fillStyle = "#1a237e";
-  ctx.fillText(partyVal, 168, 150);
-
-  ctx.fillStyle = "#111111";
-  ctx.fillText("Month", 42, 188);
+  ctx.fillStyle = "#111111"; ctx.fillText("Month", 42, 188);
   ctx.beginPath(); ctx.moveTo(112, 192); ctx.lineTo(W - 42, 192); ctx.stroke();
-  ctx.fillStyle = "#1a237e";
-  ctx.fillText(monthVal, 125, 186);
+  ctx.fillStyle = "#1a237e"; ctx.fillText(monthVal, 125, 186);
 
-  const c0 = M;
-  const c1 = 152;
-  const c2 = 250;
-  const c3 = isDoReport ? 510 : 655;
-  const c4 = isDoReport ? 590 : 762;
-  const c4b = 735;
-  const c5 = W - M;
-
-  ctx.fillStyle = "#1f2428";
-  ctx.fillRect(c0, headerBottomY, c5 - c0, tableHeaderH);
-
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "bold 18px Arial";
-  ctx.textAlign = "center";
+  const c0 = M, c1 = 152, c2 = 250, c3 = isDoReport ? 510 : 655, c4 = isDoReport ? 590 : 762, c4b = 735, c5 = W - M;
+  ctx.fillStyle = "#1f2428"; ctx.fillRect(c0, headerBottomY, c5 - c0, tableHeaderH);
+  ctx.fillStyle = "#ffffff"; ctx.font = "bold 18px Arial"; ctx.textAlign = "center";
   ctx.fillText("Date", (c0 + c1) / 2, headerBottomY + 31);
   ctx.fillText("Token", (c1 + c2) / 2, headerBottomY + 31);
   ctx.fillText("Bale No.", (c2 + c3) / 2, headerBottomY + 31);
   ctx.fillText("Qty.", (c3 + c4) / 2, headerBottomY + 31);
-
   if (isDoReport) {
     ctx.fillText("Press Name", (c4 + c4b) / 2, headerBottomY + 31);
     ctx.fillText("Report Status", (c4b + c5) / 2, headerBottomY + 31);
@@ -1553,116 +1491,60 @@ function buildRegisterReportCanvas(rows, options = {}) {
     ctx.fillText("Pavati No.", (c4 + c5) / 2, headerBottomY + 31);
   }
 
-  ctx.strokeStyle = "#ffffff";
-  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.5;
   const sepCols = isDoReport ? [c1, c2, c3, c4, c4b] : [c1, c2, c3, c4];
-  for (const x of sepCols) {
-    ctx.beginPath();
-    ctx.moveTo(x, headerBottomY);
-    ctx.lineTo(x, headerBottomY + tableHeaderH);
-    ctx.stroke();
-  }
+  for (const x of sepCols) { ctx.beginPath(); ctx.moveTo(x, headerBottomY); ctx.lineTo(x, headerBottomY + tableHeaderH); ctx.stroke(); }
 
   const rowsStartY = headerBottomY + tableHeaderH;
   let sumQty = 0, sumOk = 0, sumPend = 0;
 
   for (let i = 0; i < totalSlots; i++) {
-    const yTop = rowsStartY + (i * rowH);
-    const yBot = yTop + rowH;
-    const yText = yTop + 30;
-
-    ctx.strokeStyle = "#2b2b2b";
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.moveTo(c0, yBot);
-    ctx.lineTo(c5, yBot);
-    ctx.stroke();
-
+    const yTop = rowsStartY + (i * rowH), yBot = yTop + rowH, yText = yTop + 30;
+    ctx.strokeStyle = "#2b2b2b"; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(c0, yBot); ctx.lineTo(c5, yBot); ctx.stroke();
     const r = orderedRows[i];
     if (r) {
       const sp = getDoSplit(r);
-      sumQty += sp.total;
-      sumOk += sp.ok;
-      sumPend += sp.pending;
-
-      ctx.fillStyle = "#111827";
-      ctx.font = "bold 16px Arial";
-      ctx.textAlign = "center";
+      sumQty += sp.total; sumOk += sp.ok; sumPend += sp.pending;
+      ctx.fillStyle = "#111827"; ctx.font = "bold 16px Arial"; ctx.textAlign = "center";
       ctx.fillText(String(r.v_date || ""), (c0 + c1) / 2, yText);
       ctx.fillText(String(r.token || ""), (c1 + c2) / 2, yText);
-
       ctx.textAlign = "left";
-      const detailText = isDoReport
-        ? `${r.party || ""} • ${r.bale_no || ""}`
-        : (partyVal === "ALL PARTIES" ? `${r.party || ""} • ${r.bale_no || ""}` : String(r.bale_no || ""));
+      const detailText = isDoReport ? `${r.party || ""} • ${r.bale_no || ""}` : (partyVal === "ALL PARTIES" ? `${r.party || ""} • ${r.bale_no || ""}` : String(r.bale_no || ""));
       ctx.fillText(detailText.slice(0, isDoReport ? 27 : 38), c2 + 10, yText);
-
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#1a237e";
+      ctx.textAlign = "center"; ctx.fillStyle = "#1a237e";
       ctx.fillText(String(sp.total), (c3 + c4) / 2, yText);
-
       if (isDoReport) {
-        ctx.fillStyle = "#111827";
-        ctx.fillText(String(r.press_name || "-").slice(0, 15), (c4 + c4b) / 2, yText);
-
+        ctx.fillStyle = "#111827"; ctx.fillText(String(r.press_name || "-").slice(0, 15), (c4 + c4b) / 2, yText);
         const stLabel = formatDoPhotoStatusLabel(sp);
         ctx.font = "bold 15px Arial";
-        if (stLabel === "OK") ctx.fillStyle = "#15803d";
-        else if (stLabel === "PENDING") ctx.fillStyle = "#b45309";
-        else ctx.fillStyle = "#0369a1";
+        ctx.fillStyle = stLabel === "OK" ? "#15803d" : (stLabel === "PENDING" ? "#b45309" : "#0369a1");
         ctx.fillText(stLabel, (c4b + c5) / 2, yText);
       } else {
-        ctx.fillStyle = "#b91c1c";
-        ctx.fillText(`#${String(r.p_no || "")}`, (c4 + c5) / 2, yText);
+        ctx.fillStyle = "#b91c1c"; ctx.fillText(`#${String(r.p_no || "")}`, (c4 + c5) / 2, yText);
       }
     }
   }
 
-  const totalRowTop = rowsStartY + (totalSlots * rowH);
-  const totalRowBot = totalRowTop + totalRowH;
+  const totalRowTop = rowsStartY + (totalSlots * rowH), totalRowBot = totalRowTop + totalRowH;
+  ctx.strokeStyle = "#1a1a1a"; ctx.lineWidth = 1.8;
+  for (const x of sepCols) { ctx.beginPath(); ctx.moveTo(x, rowsStartY); ctx.lineTo(x, totalRowBot); ctx.stroke(); }
 
-  ctx.strokeStyle = "#1a1a1a";
-  ctx.lineWidth = 1.8;
-  for (const x of sepCols) {
-    ctx.beginPath();
-    ctx.moveTo(x, rowsStartY);
-    ctx.lineTo(x, totalRowBot);
-    ctx.stroke();
-  }
+  ctx.fillStyle = "#f1f5f9"; ctx.fillRect(c0 + 1, totalRowTop + 1, (c5 - c0) - 2, totalRowH - 2);
+  ctx.strokeStyle = "#1a1a1a"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(c0, totalRowBot); ctx.lineTo(c5, totalRowBot); ctx.stroke();
 
-  ctx.fillStyle = "#f1f5f9";
-  ctx.fillRect(c0 + 1, totalRowTop + 1, (c5 - c0) - 2, totalRowH - 2);
-  ctx.strokeStyle = "#1a1a1a";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(c0, totalRowBot);
-  ctx.lineTo(c5, totalRowBot);
-  ctx.stroke();
-
-  ctx.fillStyle = "#111111";
-  ctx.font = "bold 19px Arial";
-  ctx.textAlign = "right";
+  ctx.fillStyle = "#111111"; ctx.font = "bold 19px Arial"; ctx.textAlign = "right";
   ctx.fillText(`TOTAL (${orderedRows.length}) :`, c3 - 12, totalRowTop + 31);
-
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#b91c1c";
-  ctx.font = "bold 20px Arial";
+  ctx.textAlign = "center"; ctx.fillStyle = "#b91c1c"; ctx.font = "bold 20px Arial";
   ctx.fillText(String(sumQty), (c3 + c4) / 2, totalRowTop + 32);
 
   if (isDoReport) {
     ctx.font = "bold 15px Arial";
-    if (sumPend === 0 && sumQty > 0) {
-      ctx.fillStyle = "#15803d";
-      ctx.fillText("OK", (c4b + c5) / 2, totalRowTop + 31);
-    } else if (sumOk === 0) {
-      ctx.fillStyle = "#b45309";
-      ctx.fillText("PENDING", (c4b + c5) / 2, totalRowTop + 31);
-    } else {
-      ctx.fillStyle = "#0369a1";
-      ctx.fillText(`${sumOk} OK / ${sumPend} P`, (c4b + c5) / 2, totalRowTop + 31);
-    }
+    if (sumPend === 0 && sumQty > 0) { ctx.fillStyle = "#15803d"; ctx.fillText("OK", (c4b + c5) / 2, totalRowTop + 31); }
+    else if (sumOk === 0) { ctx.fillStyle = "#b45309"; ctx.fillText("PENDING", (c4b + c5) / 2, totalRowTop + 31); }
+    else { ctx.fillStyle = "#0369a1"; ctx.fillText(`${sumOk} OK / ${sumPend} P`, (c4b + c5) / 2, totalRowTop + 31); }
   }
-
   ctx.textAlign = "left";
   return canvas;
 }
@@ -1678,21 +1560,14 @@ function showReportCanvasInModal(canvas, modalTitle, fileLabel) {
 
 function openDoReportPhoto() {
   const doRows = getFilteredDoRows();
-  if (!doRows.length) {
-    alert("Abhi koi DO entry nahi mili!");
-    return;
-  }
-  const stFilter = document.getElementById("doStatusFilter") ? document.getElementById("doStatusFilter").value : "ALL";
-  const lbl = stFilter === "ALL" ? "DO REPORT (ALL)" : `DO REPORT (${stFilter})`;
+  if (!doRows.length) { alert("Is date/filter ke liye koi DO entry nahi mili!"); return; }
+  const lbl = getDoSmartLabel();
   const canvas = buildRegisterReportCanvas(doRows, { isDoReport: true, partyLabel: lbl });
   showReportCanvasInModal(canvas, "DO REPORT PHOTO", "DO_Report");
 }
 
 function openRegisterReportModal() {
-  if (!dashFilteredRows.length) {
-    alert("Report photo banane ke liye pehle koi data hona zaroori hai!");
-    return;
-  }
+  if (!dashFilteredRows.length) { alert("Report photo banane ke liye pehle koi data hona zaroori hai!"); return; }
   const selP = document.getElementById("dashPartyFilter").value;
   const selType = document.getElementById("dashTypeFilter").value;
   const canvas = buildRegisterReportCanvas(dashFilteredRows, { isDoReport: selType === "DO" });
@@ -1702,15 +1577,11 @@ function openRegisterReportModal() {
 async function shareRegisterReportPhoto() {
   const safeName = String(activeReportLabel || "Report").replace(/[^a-zA-Z0-9_-]/g, "_");
   const fileName = `${safeName}.png`;
-
   if (navigator.share && activeReportBlob) {
     try {
       const file = new File([activeReportBlob], fileName, { type: "image/png" });
       if (!navigator.canShare || navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          files: [file],
-          title: `Hanuman Transport ${safeName}`
-        });
+        await navigator.share({ files: [file], title: `Hanuman Transport ${safeName}` });
         return;
       }
     } catch (e) {}
@@ -1728,45 +1599,46 @@ function downloadRegisterReportPhoto() {
 
 function sendDoReportWhatsApp() {
   const doRows = getFilteredDoRows();
-  if (!doRows.length) {
-    alert("Abhi koi DO entry nahi mili!");
-    return;
-  }
+  if (!doRows.length) { alert("Is date/filter ke liye koi DO entry nahi mili!"); return; }
   let totalB = 0, okB = 0, pendB = 0;
-  const lines = [
-    "*HANUMAN TRANSPORT - DO REPORT*",
-    "--------------------------------"
-  ];
+  const lines = [`*HANUMAN TRANSPORT - ${getDoSmartLabel()}*`, "--------------------------------"];
   for (const r of doRows) {
     const sp = getDoSplit(r);
-    totalB += sp.total;
-    okB += sp.ok;
-    pendB += sp.pending;
+    totalB += sp.total; okB += sp.ok; pendB += sp.pending;
     lines.push(`${r.v_date} | DO-${r.p_no || "-"} | ${r.party} | Token:${r.token || "-"} | Bales:${r.bale_no} | Press:${r.press_name || "-"} | Total:${sp.total} | *${formatDoPhotoStatusLabel(sp)}*`);
   }
   lines.push("--------------------------------");
   lines.push(`*TOTAL (${doRows.length}):* *${totalB} Bales* | *OK:* *${okB}* | *PENDING:* *${pendB}*`);
+  const msg = lines.join("\n");
+  copyTextSafe(msg);
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+}
 
+function sendPartyWiseDoWhatsApp() {
+  const doRows = getFilteredDoRows();
+  if (!doRows.length) { alert("Party-Wise DO report ke liye koi entry nahi hai!"); return; }
+  const ptyMap = {};
+  for (const r of doRows) {
+    const pty = String(r.party || "No Party").trim();
+    const sp = getDoSplit(r);
+    if (!ptyMap[pty]) ptyMap[pty] = { t: 0, ok: 0, p: 0 };
+    ptyMap[pty].t += sp.total; ptyMap[pty].ok += sp.ok; ptyMap[pty].p += sp.pending;
+  }
+  const lines = [`*HANUMAN TRANSPORT - PARTY-WISE (${getDoSmartLabel()})*`, "--------------------------------"];
+  Object.entries(ptyMap).sort((a, b) => b[1].p - a[1].p).forEach(([pty, d]) => {
+    lines.push(`*${pty}* | Total:${d.t} | OK:${d.ok} | Pending:*${d.p}*`);
+  });
   const msg = lines.join("\n");
   copyTextSafe(msg);
   window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
 function sendDashboardWhatsApp() {
-  if (!dashFilteredRows.length) {
-    alert("Is filter ke liye koi entry nahi mili!");
-    return;
-  }
+  if (!dashFilteredRows.length) { alert("Is filter ke liye koi entry nahi mili!"); return; }
   const selP = document.getElementById("dashPartyFilter").value;
   const selD = document.getElementById("dashDateFilter").value.trim() || "ALL DATES";
   const totalB = dashFilteredRows.reduce((s, r) => s + (parseInt(r.bales, 10) || 0), 0);
-
-  const lines = [
-    "*HANUMAN TRANSPORT - MALEGAON*",
-    `*PARTY:* ${selP}`,
-    `*DATE:* ${selD}`,
-    "--------------------------------"
-  ];
+  const lines = ["*HANUMAN TRANSPORT - MALEGAON*", `*PARTY:* ${selP}`, `*DATE:* ${selD}`, "--------------------------------"];
   for (const r of dashFilteredRows) {
     if (isDoRecord(r)) {
       const sp = getDoSplit(r);
@@ -1778,25 +1650,16 @@ function sendDashboardWhatsApp() {
   }
   lines.push("--------------------------------");
   lines.push(`*TOTAL (${dashFilteredRows.length}):* *${totalB} Bales*`);
-
   const msg = lines.join("\n");
   copyTextSafe(msg);
   window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
 function openSearchPopup(type) {
-  if (document.activeElement && document.activeElement.blur) {
-    document.activeElement.blur();
-  }
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   popupType = type;
   const nextMap = { party: "token", token: "quality", quality: "bales", tempo: "press_name", press: "bales" };
-  const titleMap = {
-    party: "Select Party Name",
-    token: "Select Token No",
-    quality: "Select Quality",
-    tempo: "Select Tempo No.",
-    press: "Select Press Name"
-  };
+  const titleMap = { party: "Select Party Name", token: "Select Token No", quality: "Select Quality", tempo: "Select Tempo No.", press: "Select Press Name" };
   popupNextField = nextMap[type] || "bales";
 
   document.getElementById("searchModalTitle").textContent = titleMap[type] || "Select";
@@ -1810,17 +1673,14 @@ function openSearchPopup(type) {
 
 function filterPopupList() {
   let all = [];
-  if (popupType === "press") {
-    all = getPressList().slice().sort((a, b) => a.localeCompare(b));
-  } else if (popupType === "tempo") {
-    all = getTempoList().slice().sort((a, b) => a.localeCompare(b));
-  } else {
+  if (popupType === "press") all = getPressList().slice().sort((a, b) => a.localeCompare(b));
+  else if (popupType === "tempo") all = getTempoList().slice().sort((a, b) => a.localeCompare(b));
+  else {
     const cache = getMasterCache();
     const keyMap = { party: "parties", token: "tokens", quality: "qualities" };
     all = (cache[keyMap[popupType]] || []).slice().sort((a, b) => a.localeCompare(b));
   }
   const q = document.getElementById("searchModalInput").value.trim().toLowerCase();
-
   popupFiltered = q ? all.filter(x => x.toLowerCase().includes(q)) : all;
   popupActiveIdx = 0;
   renderPopupOptions();
@@ -1829,16 +1689,12 @@ function filterPopupList() {
 function renderPopupOptions() {
   const box = document.getElementById("searchPopupList");
   const typed = document.getElementById("searchModalInput").value.trim();
-
   if (!popupFiltered.length) {
-    if (typed) {
-      box.innerHTML = `<div class="popup-option active" onclick="pickPopupValue('${escapeHtml(typed)}')">+ Use New: "${escapeHtml(typed)}"</div>`;
-    } else {
-      box.innerHTML = `<div style="padding:12px;color:#64748b;font-size:13px;">List khali hai. 🔄 SYNC dabayein ya upar naya naam type karein.</div>`;
-    }
+    box.innerHTML = typed
+      ? `<div class="popup-option active" onclick="pickPopupValue('${escapeHtml(typed)}')">+ Use New: "${escapeHtml(typed)}"</div>`
+      : `<div style="padding:12px;color:#64748b;font-size:13px;">List khali hai. 🔄 SYNC dabayein ya upar naya naam type karein.</div>`;
     return;
   }
-
   box.innerHTML = popupFiltered.map((item, idx) =>
     `<div class="popup-option ${idx === popupActiveIdx ? "active" : ""}" onclick="pickPopupValue('${escapeHtml(item)}')">${escapeHtml(item)}</div>`
   ).join("");
@@ -1847,16 +1703,10 @@ function renderPopupOptions() {
 function onPopupSearchKey(e) {
   if (e.key === "ArrowDown") {
     e.preventDefault();
-    if (popupFiltered.length) {
-      popupActiveIdx = (popupActiveIdx + 1) % popupFiltered.length;
-      renderPopupOptions();
-    }
+    if (popupFiltered.length) { popupActiveIdx = (popupActiveIdx + 1) % popupFiltered.length; renderPopupOptions(); }
   } else if (e.key === "ArrowUp") {
     e.preventDefault();
-    if (popupFiltered.length) {
-      popupActiveIdx = (popupActiveIdx - 1 + popupFiltered.length) % popupFiltered.length;
-      renderPopupOptions();
-    }
+    if (popupFiltered.length) { popupActiveIdx = (popupActiveIdx - 1 + popupFiltered.length) % popupFiltered.length; renderPopupOptions(); }
   } else if (e.key === "Enter") {
     e.preventDefault();
     const typed = document.getElementById("searchModalInput").value.trim();
@@ -1866,39 +1716,23 @@ function onPopupSearchKey(e) {
 }
 
 function pickPopupValue(val) {
-  if (popupType === "press") {
-    document.getElementById("press_name").value = val;
-    rememberPressName(val);
-  } else if (popupType === "tempo") {
-    document.getElementById("than").value = val;
-    rememberTempoName(val);
-  } else {
-    document.getElementById(popupType).value = val;
-  }
+  if (popupType === "press") { document.getElementById("press_name").value = val; rememberPressName(val); }
+  else if (popupType === "tempo") { document.getElementById("than").value = val; rememberTempoName(val); }
+  else { document.getElementById(popupType).value = val; }
   closeModal("searchModal");
-  if (popupNextField === "press_name") {
-    openSearchPopup("press");
-  } else if (popupNextField === "bales") {
-    const balesEl = document.getElementById("bales");
-    if (balesEl) balesEl.focus();
-  }
+  if (popupNextField === "press_name") openSearchPopup("press");
+  else if (popupNextField === "bales") { const el = document.getElementById("bales"); if (el) el.focus(); }
 }
 
 function openCalendarPopup(target = "entry") {
   calendarTarget = target;
-  if (document.activeElement && document.activeElement.blur) {
-    document.activeElement.blur();
-  }
-  const srcId = target === "dash" ? "dashDateFilter" : "v_date";
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  const srcId = target === "dash" ? "dashDateFilter" : (target === "do" ? "doDateFilter" : "v_date");
   const cur = document.getElementById(srcId).value.trim() || todayStr();
   const parts = cur.split("/");
   if (parts.length === 3) {
-    const m = parseInt(parts[1], 10) - 1;
-    const y = parseInt(parts[2], 10);
-    if (!isNaN(m) && !isNaN(y) && m >= 0 && m <= 11) {
-      calMonth = m;
-      calYear = y;
-    }
+    const m = parseInt(parts[1], 10) - 1, y = parseInt(parts[2], 10);
+    if (!isNaN(m) && !isNaN(y) && m >= 0 && m <= 11) { calMonth = m; calYear = y; }
   }
   document.getElementById("calendarModal").style.display = "flex";
   renderCalendar();
@@ -1914,41 +1748,34 @@ function changeCalMonth(delta) {
 function renderCalendar() {
   const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   document.getElementById("calMonthTitle").textContent = `${monthNames[calMonth]} ${calYear}`;
-
   const grid = document.getElementById("calGrid");
-  const dows = ["Mo","Tu","We","Th","Fr","Sa","Su"];
-  let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
-
-  const firstDay = new Date(calYear, calMonth, 1).getDay();
-  const startOffset = (firstDay + 6) % 7;
+  let html = ["Mo","Tu","We","Th","Fr","Sa","Su"].map(d => `<div class="cal-dow">${d}</div>`).join("");
+  const startOffset = (new Date(calYear, calMonth, 1).getDay() + 6) % 7;
   const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-
   const now = new Date();
   for (let i = 0; i < startOffset; i++) html += `<div></div>`;
   for (let day = 1; day <= daysInMonth; day++) {
     const isToday = day === now.getDate() && calMonth === now.getMonth() && calYear === now.getFullYear();
-    const dd = String(day).padStart(2, "0");
-    const mm = String(calMonth + 1).padStart(2, "0");
-    const formatted = `${dd}/${mm}/${calYear}`;
+    const formatted = `${String(day).padStart(2, "0")}/${String(calMonth + 1).padStart(2, "0")}/${calYear}`;
     html += `<button type="button" class="cal-day ${isToday ? "cal-today" : ""}" onclick="selectCalDate('${formatted}')">${day}</button>`;
   }
   grid.innerHTML = html;
 }
 
 function selectCalDate(val) {
+  closeModal("calendarModal");
   if (calendarTarget === "dash") {
     document.getElementById("dashDateFilter").value = val;
-    closeModal("calendarModal");
     renderDashboard();
+  } else if (calendarTarget === "do") {
+    document.getElementById("doDateFilter").value = val;
+    renderDoReportTab();
   } else {
     document.getElementById("v_date").value = val;
-    closeModal("calendarModal");
   }
 }
 
-function pickTodayDate() {
-  selectCalDate(todayStr());
-}
+function pickTodayDate() { selectCalDate(todayStr()); }
 
 function prependStoredRecord(item) {
   const list = getStoredRecords();
@@ -1966,147 +1793,80 @@ function renderRecent() {
   const grpMap = getPartyGroupMap();
   const q = (document.getElementById("dataFilterInp").value || "").trim().toLowerCase();
   const isDoMode = entryMode === "DO";
-
-  const matchesFilter = (r) => {
-    if (!q) return true;
-    return `${r.v_date} ${r.party} ${r.p_no} ${r.token} ${r.quality} ${r.bale_no} ${r.press_name || ""} ${r.report_status || ""} ${r.entry_type || ""}`
-      .toLowerCase()
-      .includes(q);
-  };
+  const matchesFilter = (r) => !q || `${r.v_date} ${r.party} ${r.p_no} ${r.token} ${r.quality} ${r.bale_no} ${r.press_name || ""} ${r.report_status || ""}`.toLowerCase().includes(q);
 
   recentOpenList = all.filter(r => !isDoRecord(r) && matchesFilter(r)).slice(0, 25);
   recentDoList = all.filter(r => isDoRecord(r) && matchesFilter(r)).slice(0, 25);
-
   const box = document.getElementById("recentList");
 
   if (isDoMode) {
-    if (!recentDoList.length) {
-      box.innerHTML = `<div style="color:#64748b;font-size:12px;">Koi DO entry nahi mili. 🔄 SYNC dabayein.</div>`;
-      return;
-    }
-    box.innerHTML = recentDoList.map((r, idx) => {
-      const sp = getDoSplit(r);
-      const btnCls = sp.status === "OK" ? "st-toggle-ok" : (sp.status === "PARTIAL" ? "st-toggle-part" : "st-toggle-pend");
-      return `
-        <div class="item">
-          <div>
-            <b>DO-${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})<br>
-            <small style="color:#64748b;">${escapeHtml(r.v_date)} • Token: <b>${escapeHtml(r.token || "-")}</b> • Total: <b>${sp.total}</b> • OK: <b style="color:#15803d;">${sp.ok}</b> • Pending: <b style="color:#b45309;">${sp.pending}</b></small><br>
-            <span class="do-tag">Press: ${escapeHtml(r.press_name || "-")}${r.than ? " • Tempo: " + escapeHtml(r.than) : ""}</span>
-          </div>
-          <div style="text-align:right;flex-shrink:0;">
-            <button type="button" class="${btnCls}" onclick="openRecentDoStatusModal(${idx})">${escapeHtml(formatDoPhotoStatusLabel(sp))}</button>
-          </div>
-        </div>
-      `;
-    }).join("");
+    box.innerHTML = recentDoList.length
+      ? recentDoList.map((r, idx) => {
+          const sp = getDoSplit(r);
+          const btnCls = sp.status === "OK" ? "st-toggle-ok" : (sp.status === "PARTIAL" ? "st-toggle-part" : "st-toggle-pend");
+          return `<div class="item">
+            <div>
+              <b>DO-${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})<br>
+              <small style="color:#64748b;">${escapeHtml(r.v_date)} • Token: <b>${escapeHtml(r.token || "-")}</b> • Total: <b>${sp.total}</b> • OK: <b style="color:#15803d;">${sp.ok}</b> • Pending: <b style="color:#b45309;">${sp.pending}</b></small><br>
+              <span class="do-tag">Press: ${escapeHtml(r.press_name || "-")}${r.than ? " • Tempo: " + escapeHtml(r.than) : ""}</span>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <button type="button" class="${btnCls}" onclick="openRecentDoStatusModal(${idx})">${escapeHtml(formatDoPhotoStatusLabel(sp))}</button>
+            </div>
+          </div>`;
+        }).join("")
+      : `<div style="color:#64748b;font-size:12px;">Koi DO entry nahi mili. 🔄 SYNC dabayein.</div>`;
   } else {
-    if (!recentOpenList.length) {
-      box.innerHTML = `<div style="color:#64748b;font-size:12px;">Koi Open entry nahi mili. 🔄 SYNC dabayein.</div>`;
-      return;
-    }
-    box.innerHTML = recentOpenList.map((r, idx) => {
-      const grp = grpMap[r.party] || "";
-      const grpBadge = grp
-        ? `<span class="grp-tag">WA Group: ${escapeHtml(grp)}</span>`
-        : `<span class="grp-tag" style="background:#f8fafc;color:#64748b;border-color:#cbd5e1;">Group: "Group / Slip"</span>`;
-      return `
-        <div class="item">
-          <div>
-            <b>#${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})<br>
-            <small style="color:#64748b;">${escapeHtml(r.v_date)} • ${escapeHtml(String(r.bales))} Bales${r.quality ? " • " + escapeHtml(r.quality) : ""}</small><br>
-            ${grpBadge}
-          </div>
-          <div class="item-actions">
-            <button type="button" class="btn-grp-send" onclick="openSlipModal(${idx})">Group / Slip</button>
-            <button type="button" class="btn-slip" onclick="manualPhotoOnly(${idx})">WA Slip</button>
-            <button type="button" class="btn-wa" onclick="manualTextOnly(${idx})">WA Text</button>
-          </div>
-        </div>
-      `;
-    }).join("");
+    box.innerHTML = recentOpenList.length
+      ? recentOpenList.map((r, idx) => {
+          const grp = grpMap[r.party] || "";
+          const grpBadge = grp ? `<span class="grp-tag">WA Group: ${escapeHtml(grp)}</span>` : `<span class="grp-tag" style="background:#f8fafc;color:#64748b;border-color:#cbd5e1;">Group: "Group / Slip"</span>`;
+          return `<div class="item">
+            <div>
+              <b>#${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})<br>
+              <small style="color:#64748b;">${escapeHtml(r.v_date)} • ${escapeHtml(String(r.bales))} Bales${r.quality ? " • " + escapeHtml(r.quality) : ""}</small><br>
+              ${grpBadge}
+            </div>
+            <div class="item-actions">
+              <button type="button" class="btn-grp-send" onclick="openSlipModal(${idx})">Group / Slip</button>
+              <button type="button" class="btn-slip" onclick="manualPhotoOnly(${idx})">WA Slip</button>
+              <button type="button" class="btn-wa" onclick="manualTextOnly(${idx})">WA Text</button>
+            </div>
+          </div>`;
+        }).join("")
+      : `<div style="color:#64748b;font-size:12px;">Koi Open entry nahi mili. 🔄 SYNC dabayein.</div>`;
   }
 }
 
 function buildSlipCanvas(r) {
   const W = 720, H = 900;
   const canvas = document.createElement("canvas");
-  canvas.width = W;
-  canvas.height = H;
+  canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext("2d");
-
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, W, H);
-
-  ctx.strokeStyle = "#999999";
-  ctx.lineWidth = 2;
-  ctx.strokeRect(15, 15, W - 30, H - 30);
-
-  ctx.fillStyle = "#222222";
-  ctx.font = "bold 33px Arial";
-  ctx.fillText("HANUMAN TRANSPORT", 150, 72);
-
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "#999999"; ctx.lineWidth = 2; ctx.strokeRect(15, 15, W - 30, H - 30);
+  ctx.fillStyle = "#222222"; ctx.font = "bold 33px Arial"; ctx.fillText("HANUMAN TRANSPORT", 150, 72);
   ctx.font = "bold 17px Arial";
   ctx.fillText("150/3/2, Trupati Market, Motibag Naka, Malegaon - 423203", 40, 118);
   ctx.fillText("Dist. Nashik (Maharastra) Mob. : 93254 12149, 77269 70691", 40, 144);
-
-  ctx.strokeStyle = "#333333";
-  ctx.beginPath();
-  ctx.moveTo(30, 172);
-  ctx.lineTo(W - 30, 172);
-  ctx.stroke();
-
-  ctx.fillStyle = "#222222";
-  ctx.font = "bold 24px Arial";
-  ctx.fillText("No.", 35, 220);
-
-  ctx.fillStyle = "#c0392b";
-  ctx.font = "bold 32px Arial";
-  ctx.fillText(String(r.p_no || ""), 95, 222);
-
-  ctx.fillStyle = "#222222";
-  ctx.font = "bold 24px Arial";
-  ctx.fillText("Date", 370, 220);
-
-  ctx.beginPath();
-  ctx.moveTo(435, 228);
-  ctx.lineTo(W - 35, 228);
-  ctx.stroke();
-
-  ctx.fillStyle = "#1a237e";
-  ctx.font = "bold 26px Arial";
-  ctx.fillText(String(r.v_date || ""), 455, 220);
-
-  const rows = [
-    ["M/s.", r.party || "", 110],
-    ["Token", r.token || "", 125],
-    ["Quality", r.quality || "", 140],
-    ["Bales", r.bale_no || "", 120],
-    ["Than", r.than || "", 115],
-    ["Total Bale", String(r.bales ?? ""), 175]
-  ];
+  ctx.strokeStyle = "#333333"; ctx.beginPath(); ctx.moveTo(30, 172); ctx.lineTo(W - 30, 172); ctx.stroke();
+  ctx.fillStyle = "#222222"; ctx.font = "bold 24px Arial"; ctx.fillText("No.", 35, 220);
+  ctx.fillStyle = "#c0392b"; ctx.font = "bold 32px Arial"; ctx.fillText(String(r.p_no || ""), 95, 222);
+  ctx.fillStyle = "#222222"; ctx.font = "bold 24px Arial"; ctx.fillText("Date", 370, 220);
+  ctx.beginPath(); ctx.moveTo(435, 228); ctx.lineTo(W - 35, 228); ctx.stroke();
+  ctx.fillStyle = "#1a237e"; ctx.font = "bold 26px Arial"; ctx.fillText(String(r.v_date || ""), 455, 220);
 
   let y = 310;
-  for (const [label, val, lineStartX] of rows) {
-    ctx.fillStyle = "#222222";
-    ctx.font = "bold 24px Arial";
-    ctx.fillText(label, 35, y);
-
-    ctx.beginPath();
-    ctx.moveTo(lineStartX, y + 8);
-    ctx.lineTo(W - 35, y + 8);
-    ctx.stroke();
-
-    ctx.fillStyle = "#1a237e";
-    ctx.font = "bold 26px Arial";
-    ctx.fillText(String(val), lineStartX + 25, y);
+  for (const [label, val, lineStartX] of [
+    ["M/s.", r.party || "", 110], ["Token", r.token || "", 125], ["Quality", r.quality || "", 140],
+    ["Bales", r.bale_no || "", 120], ["Than", r.than || "", 115], ["Total Bale", String(r.bales ?? ""), 175]
+  ]) {
+    ctx.fillStyle = "#222222"; ctx.font = "bold 24px Arial"; ctx.fillText(label, 35, y);
+    ctx.beginPath(); ctx.moveTo(lineStartX, y + 8); ctx.lineTo(W - 35, y + 8); ctx.stroke();
+    ctx.fillStyle = "#1a237e"; ctx.font = "bold 26px Arial"; ctx.fillText(String(val), lineStartX + 25, y);
     y += 86;
   }
-
-  ctx.fillStyle = "#333333";
-  ctx.font = "bold 22px Arial";
-  ctx.fillText("Signature", W - 180, H - 65);
-
+  ctx.fillStyle = "#333333"; ctx.font = "bold 22px Arial"; ctx.fillText("Signature", W - 180, H - 65);
   return canvas;
 }
 
@@ -2114,18 +1874,13 @@ function openSlipModal(idx) {
   const r = recentOpenList[idx];
   if (!r) return;
   activeSlipItem = r;
-
   const canvas = buildSlipCanvas(r);
   activeSlipDataUrl = canvas.toDataURL("image/png");
   document.getElementById("slipPreviewImg").src = activeSlipDataUrl;
   document.getElementById("slipModalTitle").textContent = `${r.party} • Pavati #${r.p_no || ""}`;
-
-  const grpMap = getPartyGroupMap();
-  document.getElementById("slipWaGroupName").value = grpMap[r.party] || "";
-
+  document.getElementById("slipWaGroupName").value = getPartyGroupMap()[r.party] || "";
   const cache = getMasterCache();
   document.getElementById("slipWaPhone").value = (cache.phones && cache.phones[r.party]) || "";
-
   canvas.toBlob(blob => { activeSlipBlob = blob; }, "image/png");
   document.getElementById("slipModal").style.display = "flex";
 }
@@ -2144,66 +1899,45 @@ function formatSlipText(r) {
 }
 
 function copyTextSafe(txt) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).catch(() => {});
-  }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {});
 }
 
 async function manualPhotoOnly(idx) {
   const r = recentOpenList[idx];
   if (!r) return;
-  const grpMap = getPartyGroupMap();
-  const grpName = grpMap[r.party] || "";
   const canvas = buildSlipCanvas(r);
   const fileName = `Pavati_${r.p_no || "hanuman"}.png`;
-
   if (navigator.share) {
     try {
       const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
       if (blob) {
         const file = new File([blob], fileName, { type: "image/png" });
         if (!navigator.canShare || navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            title: `Pavati #${r.p_no || ""}`
-          });
+          await navigator.share({ files: [file], title: `Pavati #${r.p_no || ""}` });
           return;
         }
       }
     } catch (e) {}
   }
-
   const a = document.createElement("a");
   a.href = canvas.toDataURL("image/png");
   a.download = fileName;
   a.click();
-  alert(grpName
-    ? `Slip photo download ho gayi hai. WhatsApp me "${grpName}" group kholkar photo attach karein.`
-    : "Slip photo download ho gayi hai. WhatsApp me party group kholkar photo attach karein."
-  );
   window.open("https://web.whatsapp.com/", "_blank");
 }
 
 function manualTextOnly(idx) {
   const r = recentOpenList[idx];
   if (!r) return;
-  const grpMap = getPartyGroupMap();
-  const grpName = grpMap[r.party] || "";
   const txt = formatSlipText(r);
   copyTextSafe(txt);
-  alert(grpName
-    ? `Text copy ho gaya hai! WhatsApp khul raha hai—"${grpName}" group me paste karke send karein.`
-    : "Text copy ho gaya hai! WhatsApp khul raha hai—party group me paste karke send karein."
-  );
   window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank");
 }
 
 function sendSlipTextOnly() {
   if (!activeSlipItem) return;
-  const grpName = document.getElementById("slipWaGroupName").value.trim();
-  savePartyGroupName(activeSlipItem.party, grpName);
+  savePartyGroupName(activeSlipItem.party, document.getElementById("slipWaGroupName").value.trim());
   renderRecent();
-
   let phone = document.getElementById("slipWaPhone").value.replace(/\D/g, "");
   if (phone.length === 10) phone = "91" + phone;
   const text = formatSlipText(activeSlipItem);
@@ -2213,46 +1947,29 @@ function sendSlipTextOnly() {
 
 async function shareSlipPhotoOnly() {
   if (!activeSlipItem) return;
-  const grpName = document.getElementById("slipWaGroupName").value.trim();
-  savePartyGroupName(activeSlipItem.party, grpName);
+  savePartyGroupName(activeSlipItem.party, document.getElementById("slipWaGroupName").value.trim());
   renderRecent();
-
   const fileName = `Pavati_${activeSlipItem.p_no || "hanuman"}.png`;
-
   if (navigator.share && activeSlipBlob) {
     try {
       const file = new File([activeSlipBlob], fileName, { type: "image/png" });
       if (!navigator.canShare || navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          files: [file],
-          title: `Pavati #${activeSlipItem.p_no || ""}`
-        });
+        await navigator.share({ files: [file], title: `Pavati #${activeSlipItem.p_no || ""}` });
         return;
       }
     } catch (e) {}
   }
-
   const a = document.createElement("a");
   a.href = activeSlipDataUrl;
   a.download = fileName;
   a.click();
-
   let phone = document.getElementById("slipWaPhone").value.replace(/\D/g, "");
   if (phone.length === 10) phone = "91" + phone;
-  alert(grpName
-    ? `Slip photo download ho gayi hai. WhatsApp khul raha hai—"${grpName}" group me bhej dein.`
-    : "Slip photo download ho gayi hai. WhatsApp khul raha hai—party group me bhej dein."
-  );
   window.open(phone ? `https://wa.me/${phone}` : "https://web.whatsapp.com/", "_blank");
 }
 
 function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
 function clearForm() {
@@ -2269,25 +1986,13 @@ function clearForm() {
 
 async function submitEntry() {
   const apiUrl = (localStorage.getItem(STORAGE_URL_KEY) || "").trim();
-  if (!apiUrl) {
-    toggleSettings();
-    setStatus("Pehle ⚙️ URL me Google Apps Script URL dalein!", "#ffcccc");
-    return;
-  }
-
   const isDo = entryMode === "DO";
   const docLabel = isDo ? "DO NO." : "Pavati No.";
   const pnoVal = document.getElementById("p_no").value.trim();
-  if (!pnoVal) {
-    setStatus(`${docLabel} khali nahi reh sakta!`, "#ffcccc");
-    document.getElementById("p_no").focus();
-    return;
-  }
-
+  if (!pnoVal) { setStatus(`${docLabel} khali nahi reh sakta!`, "#ffcccc"); document.getElementById("p_no").focus(); return; }
   if (isDuplicatePno(pnoVal)) {
     setStatus(`Duplicate ${docLabel} (${pnoVal})! Ye pehle se darj hai.`, "#ffcccc");
-    alert(`Duplicate ${docLabel}!\n${docLabel} "${pnoVal}" pehle se entry me maujood hai. Kripya naya number dalein.`);
-    document.getElementById("p_no").focus();
+    alert(`Duplicate ${docLabel}!\n${docLabel} "${pnoVal}" pehle se entry me maujood hai.`);
     return;
   }
 
@@ -2315,6 +2020,15 @@ async function submitEntry() {
     return;
   }
 
+  if (!apiUrl) {
+    rememberMaster(payload.party, payload.token, payload.quality, payload.press_name, tempoVal);
+    prependStoredRecord(payload);
+    enqueuePendingPayload(payload);
+    setStatus(`Saved locally! ${docLabel} ${payload.p_no} (URL set karne par sync hoga).`, "#fff3cd");
+    clearForm();
+    return;
+  }
+
   const btn = document.getElementById("saveBtn");
   btn.disabled = true;
   btn.textContent = "CHECKING & SYNCING...";
@@ -2328,15 +2042,11 @@ async function submitEntry() {
     if (checkData && checkData.status === "ok" && Array.isArray(checkData.records)) {
       const merged = mergeCloudWithLocal(checkData.records);
       saveStoredRecords(merged);
-      renderRecent();
-      populateDashDropdowns();
-      renderDashboard();
-      populateDoPressDropdown();
-      renderDoReportTab();
       if (isDuplicatePno(pnoVal, merged)) {
         applyNextSerialPno(merged);
+        renderRecent();
         setStatus(`Duplicate ${docLabel} (${pnoVal})! Cloud me pehle se hai.`, "#ffcccc");
-        alert(`Duplicate ${docLabel}!\n${docLabel} "${pnoVal}" cloud me pehle se save hai. Agla serial set kar diya gaya hai.`);
+        alert(`Duplicate ${docLabel}! Cloud me "${pnoVal}" pehle se save hai.`);
         return;
       }
     }
@@ -2347,23 +2057,20 @@ async function submitEntry() {
       body: JSON.stringify(payload)
     });
     const json = await res.json();
+    rememberMaster(payload.party, payload.token, payload.quality, payload.press_name, tempoVal);
+    prependStoredRecord(payload);
     if (json.status === "ok") {
-      rememberMaster(payload.party, payload.token, payload.quality, payload.press_name, tempoVal);
-      prependStoredRecord(payload);
       setStatus(`Saved! ${docLabel} ${payload.p_no} sync ho gaya.`, "#d4edda");
-      clearForm();
     } else {
-      rememberMaster(payload.party, payload.token, payload.quality, payload.press_name, tempoVal);
-      prependStoredRecord(payload);
       enqueuePendingPayload(payload);
       setStatus("Saved locally (Cloud retry queued): " + (json.message || "Sync failed"), "#fde68a");
-      clearForm();
     }
+    clearForm();
   } catch (err) {
     rememberMaster(payload.party, payload.token, payload.quality, payload.press_name, tempoVal);
     prependStoredRecord(payload);
     enqueuePendingPayload(payload);
-    setStatus("Saved offline! Net aane par sync hoga: " + err.message, "#fde68a");
+    setStatus("Saved offline! Net aane par sync hoga.", "#fde68a");
     clearForm();
   } finally {
     btn.disabled = false;
