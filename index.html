@@ -399,6 +399,11 @@
         </select>
       </div>
       <div class="dash-filters">
+        <select id="doPartyFilter" onchange="renderDoReportTab()" style="grid-column: 1 / -1;">
+          <option value="ALL">ALL PARTIES</option>
+        </select>
+      </div>
+      <div class="dash-filters">
         <div class="dash-cal-group">
           <input type="text" id="doDateFilter" readonly inputmode="none" tabindex="-1" onfocus="this.blur()" placeholder="ALL DATES" onpointerdown="event.preventDefault(); openCalendarPopup('do');" onclick="openCalendarPopup('do')">
           <button type="button" class="dash-cal-btn" onclick="openCalendarPopup('do')">📅</button>
@@ -661,7 +666,7 @@ function switchTab(tab) {
   document.getElementById("tabDashBtn").classList.toggle("active", tab === "dash");
   document.getElementById("tabDoBtn").classList.toggle("active", tab === "doreport");
   if (tab === "dash") { populateDashDropdowns(); renderDashboard(); }
-  else if (tab === "doreport") { populateDoPressDropdown(); renderDoReportTab(); }
+  else if (tab === "doreport") { populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab(); }
 }
 
 window.addEventListener("beforeinstallprompt", (e) => {
@@ -920,7 +925,7 @@ async function pullFromCloud(silent = true) {
       const mergedRecs = mergeCloudWithLocal(Array.isArray(data.records) ? data.records : []);
       saveStoredRecords(mergedRecs);
       applyNextSerialPno(mergedRecs);
-      renderRecent(); populateDashDropdowns(); renderDashboard(); populateDoPressDropdown(); renderDoReportTab();
+      renderRecent(); populateDashDropdowns(); renderDashboard(); populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab();
       const mCache = getMasterCache(), tCount = getTempoList().length, qCount = getPendingQueue().length;
       document.getElementById("syncMeta").textContent = `P:${mCache.parties.length} • T:${mCache.tokens.length} • Q:${mCache.qualities.length} • Tempo:${tCount} • ${mergedRecs.length} Rows` + (qCount ? ` • ${qCount} Pending` : "");
       if (!silent) setStatus(`Synced! Data: ${mergedRecs.length} rows`, "#d4edda");
@@ -977,7 +982,7 @@ async function saveDoSplitStatus() {
     if (sameId || sameDoc) { r.ok_bales = ok; r.pending_bales = pending; r.report_status = nextSt; }
   }
   saveStoredRecords(all); closeModal("doStatusModal");
-  renderRecent(); renderDashboard(); populateDoPressDropdown(); renderDoReportTab();
+  renderRecent(); renderDashboard(); populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab();
   const apiUrl = (localStorage.getItem(STORAGE_URL_KEY) || "").trim();
   if (apiUrl && activeDoEditItem.sync_id) {
     try { await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "update_status", sync_id: activeDoEditItem.sync_id, ok_bales: ok, pending_bales: pending, report_status: nextSt }) }); } catch (e) {}
@@ -995,8 +1000,30 @@ function populateDoPressDropdown() {
   if (presses.includes(cur)) sel.value = cur;
 }
 
+function populateDoPartyDropdown() {
+  const sel = document.getElementById("doPartyFilter");
+  if (!sel) return;
+  const cur = sel.value || "ALL";
+  const parties = Array.from(new Set(getAllDoRows().map(r => String(r.party || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
+  sel.innerHTML = `<option value="ALL">ALL PARTIES (${parties.length})</option>` + parties.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");
+  if (parties.includes(cur)) sel.value = cur;
+}
+
+function existsInSelect(sel, val) {
+  return Boolean(sel && val && Array.from(sel.options).some(o => o.value === val));
+}
+
 function clearDoDate() { document.getElementById("doDateFilter").value = ""; renderDoReportTab(); }
-function filterDoByParty(ptyName) { document.getElementById("doSearchInp").value = ptyName || ""; renderDoReportTab(); }
+
+function filterDoByParty(ptyName) {
+  const sel = document.getElementById("doPartyFilter");
+  if (sel && ptyName) {
+    sel.value = existsInSelect(sel, ptyName) ? ptyName : "ALL";
+  }
+  document.getElementById("doSearchInp").value = existsInSelect(sel, ptyName) ? "" : (ptyName || "");
+  renderDoReportTab();
+}
+
 function getPriorityScore(r) { const sp = getDoSplit(r); return sp.pending <= 0 ? -1000 : (daysPendingCount(r.v_date) * 100) + sp.pending; }
 
 function getBaseActiveDoRows() {
@@ -1008,14 +1035,16 @@ function getBaseActiveDoRows() {
 function getFilteredDoRows() {
   const stFilter = document.getElementById("doStatusFilter").value;
   const pressFilter = document.getElementById("doPressFilter").value;
+  const partyFilter = document.getElementById("doPartyFilter") ? document.getElementById("doPartyFilter").value : "ALL";
   const q = document.getElementById("doSearchInp").value.trim().toLowerCase();
   return getBaseActiveDoRows().filter(r => {
-    const sp = getDoSplit(r), pr = String(r.press_name || "").trim();
+    const sp = getDoSplit(r), pr = String(r.press_name || "").trim(), pty = String(r.party || "").trim();
     if (stFilter === "PENDING" && sp.pending <= 0) return false;
     if (stFilter === "PARTIAL" && sp.status !== "PARTIAL") return false;
     if (stFilter === "OK" && sp.status !== "OK") return false;
     if (pressFilter !== "ALL" && pr !== pressFilter) return false;
-    if (q && !`${r.v_date} ${r.p_no} ${r.party} ${r.token} ${r.quality} ${r.bale_no} ${r.than || ""} ${pr} ${sp.status}`.toLowerCase().includes(q)) return false;
+    if (partyFilter !== "ALL" && pty !== partyFilter) return false;
+    if (q && !`${r.v_date} ${r.p_no} ${pty} ${r.token} ${r.quality} ${r.bale_no} ${r.than || ""} ${pr} ${sp.status}`.toLowerCase().includes(q)) return false;
     return true;
   }).sort((a, b) => getPriorityScore(b) - getPriorityScore(a));
 }
@@ -1024,8 +1053,10 @@ function getDoSmartLabel() {
   const parts = [`DO ${document.getElementById("doStatusFilter").value}`];
   const dt = document.getElementById("doDateFilter").value.trim();
   const pr = document.getElementById("doPressFilter").value;
+  const pty = document.getElementById("doPartyFilter") ? document.getElementById("doPartyFilter").value : "ALL";
   if (dt) parts.push(dt);
   if (pr !== "ALL") parts.push(pr);
+  if (pty !== "ALL") parts.push(pty);
   return parts.join(" | ");
 }
 
@@ -1208,19 +1239,19 @@ function openDoReportPhoto() {
 function openPartyWiseDoPhoto() {
   const doRows = getFilteredDoRows();
   if (!doRows.length) { alert("Is filter ke liye koi DO entry nahi mili!"); return; }
+  const selParty = document.getElementById("doPartyFilter") ? document.getElementById("doPartyFilter").value : "ALL";
+  if (selParty && selParty !== "ALL") {
+    showReportCanvasInModal(
+      buildRegisterReportCanvas(doRows, { isDoReport: true, partyLabel: `${selParty} | ${getDoSmartLabel()}` }),
+      `PARTY DO PHOTO — ${selParty}`,
+      `DO_${selParty}`
+    );
+    return;
+  }
   const grouped = {};
   for (const r of doRows) { const p = String(r.party || "No Party").trim(); grouped[p] = grouped[p] || []; grouped[p].push(r); }
   const entries = Object.entries(grouped);
   showReportCanvasInModal(buildRegisterReportCanvas(entries[0][1], { isDoReport: true, partyLabel: `${entries[0][0]} | ${getDoSmartLabel()}` }), `PARTY DO PHOTO — ${entries[0][0]}`, `DO_${entries[0][0]}`);
-  if (entries.length > 1) {
-    setTimeout(() => {
-      for (let i = 1; i < entries.length; i++) {
-        const a = document.createElement("a");
-        a.href = buildRegisterReportCanvas(entries[i][1], { isDoReport: true, partyLabel: `${entries[i][0]} | ${getDoSmartLabel()}` }).toDataURL("image/png");
-        a.download = `DO_${entries[i][0].replace(/[^a-zA-Z0-9_-]/g, "_")}.png`; a.click();
-      }
-    }, 350);
-  }
 }
 
 function openRegisterReportModal() {
@@ -1375,7 +1406,7 @@ function pickTodayDate() { selectCalDate(todayStr()); }
 
 function prependStoredRecord(item) {
   const list = getStoredRecords(); list.unshift(item); saveStoredRecords(list.slice(0, 300));
-  renderRecent(); populateDashDropdowns(); renderDashboard(); populateDoPressDropdown(); renderDoReportTab();
+  renderRecent(); populateDashDropdowns(); renderDashboard(); populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab();
 }
 
 function renderRecent() {
@@ -1497,7 +1528,7 @@ async function submitEntry() {
 document.getElementById("v_date").value = todayStr();
 document.getElementById("apiUrlInput").value = localStorage.getItem(STORAGE_URL_KEY) || "";
 setEntryMode("PAVATI");
-renderRecent(); populateDashDropdowns(); renderDashboard(); populateDoPressDropdown(); renderDoReportTab();
+renderRecent(); populateDashDropdowns(); renderDashboard(); populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab();
 pullFromCloud(true);
 </script>
 </body>
