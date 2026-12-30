@@ -14,134 +14,139 @@
 <title>Hanuman Transport - Smart App</title>
 <style>
   * { box-sizing: border-box; font-family: Arial, sans-serif; }
-  body { margin: 0; background: #eef2f7; color: #1a202c; }
-  .header { background: #1f497d; color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 25; gap: 6px; }
-  .header h1 { margin: 0; font-size: 14px; letter-spacing: 0.3px; }
-  .header small { color: #d8e6f8; font-size: 10px; }
+  body { margin: 0; background: #e6ecf5; color: #0f172a; font-size: 14px; }
+  .header { background: linear-gradient(135deg, #1f497d, #0f294a); color: #fff; padding: 13px 14px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 25; gap: 6px; box-shadow: 0 2px 8px rgba(15,23,42,0.22); }
+  .header h1 { margin: 0; font-size: 16px; letter-spacing: 0.4px; }
+  .header small { color: #dbeafe; font-size: 11px; font-weight: bold; }
   .hdr-btns { display: flex; gap: 5px; align-items: center; }
-  .gear-btn { background: #16365c; color: #fff; border: 1px solid #6b9ed4; border-radius: 6px; padding: 6px 8px; font-size: 11px; font-weight: bold; cursor: pointer; }
-  .sync-btn { background: #25D366; color: #fff; border: none; border-radius: 6px; padding: 6px 9px; font-size: 11px; font-weight: bold; cursor: pointer; }
-  .install-btn { display: none; background: #f59e0b; color: #111; border: none; border-radius: 6px; padding: 6px 9px; font-size: 11px; font-weight: bold; cursor: pointer; }
+  .gear-btn { background: #16365c; color: #fff; border: 1px solid #93c5fd; border-radius: 7px; padding: 7px 9px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .sync-btn { background: #16a34a; color: #fff; border: none; border-radius: 7px; padding: 7px 10px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .install-btn { display: none; background: #f59e0b; color: #111; border: none; border-radius: 7px; padding: 7px 10px; font-size: 12px; font-weight: bold; cursor: pointer; }
 
-  .nav-tabs { max-width: 520px; margin: 10px auto 0; padding: 0 12px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-  .tab-btn { padding: 9px 6px; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #fff; color: #1f497d; font-size: 11px; font-weight: bold; cursor: pointer; text-align: center; }
-  .tab-btn.active { background: #1f497d; color: #fff; border-color: #1f497d; box-shadow: 0 2px 6px rgba(31,73,125,0.25); }
+  .nav-tabs { max-width: 540px; margin: 10px auto 0; padding: 0 12px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .tab-btn { padding: 10px 6px; border: 2px solid #cbd5e1; border-radius: 9px; background: #fff; color: #1f497d; font-size: 12px; font-weight: bold; cursor: pointer; text-align: center; }
+  .tab-btn.active { background: #1f497d; color: #fff; border-color: #1f497d; box-shadow: 0 3px 8px rgba(31,73,125,0.28); }
 
-  .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: rgba(0,0,0,0.16); padding: 4px; border-radius: 8px; margin-bottom: 12px; }
-  .mode-btn { padding: 8px 6px; border: none; border-radius: 6px; background: transparent; color: #e2e8f0; font-size: 12px; font-weight: bold; cursor: pointer; }
-  .mode-btn.active { background: #fff; color: #16365c; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+  .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: rgba(15,23,42,0.22); padding: 4px; border-radius: 9px; margin-bottom: 12px; }
+  .mode-btn { padding: 9px 6px; border: none; border-radius: 7px; background: transparent; color: #f1f5f9; font-size: 13px; font-weight: bold; cursor: pointer; }
+  .mode-btn.active { background: #fff; color: #0f294a; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
 
-  .container { max-width: 520px; margin: 10px auto; padding: 0 12px 36px; }
-  .install-banner { display: none; background: #fffbeb; border: 1.5px solid #f59e0b; color: #78350f; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; justify-content: space-between; align-items: center; gap: 8px; }
+  .container { max-width: 540px; margin: 10px auto; padding: 0 12px 40px; }
+  .install-banner { display: none; background: #fffbeb; border: 1.5px solid #f59e0b; color: #78350f; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 13px; justify-content: space-between; align-items: center; gap: 8px; }
   .install-banner button { background: #1f497d; color: #fff; border: none; border-radius: 6px; padding: 7px 11px; font-weight: bold; font-size: 12px; cursor: pointer; flex-shrink: 0; }
 
   .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-  .kpi-card { border-radius: 10px; padding: 13px 14px; color: #fff; box-shadow: 0 3px 8px rgba(0,0,0,0.1); }
-  .kpi-card small { display: block; font-size: 11px; font-weight: bold; opacity: 0.92; text-transform: uppercase; }
-  .kpi-card .val { font-size: 24px; font-weight: bold; margin: 4px 0 2px; }
-  .kpi-card .sub { font-size: 11px; opacity: 0.9; }
+  .kpi-card { border-radius: 11px; padding: 14px; color: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.14); }
+  .kpi-card small { display: block; font-size: 12px; font-weight: bold; opacity: 0.95; text-transform: uppercase; }
+  .kpi-card .val { font-size: 26px; font-weight: bold; margin: 4px 0 2px; }
+  .kpi-card .sub { font-size: 12px; opacity: 0.92; }
   .kpi-green { background: linear-gradient(135deg, #16a34a, #15803d); }
-  .kpi-blue { background: linear-gradient(135deg, #1f497d, #16365c); }
+  .kpi-blue { background: linear-gradient(135deg, #0284c7, #1f497d); }
   .kpi-teal { background: linear-gradient(135deg, #0d9488, #0f766e); }
   .kpi-orange { background: linear-gradient(135deg, #ea580c, #c2410c); }
 
   .do-mini-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-  .do-mini-card { background: #fff; border-radius: 8px; padding: 10px 8px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.06); border-top: 3px solid #0284c7; }
+  .do-mini-card { background: #fff; border-radius: 10px; padding: 12px 8px; text-align: center; box-shadow: 0 2px 7px rgba(0,0,0,0.09); border-top: 4px solid #0284c7; }
   .do-mini-card.pend { border-top-color: #d97706; }
   .do-mini-card.ok { border-top-color: #16a34a; }
-  .do-mini-card b { display: block; font-size: 18px; color: #0f172a; }
-  .do-mini-card span { font-size: 10px; font-weight: bold; color: #64748b; }
+  .do-mini-card b { display: block; font-size: 22px; color: #0f172a; }
+  .do-mini-card span { font-size: 11px; font-weight: bold; color: #475569; }
 
-  .prio-high { display: inline-block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; border-radius: 4px; padding: 1px 6px; font-size: 10px; font-weight: bold; margin-left: 4px; }
-  .prio-med { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; border-radius: 4px; padding: 1px 6px; font-size: 10px; font-weight: bold; margin-left: 4px; }
+  .prio-high { display: inline-block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; border-radius: 4px; padding: 2px 6px; font-size: 11px; font-weight: bold; margin-left: 4px; }
+  .prio-med { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; border-radius: 4px; padding: 2px 6px; font-size: 11px; font-weight: bold; margin-left: 4px; }
 
-  .dash-box { background: #fff; border-radius: 10px; padding: 12px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .section-banner { background: linear-gradient(135deg, #1f497d, #0369a1); color: #fff; border-radius: 11px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 3px 8px rgba(15,23,42,0.16); }
+  .section-banner h2 { margin: 0; font-size: 17px; letter-spacing: 0.4px; }
+  .section-banner small { color: #e0f2fe; font-size: 12px; font-weight: bold; }
+
+  .dash-box { background: #fff; border-radius: 11px; padding: 13px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.09); border: 1px solid #e2e8f0; }
   .dash-box-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; }
-  .dash-box-head h3 { margin: 0; font-size: 14px; color: #1f497d; }
+  .dash-box-head h3 { margin: 0; font-size: 15px; color: #1f497d; }
   .dash-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-  .dash-filters select, .dash-filters input { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; font-weight: bold; background: #f8fafc; color: #111; }
+  .dash-filters select, .dash-filters input { width: 100%; padding: 9px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 13px; font-weight: bold; background: #f8fafc; color: #0f172a; }
   .dash-cal-group { display: flex; gap: 4px; align-items: center; }
-  .dash-cal-group input { flex: 1; min-width: 0; padding: 8px 6px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; font-weight: bold; text-align: center; background: #f8fafc; color: #111; cursor: pointer; caret-color: transparent; }
-  .dash-cal-btn { background: #1f497d; color: #fff; border: none; border-radius: 6px; padding: 8px 8px; font-size: 12px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
-  .dash-clr-btn { background: #e2e8f0; color: #1e293b; border: none; border-radius: 6px; padding: 8px 7px; font-size: 11px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
+  .dash-cal-group input { flex: 1; min-width: 0; padding: 9px 6px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 13px; font-weight: bold; text-align: center; background: #f8fafc; color: #0f172a; cursor: pointer; caret-color: transparent; }
+  .dash-cal-btn { background: #1f497d; color: #fff; border: none; border-radius: 7px; padding: 9px 9px; font-size: 13px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
+  .dash-clr-btn { background: #e2e8f0; color: #0f172a; border: none; border-radius: 7px; padding: 9px 8px; font-size: 12px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
   .dash-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .dash-btn-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-  .btn-rep-photo { width: 100%; background: #1f497d; color: #fff; border: none; border-radius: 7px; padding: 10px 6px; font-size: 11px; font-weight: bold; cursor: pointer; }
-  .btn-wa-sum { width: 100%; background: #25D366; color: #fff; border: none; border-radius: 7px; padding: 10px 6px; font-size: 11px; font-weight: bold; cursor: pointer; }
-  .btn-party-wa { width: 100%; background: #0f766e; color: #fff; border: none; border-radius: 7px; padding: 10px 6px; font-size: 11px; font-weight: bold; cursor: pointer; }
+  .btn-rep-photo { width: 100%; background: #1f497d; color: #fff; border: none; border-radius: 8px; padding: 11px 6px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .btn-wa-sum { width: 100%; background: #16a34a; color: #fff; border: none; border-radius: 8px; padding: 11px 6px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .btn-party-wa { width: 100%; background: #0f766e; color: #fff; border: none; border-radius: 8px; padding: 11px 6px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .btn-pty-photo { width: 100%; background: #7c3aed; color: #fff; border: none; border-radius: 8px; padding: 11px 8px; font-size: 13px; font-weight: bold; cursor: pointer; margin-top: 7px; }
 
-  .chk-row { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: bold; color: #334155; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 8px; cursor: pointer; }
-  .chk-row input { width: auto; margin: 0; }
+  .chk-row { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: bold; color: #1e293b; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 7px; padding: 7px 9px; cursor: pointer; }
+  .chk-row input { width: auto; margin: 0; transform: scale(1.15); }
 
-  .party-row { padding: 8px 0; border-bottom: 1px solid #f1f5f9; }
+  .party-row { padding: 9px 0; border-bottom: 1px solid #f1f5f9; }
   .party-row:last-child { border-bottom: none; }
-  .party-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: bold; margin-bottom: 4px; }
-  .bar-bg { width: 100%; height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
-  .bar-fill { height: 100%; background: #20b2aa; border-radius: 99px; }
-  .party-meta { display: flex; justify-content: space-between; font-size: 11px; color: #64748b; margin-top: 3px; }
+  .party-top { display: flex; justify-content: space-between; font-size: 14px; font-weight: bold; margin-bottom: 4px; }
+  .bar-bg { width: 100%; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, #0d9488, #1f497d); border-radius: 99px; }
+  .party-meta { display: flex; justify-content: space-between; font-size: 12px; color: #64748b; margin-top: 3px; }
 
-  .card { background: #20b2aa; color: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 3px 10px rgba(0,0,0,0.12); }
-  .card h2 { margin: 0 0 10px; font-size: 15px; text-align: center; letter-spacing: 0.4px; }
-  .field { margin-bottom: 10px; }
-  .field label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 4px; }
+  .card { background: linear-gradient(160deg, #0f9b8e, #20b2aa); color: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 4px 14px rgba(15,23,42,0.16); }
+  .card h2 { margin: 0 0 11px; font-size: 17px; text-align: center; letter-spacing: 0.4px; }
+  .field { margin-bottom: 11px; }
+  .field label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; }
   .input-group { display: flex; gap: 6px; }
-  .field input, .field select { width: 100%; padding: 10px; border-radius: 6px; border: none; font-size: 15px; font-weight: bold; text-align: center; background: #fff; color: #111; }
+  .field input, .field select { width: 100%; padding: 11px; border-radius: 7px; border: none; font-size: 16px; font-weight: bold; text-align: center; background: #fff; color: #0f172a; }
   .picker-input { cursor: pointer; caret-color: transparent; }
-  .mini-btn { background: #16365c; color: #fff; border: none; border-radius: 6px; padding: 0 12px; font-size: 14px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
-  .preview-box { background: #dcffdc !important; color: #c0392b !important; }
+  .mini-btn { background: #16365c; color: #fff; border: none; border-radius: 7px; padding: 0 13px; font-size: 15px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
+  .preview-box { background: #dcfce7 !important; color: #b91c1c !important; }
   .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .btn-save { width: 100%; background: #28a745; color: #fff; border: none; border-radius: 8px; padding: 13px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 6px; }
-  .btn-clear { width: 100%; background: #ffc107; color: #000; border: none; border-radius: 8px; padding: 11px; font-size: 14px; font-weight: bold; cursor: pointer; margin-top: 8px; }
-  .status { margin-top: 10px; text-align: center; font-size: 13px; font-weight: bold; min-height: 20px; color: #fff3cd; }
-  .settings-box { display: none; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
-  .settings-box input { width: 100%; padding: 8px; border: 1px solid #94a3b8; border-radius: 6px; font-size: 13px; margin: 6px 0 10px; }
-  .btn-url { background: #1f497d; color: #fff; border: none; border-radius: 6px; padding: 8px 14px; font-weight: bold; cursor: pointer; }
+  .btn-save { width: 100%; background: #16a34a; color: #fff; border: none; border-radius: 9px; padding: 14px; font-size: 17px; font-weight: bold; cursor: pointer; margin-top: 6px; box-shadow: 0 3px 8px rgba(0,0,0,0.18); }
+  .btn-clear { width: 100%; background: #facc15; color: #0f172a; border: none; border-radius: 9px; padding: 11px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 8px; }
+  .status { margin-top: 10px; text-align: center; font-size: 14px; font-weight: bold; min-height: 22px; color: #fef9c3; }
+  .settings-box { display: none; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+  .settings-box input { width: 100%; padding: 9px; border: 1px solid #94a3b8; border-radius: 7px; font-size: 14px; margin: 6px 0 10px; }
+  .btn-url { background: #1f497d; color: #fff; border: none; border-radius: 7px; padding: 9px 15px; font-weight: bold; cursor: pointer; }
 
-  .recent { background: #fff; border-radius: 10px; padding: 12px; margin-top: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .recent { background: #fff; border-radius: 11px; padding: 13px; margin-top: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.09); border: 1px solid #e2e8f0; }
   .recent-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
-  .recent-head h3 { margin: 0; font-size: 14px; color: #1f497d; }
-  .filter-inp { padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; width: 145px; }
-  .item { border-bottom: 1px solid #e2e8f0; padding: 9px 2px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .recent-head h3 { margin: 0; font-size: 15px; color: #1f497d; }
+  .filter-inp { padding: 7px 9px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 13px; width: 155px; }
+  .item { border-bottom: 1px solid #e2e8f0; padding: 10px 4px; font-size: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .item:last-child { border-bottom: none; }
-  .item-click { cursor: pointer; }
-  .item-click:hover { background: #f8fafc; }
-  .grp-tag { display: inline-block; background: #e6fffa; color: #0f766e; border: 1px solid #99f6e4; border-radius: 4px; padding: 1px 6px; font-size: 10px; font-weight: bold; margin-top: 2px; margin-right: 4px; }
-  .do-tag { display: inline-block; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 4px; padding: 1px 6px; font-size: 10px; font-weight: bold; margin-top: 2px; }
-  .st-toggle-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; border-radius: 4px; padding: 3px 8px; font-size: 11px; font-weight: bold; cursor: pointer; }
-  .st-toggle-part { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; border-radius: 4px; padding: 3px 8px; font-size: 11px; font-weight: bold; cursor: pointer; }
-  .st-toggle-pend { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; border-radius: 4px; padding: 3px 8px; font-size: 11px; font-weight: bold; cursor: pointer; }
-  .item-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; flex-shrink: 0; width: 148px; }
-  .btn-grp-send { grid-column: 1 / -1; background: #0f766e; color: #fff; border: none; border-radius: 5px; padding: 6px 8px; font-size: 11px; font-weight: bold; cursor: pointer; }
-  .btn-slip { background: #128C7E; color: #fff; border: none; border-radius: 5px; padding: 6px 6px; font-size: 10px; font-weight: bold; cursor: pointer; }
-  .btn-wa { background: #25D366; color: #fff; border: none; border-radius: 5px; padding: 6px 6px; font-size: 10px; font-weight: bold; cursor: pointer; }
+  .item-click { cursor: pointer; border-radius: 6px; }
+  .item-click:hover { background: #eff6ff; }
+  .grp-tag { display: inline-block; background: #e6fffa; color: #0f766e; border: 1px solid #99f6e4; border-radius: 4px; padding: 2px 6px; font-size: 11px; font-weight: bold; margin-top: 3px; margin-right: 4px; }
+  .do-tag { display: inline-block; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 4px; padding: 2px 6px; font-size: 11px; font-weight: bold; margin-top: 3px; }
+  .st-toggle-ok { background: #dcfce7; color: #166534; border: 1.5px solid #86efac; border-radius: 6px; padding: 6px 9px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .st-toggle-part { background: #e0f2fe; color: #0369a1; border: 1.5px solid #7dd3fc; border-radius: 6px; padding: 6px 9px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .st-toggle-pend { background: #fef3c7; color: #92400e; border: 1.5px solid #fcd34d; border-radius: 6px; padding: 6px 9px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .item-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; flex-shrink: 0; width: 152px; }
+  .btn-grp-send { grid-column: 1 / -1; background: #0f766e; color: #fff; border: none; border-radius: 6px; padding: 7px 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .btn-slip { background: #128C7E; color: #fff; border: none; border-radius: 6px; padding: 7px 6px; font-size: 11px; font-weight: bold; cursor: pointer; }
+  .btn-wa { background: #16a34a; color: #fff; border: none; border-radius: 6px; padding: 7px 6px; font-size: 11px; font-weight: bold; cursor: pointer; }
 
-  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 50; justify-content: center; align-items: center; padding: 14px; }
-  .modal-card { background: #fff; color: #111; width: 100%; max-width: 410px; border-radius: 12px; padding: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.58); z-index: 50; justify-content: center; align-items: center; padding: 14px; }
+  .modal-card { background: #fff; color: #0f172a; width: 100%; max-width: 420px; border-radius: 13px; padding: 15px; box-shadow: 0 10px 28px rgba(0,0,0,0.3); }
   .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  .modal-head h3 { margin: 0; font-size: 15px; color: #1f497d; }
-  .close-x { background: #dc3545; color: #fff; border: none; border-radius: 6px; padding: 4px 9px; font-weight: bold; cursor: pointer; }
-  .search-box { width: 100%; padding: 9px 10px; border: 1.5px solid #20b2aa; border-radius: 7px; font-size: 14px; font-weight: bold; margin-bottom: 8px; }
-  .popup-list { max-height: 230px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 7px; }
-  .popup-option { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-size: 14px; font-weight: bold; cursor: pointer; }
-  .popup-option:hover, .popup-option.active { background: #20b2aa; color: #fff; }
+  .modal-head h3 { margin: 0; font-size: 16px; color: #1f497d; }
+  .close-x { background: #dc3545; color: #fff; border: none; border-radius: 7px; padding: 5px 10px; font-weight: bold; cursor: pointer; }
+  .search-box { width: 100%; padding: 10px 12px; border: 2px solid #0d9488; border-radius: 8px; font-size: 15px; font-weight: bold; margin-bottom: 8px; }
+  .popup-list { max-height: 250px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 8px; }
+  .popup-option { padding: 12px 13px; border-bottom: 1px solid #f1f5f9; font-size: 15px; font-weight: bold; cursor: pointer; }
+  .popup-option:hover, .popup-option.active { background: #0d9488; color: #fff; }
   .popup-option:last-child { border-bottom: none; }
 
   .cal-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-  .cal-nav button { background: #1f497d; color: #fff; border: none; border-radius: 6px; padding: 6px 12px; font-weight: bold; cursor: pointer; }
+  .cal-nav button { background: #1f497d; color: #fff; border: none; border-radius: 7px; padding: 7px 13px; font-weight: bold; font-size: 14px; cursor: pointer; }
   .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
-  .cal-dow { font-size: 11px; font-weight: bold; color: #1f497d; padding: 4px 0; }
-  .cal-day { padding: 8px 0; border: none; border-radius: 6px; background: #f8fafc; font-weight: bold; font-size: 13px; cursor: pointer; }
-  .cal-day:hover { background: #20b2aa; color: #fff; }
-  .cal-today { background: #28a745; color: #fff; }
+  .cal-dow { font-size: 12px; font-weight: bold; color: #1f497d; padding: 4px 0; }
+  .cal-day { padding: 9px 0; border: none; border-radius: 7px; background: #f8fafc; font-weight: bold; font-size: 14px; cursor: pointer; }
+  .cal-day:hover { background: #0d9488; color: #fff; }
+  .cal-today { background: #16a34a; color: #fff; }
 
   .slip-img-wrap { text-align: center; max-height: 360px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px; background: #f8fafc; margin-bottom: 10px; }
   .slip-img-wrap img { max-width: 100%; height: auto; border-radius: 4px; }
-  .slip-cfg-box { background: #f1f5f9; border-radius: 8px; padding: 8px; margin-bottom: 8px; }
-  .slip-cfg-box label { display: block; font-size: 11px; font-weight: bold; color: #334155; margin-bottom: 3px; }
-  .slip-cfg-box input { width: 100%; padding: 7px; border: 1px solid #94a3b8; border-radius: 6px; font-size: 13px; font-weight: bold; margin-bottom: 6px; }
+  .slip-cfg-box { background: #f1f5f9; border-radius: 8px; padding: 9px; margin-bottom: 8px; }
+  .slip-cfg-box label { display: block; font-size: 12px; font-weight: bold; color: #334155; margin-bottom: 3px; }
+  .slip-cfg-box input { width: 100%; padding: 8px; border: 1px solid #94a3b8; border-radius: 7px; font-size: 14px; font-weight: bold; margin-bottom: 6px; }
   .slip-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .slip-btns button { padding: 10px; border: none; border-radius: 7px; font-weight: bold; font-size: 12px; cursor: pointer; color: #fff; }
-  .do-detail-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 9px 10px; margin-bottom: 10px; font-size: 12px; color: #0f172a; line-height: 1.5; }
+  .slip-btns button { padding: 11px; border: none; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; color: #fff; }
+  .do-detail-box { background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; font-size: 14px; color: #0f172a; line-height: 1.55; }
   .do-detail-box b { color: #1e3a8a; }
 </style>
 </head>
@@ -171,7 +176,7 @@
   </div>
 
   <div class="settings-box" id="settingsBox">
-    <label style="font-size:12px;font-weight:bold;">Google Apps Script Web App URL:</label>
+    <label style="font-size:13px;font-weight:bold;">Google Apps Script Web App URL:</label>
     <input type="text" id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
     <button type="button" class="btn-url" onclick="saveApiUrl()">Save URL</button>
   </div>
@@ -189,7 +194,7 @@
         <div class="field">
           <label>Date (Calendar 📅)</label>
           <div class="input-group">
-            <input type="text" id="v_date" readonly inputmode="none" class="picker-input" onpointerdown="event.preventDefault(); openCalendarPopup('entry');" onclick="openCalendarPopup('entry')">
+            <input type="text" id="v_date" readonly inputmode="none" tabindex="-1" onfocus="this.blur()" class="picker-input" onpointerdown="event.preventDefault(); openCalendarPopup('entry');" onclick="openCalendarPopup('entry')">
             <button type="button" class="mini-btn" onclick="openCalendarPopup('entry')">📅</button>
           </div>
         </div>
@@ -202,7 +207,7 @@
       <div class="field">
         <label>Party Name (Tap for List)</label>
         <div class="input-group">
-          <input type="text" id="party" readonly inputmode="none" class="picker-input" placeholder="Tap for Party List" onpointerdown="event.preventDefault(); openSearchPopup('party');" onclick="openSearchPopup('party')">
+          <input type="text" id="party" readonly inputmode="none" tabindex="-1" onfocus="this.blur()" class="picker-input" placeholder="Tap for Party List" onpointerdown="event.preventDefault(); openSearchPopup('party');" onclick="openSearchPopup('party')">
           <button type="button" class="mini-btn" onclick="openSearchPopup('party')">🔍</button>
         </div>
       </div>
@@ -211,14 +216,14 @@
         <div class="field">
           <label>Token No (Tap for List)</label>
           <div class="input-group">
-            <input type="text" id="token" readonly inputmode="none" class="picker-input" placeholder="Tap for Token" onpointerdown="event.preventDefault(); openSearchPopup('token');" onclick="openSearchPopup('token')">
+            <input type="text" id="token" readonly inputmode="none" tabindex="-1" onfocus="this.blur()" class="picker-input" placeholder="Tap for Token" onpointerdown="event.preventDefault(); openSearchPopup('token');" onclick="openSearchPopup('token')">
             <button type="button" class="mini-btn" onclick="openSearchPopup('token')">🔍</button>
           </div>
         </div>
         <div class="field">
           <label>Quality (Tap for List)</label>
           <div class="input-group">
-            <input type="text" id="quality" readonly inputmode="none" class="picker-input" placeholder="Tap for Quality" onpointerdown="event.preventDefault(); openSearchPopup('quality');" onclick="openSearchPopup('quality')">
+            <input type="text" id="quality" readonly inputmode="none" tabindex="-1" onfocus="this.blur()" class="picker-input" placeholder="Tap for Quality" onpointerdown="event.preventDefault(); openSearchPopup('quality');" onclick="openSearchPopup('quality')">
             <button type="button" class="mini-btn" onclick="openSearchPopup('quality')">🔍</button>
           </div>
         </div>
@@ -249,12 +254,11 @@
         </div>
       </div>
 
-      <!-- D.O. SPECIFIC FIELD: PRESS NAME ONLY -->
       <div id="doExtraFields" style="display:none;">
         <div class="field">
           <label>Press Name (Tap for List)</label>
           <div class="input-group">
-            <input type="text" id="press_name" readonly inputmode="none" class="picker-input" placeholder="Tap for Press" onpointerdown="event.preventDefault(); openSearchPopup('press');" onclick="openSearchPopup('press')">
+            <input type="text" id="press_name" readonly inputmode="none" tabindex="-1" onfocus="this.blur()" class="picker-input" placeholder="Tap for Press" onpointerdown="event.preventDefault(); openSearchPopup('press');" onclick="openSearchPopup('press')">
             <button type="button" class="mini-btn" onclick="openSearchPopup('press')">🔍</button>
           </div>
         </div>
@@ -270,12 +274,17 @@
         <h3 id="recentHeading">Recent Open Entries</h3>
         <input type="text" id="dataFilterInp" class="filter-inp" placeholder="Search Party / Token / No..." oninput="renderRecent()">
       </div>
-      <div id="recentList"><div style="color:#64748b;font-size:12px;">Data load ho raha hai...</div></div>
+      <div id="recentList"><div style="color:#64748b;font-size:13px;">Data load ho raha hai...</div></div>
     </div>
   </div>
 
   <!-- TAB 2: DASHBOARD VIEW -->
   <div id="dashView" style="display:none;">
+    <div class="section-banner">
+      <h2>HANUMAN TRANSPORT — DASHBOARD</h2>
+      <small>MALEGAON • LIVE BALES & REGISTER REPORT</small>
+    </div>
+
     <div class="kpi-grid">
       <div class="kpi-card kpi-green">
         <small>Today Bales</small>
@@ -302,7 +311,7 @@
     <div class="dash-box">
       <div class="dash-box-head">
         <h3>Register Report Photo & Filter</h3>
-        <button type="button" class="mini-btn" style="padding:5px 9px;font-size:11px;" onclick="resetDashFilters()">ALL</button>
+        <button type="button" class="mini-btn" style="padding:6px 10px;font-size:12px;" onclick="resetDashFilters()">ALL</button>
       </div>
       <div class="dash-filters">
         <select id="dashTypeFilter" onchange="renderDashboard()">
@@ -322,12 +331,12 @@
           <option value="ALL">ALL PARTIES</option>
         </select>
         <div class="dash-cal-group">
-          <input type="text" id="dashDateFilter" readonly inputmode="none" placeholder="ALL DATES" onpointerdown="event.preventDefault(); openCalendarPopup('dash');" onclick="openCalendarPopup('dash')">
+          <input type="text" id="dashDateFilter" readonly inputmode="none" tabindex="-1" onfocus="this.blur()" placeholder="ALL DATES" onpointerdown="event.preventDefault(); openCalendarPopup('dash');" onclick="openCalendarPopup('dash')">
           <button type="button" class="dash-cal-btn" onclick="openCalendarPopup('dash')">📅</button>
           <button type="button" class="dash-clr-btn" onclick="clearDashDate()">✕</button>
         </div>
       </div>
-      <div id="dashFilteredSummary" style="font-size:12px;font-weight:bold;color:#1f497d;margin-bottom:8px;">Filtered: 0 • 0 Bales</div>
+      <div id="dashFilteredSummary" style="font-size:13px;font-weight:bold;color:#1f497d;margin-bottom:8px;">Filtered: 0 • 0 Bales</div>
       <div class="dash-btn-row">
         <button type="button" class="btn-rep-photo" onclick="openRegisterReportModal()">🖼️ REPORT PHOTO</button>
         <button type="button" class="btn-wa-sum" onclick="sendDashboardWhatsApp()">💬 WA TEXT REPORT</button>
@@ -339,7 +348,7 @@
         <h3>Party-Wise Bales Summary</h3>
         <small style="color:#64748b;font-weight:bold;">Highest First</small>
       </div>
-      <div id="dashPartyList"><div style="color:#64748b;font-size:12px;">Data nahi hai.</div></div>
+      <div id="dashPartyList"><div style="color:#64748b;font-size:13px;">Data nahi hai.</div></div>
     </div>
 
     <div class="dash-box">
@@ -347,12 +356,17 @@
         <h3>Date-Wise Bales Summary</h3>
         <small style="color:#64748b;font-weight:bold;">Latest First</small>
       </div>
-      <div id="dashDateList"><div style="color:#64748b;font-size:12px;">Data nahi hai.</div></div>
+      <div id="dashDateList"><div style="color:#64748b;font-size:13px;">Data nahi hai.</div></div>
     </div>
   </div>
 
   <!-- TAB 3: DO REPORT VIEW -->
   <div id="doReportView" style="display:none;">
+    <div class="section-banner">
+      <h2>HANUMAN TRANSPORT — DO REPORT</h2>
+      <small>PARTY-WISE & ALL DO • NEXT-DAY OK AUTO-HIDE</small>
+    </div>
+
     <div class="do-mini-kpis">
       <div class="do-mini-card">
         <b id="doKpiTotal">0</b>
@@ -370,8 +384,8 @@
 
     <div class="dash-box">
       <div class="dash-box-head">
-        <h3>📋 DO REPORT</h3>
-        <span style="font-size:11px;font-weight:bold;color:#0369a1;" id="doTabBadge">0 DO</span>
+        <h3>Filters & Smart DO Actions</h3>
+        <span style="font-size:12px;font-weight:bold;color:#0369a1;" id="doTabBadge">0 DO</span>
       </div>
       <div class="dash-filters">
         <select id="doStatusFilter" onchange="renderDoReportTab()">
@@ -386,7 +400,7 @@
       </div>
       <div class="dash-filters">
         <div class="dash-cal-group">
-          <input type="text" id="doDateFilter" readonly inputmode="none" placeholder="ALL DATES" onpointerdown="event.preventDefault(); openCalendarPopup('do');" onclick="openCalendarPopup('do')">
+          <input type="text" id="doDateFilter" readonly inputmode="none" tabindex="-1" onfocus="this.blur()" placeholder="ALL DATES" onpointerdown="event.preventDefault(); openCalendarPopup('do');" onclick="openCalendarPopup('do')">
           <button type="button" class="dash-cal-btn" onclick="openCalendarPopup('do')">📅</button>
           <button type="button" class="dash-clr-btn" onclick="clearDoDate()">✕</button>
         </div>
@@ -398,12 +412,13 @@
       <div class="dash-filters">
         <input type="text" id="doSearchInp" placeholder="Search DO / Party / Token / Press..." oninput="renderDoReportTab()" style="grid-column: 1 / -1;">
       </div>
-      <div id="doTabSummary" style="font-size:12px;font-weight:bold;color:#1f497d;margin-bottom:8px;">Showing: 0 DO • Total: 0 • OK: 0 • Pending: 0</div>
+      <div id="doTabSummary" style="font-size:13px;font-weight:bold;color:#1f497d;margin-bottom:8px;">Showing: 0 DO • Total: 0 • OK: 0 • Pending: 0</div>
       <div class="dash-btn-row-3">
-        <button type="button" class="btn-rep-photo" style="background:#0369a1;" onclick="openDoReportPhoto()">🖼️ DO PHOTO</button>
-        <button type="button" class="btn-wa-sum" onclick="sendDoReportWhatsApp()">💬 DO WA</button>
+        <button type="button" class="btn-rep-photo" style="background:#0369a1;" onclick="openDoReportPhoto()">🖼️ ALL DO PHOTO</button>
+        <button type="button" class="btn-wa-sum" onclick="sendDoReportWhatsApp()">💬 DO WA TEXT</button>
         <button type="button" class="btn-party-wa" onclick="sendPartyWiseDoWhatsApp()">👥 PARTY WA</button>
       </div>
+      <button type="button" class="btn-pty-photo" onclick="openPartyWiseDoPhoto()">📸 PARTY-WISE DO PHOTO</button>
     </div>
 
     <div class="dash-box">
@@ -411,7 +426,7 @@
         <h3>Press-Wise DO Bales</h3>
         <small style="color:#64748b;font-weight:bold;">OK vs Pending</small>
       </div>
-      <div id="doPressSummaryList"><div style="color:#64748b;font-size:12px;">Koi Press data nahi hai.</div></div>
+      <div id="doPressSummaryList"><div style="color:#64748b;font-size:13px;">Koi Press data nahi hai.</div></div>
     </div>
 
     <div class="dash-box">
@@ -419,7 +434,7 @@
         <h3>Party-Wise DO Report (Tap to Filter)</h3>
         <small style="color:#64748b;font-weight:bold;">Pending First</small>
       </div>
-      <div id="doPartySummaryList"><div style="color:#64748b;font-size:12px;">Koi Party data nahi hai.</div></div>
+      <div id="doPartySummaryList"><div style="color:#64748b;font-size:13px;">Koi Party data nahi hai.</div></div>
     </div>
 
     <div class="dash-box">
@@ -427,7 +442,7 @@
         <h3>DO Entries (Tap Status for Token & Update)</h3>
         <small style="color:#64748b;font-weight:bold;">Partial Allowed</small>
       </div>
-      <div id="doReportList"><div style="color:#64748b;font-size:12px;">Koi DO entry nahi hai.</div></div>
+      <div id="doReportList"><div style="color:#64748b;font-size:13px;">Koi DO entry nahi hai.</div></div>
     </div>
   </div>
 </div>
@@ -443,13 +458,13 @@
     <div class="slip-cfg-box">
       <label>Kitni Bales OK ho gayi hain? (0 se Total Bales ke beech):</label>
       <input type="number" id="doOkBalesInput" min="0" inputmode="numeric" oninput="previewDoSplit()">
-      <div id="doSplitPreview" style="font-size:12px;font-weight:bold;color:#0f172a;margin-top:4px;"></div>
+      <div id="doSplitPreview" style="font-size:13px;font-weight:bold;color:#0f172a;margin-top:4px;"></div>
     </div>
     <div class="slip-btns" style="margin-bottom:8px;">
       <button type="button" style="background:#16a34a;" onclick="setAllDoOk()">ALL OK</button>
       <button type="button" style="background:#d97706;" onclick="setAllDoPending()">ALL PENDING</button>
     </div>
-    <button type="button" class="btn-save" style="margin-top:0;padding:11px;font-size:14px;" onclick="saveDoSplitStatus()">SAVE REPORT STATUS</button>
+    <button type="button" class="btn-save" style="margin-top:0;padding:12px;font-size:15px;" onclick="saveDoSplitStatus()">SAVE REPORT STATUS</button>
   </div>
 </div>
 
@@ -460,7 +475,7 @@
       <h3 id="searchModalTitle">Search</h3>
       <button type="button" class="close-x" onclick="closeModal('searchModal')">✕</button>
     </div>
-    <input type="text" id="searchModalInput" class="search-box" placeholder="Type to search or new name..." oninput="filterPopupList()" onkeydown="onPopupSearchKey(event)">
+    <input type="text" id="searchModalInput" class="search-box" placeholder="Tap here to type or search..." oninput="filterPopupList()" onkeydown="onPopupSearchKey(event)">
     <div class="popup-list" id="searchPopupList"></div>
   </div>
 </div>
@@ -479,7 +494,7 @@
     </div>
     <div class="cal-grid" id="calGrid"></div>
     <div style="margin-top:10px;text-align:center;">
-      <button type="button" class="btn-url" style="background:#28a745;width:100%;" onclick="pickTodayDate()">Today</button>
+      <button type="button" class="btn-url" style="background:#16a34a;width:100%;" onclick="pickTodayDate()">Today</button>
     </div>
   </div>
 </div>
@@ -502,7 +517,7 @@
     </div>
     <div class="slip-btns">
       <button type="button" style="background:#128C7E;" onclick="shareSlipPhotoOnly()">🖼️ SLIP PHOTO ONLY</button>
-      <button type="button" style="background:#25D366;" onclick="sendSlipTextOnly()">💬 TEXT ONLY</button>
+      <button type="button" style="background:#16a34a;" onclick="sendSlipTextOnly()">💬 TEXT ONLY</button>
     </div>
   </div>
 </div>
@@ -601,6 +616,8 @@ function setEntryMode(mode) {
   if (isDo) {
     thanInp.readOnly = true;
     thanInp.setAttribute("inputmode", "none");
+    thanInp.setAttribute("tabindex", "-1");
+    thanInp.onfocus = function () { this.blur(); };
     thanInp.classList.add("picker-input");
     thanInp.placeholder = "Tap for Tempo List";
     thanInp.onpointerdown = function (e) { e.preventDefault(); openSearchPopup("tempo"); };
@@ -610,6 +627,8 @@ function setEntryMode(mode) {
   } else {
     thanInp.readOnly = false;
     thanInp.removeAttribute("inputmode");
+    thanInp.removeAttribute("tabindex");
+    thanInp.onfocus = null;
     thanInp.classList.remove("picker-input");
     thanInp.placeholder = "e.g. 80";
     thanInp.onpointerdown = null;
@@ -629,12 +648,8 @@ function setEntryMode(mode) {
 function handleThanOrTempoNext(e) {
   if (e.key === "Enter") {
     e.preventDefault();
-    if (entryMode === "DO") {
-      openSearchPopup("tempo");
-    } else {
-      const el = document.getElementById("than");
-      if (el) el.focus();
-    }
+    if (entryMode === "DO") openSearchPopup("tempo");
+    else { const el = document.getElementById("than"); if (el) el.focus(); }
   }
 }
 
@@ -642,18 +657,11 @@ function switchTab(tab) {
   document.getElementById("entryView").style.display = tab === "entry" ? "block" : "none";
   document.getElementById("dashView").style.display = tab === "dash" ? "block" : "none";
   document.getElementById("doReportView").style.display = tab === "doreport" ? "block" : "none";
-
   document.getElementById("tabEntryBtn").classList.toggle("active", tab === "entry");
   document.getElementById("tabDashBtn").classList.toggle("active", tab === "dash");
   document.getElementById("tabDoBtn").classList.toggle("active", tab === "doreport");
-
-  if (tab === "dash") {
-    populateDashDropdowns();
-    renderDashboard();
-  } else if (tab === "doreport") {
-    populateDoPressDropdown();
-    renderDoReportTab();
-  }
+  if (tab === "dash") { populateDashDropdowns(); renderDashboard(); }
+  else if (tab === "doreport") { populateDoPressDropdown(); renderDoReportTab(); }
 }
 
 window.addEventListener("beforeinstallprompt", (e) => {
@@ -690,18 +698,13 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 
 function todayStr() {
   const d = new Date();
-  const dd = String(d.getDate()).padStart(2, "0");
-  const mm = String(d.getMonth() + 1).padStart(2, "0");
-  const yyyy = d.getFullYear();
-  return `${dd}/${mm}/${yyyy}`;
+  return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
 }
 
 function parseDmyDate(dmy) {
   const parts = String(dmy || "").trim().split("/");
   if (parts.length !== 3) return null;
-  const dd = parseInt(parts[0], 10);
-  const mm = parseInt(parts[1], 10) - 1;
-  const yyyy = parseInt(parts[2], 10);
+  const dd = parseInt(parts[0], 10), mm = parseInt(parts[1], 10) - 1, yyyy = parseInt(parts[2], 10);
   if (isNaN(dd) || isNaN(mm) || isNaN(yyyy)) return null;
   return new Date(yyyy, mm, dd);
 }
@@ -710,8 +713,7 @@ function daysPendingCount(dmy) {
   const dt = parseDmyDate(dmy);
   if (!dt) return 0;
   const now = new Date();
-  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const diff = Math.floor((todayMidnight - dt) / (1000 * 60 * 60 * 24));
+  const diff = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - dt) / 86400000);
   return diff > 0 ? diff : 0;
 }
 
@@ -728,7 +730,7 @@ function saveApiUrl() {
   pullFromCloud(false);
 }
 
-function setStatus(msg, color = "#fff3cd") {
+function setStatus(msg, color = "#fef9c3") {
   const el = document.getElementById("statusMsg");
   el.style.color = color;
   el.textContent = msg;
@@ -745,81 +747,26 @@ function calcBales() {
 }
 
 function handleEnter(e, nextId) {
-  if (e.key === "Enter") {
-    e.preventDefault();
-    const el = document.getElementById(nextId);
-    if (el) el.focus();
-  }
+  if (e.key === "Enter") { e.preventDefault(); const el = document.getElementById(nextId); if (el) el.focus(); }
 }
 
 function handleThanEnter(e) {
-  if (e.key === "Enter") {
-    e.preventDefault();
-    submitEntry();
-  }
+  if (e.key === "Enter") { e.preventDefault(); submitEntry(); }
 }
 
-function closeModal(id) {
-  document.getElementById(id).style.display = "none";
-}
-
-function backdropClose(e, id) {
-  if (e.target.id === id) closeModal(id);
-}
+function closeModal(id) { document.getElementById(id).style.display = "none"; }
+function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
 
 function getPartyGroupMap() {
-  try {
-    const obj = JSON.parse(localStorage.getItem(STORAGE_PARTY_GRP_KEY) || "{}");
-    return (obj && typeof obj === "object") ? obj : {};
-  } catch (e) {
-    return {};
-  }
+  try { const obj = JSON.parse(localStorage.getItem(STORAGE_PARTY_GRP_KEY) || "{}"); return (obj && typeof obj === "object") ? obj : {}; } catch (e) { return {}; }
 }
 
 function savePartyGroupName(partyName, groupName) {
-  const p = String(partyName || "").trim();
-  const g = String(groupName || "").trim();
+  const p = String(partyName || "").trim(), g = String(groupName || "").trim();
   if (!p) return;
   const map = getPartyGroupMap();
-  if (g) map[p] = g;
-  else delete map[p];
+  if (g) map[p] = g; else delete map[p];
   localStorage.setItem(STORAGE_PARTY_GRP_KEY, JSON.stringify(map));
-}
-
-function getPressList() {
-  try {
-    return cleanStrList(JSON.parse(localStorage.getItem(STORAGE_PRESS_KEY) || "[]"));
-  } catch (e) {
-    return [];
-  }
-}
-
-function rememberPressName(pressName) {
-  const p = String(pressName || "").trim();
-  if (!p) return;
-  const list = getPressList();
-  if (!list.includes(p)) {
-    list.push(p);
-    localStorage.setItem(STORAGE_PRESS_KEY, JSON.stringify(list));
-  }
-}
-
-function getTempoList() {
-  try {
-    return cleanStrList(JSON.parse(localStorage.getItem(STORAGE_TEMPO_KEY) || "[]"));
-  } catch (e) {
-    return [];
-  }
-}
-
-function rememberTempoName(tempoName) {
-  const tm = String(tempoName || "").trim();
-  if (!tm) return;
-  const list = getTempoList();
-  if (!list.includes(tm)) {
-    list.push(tm);
-    localStorage.setItem(STORAGE_TEMPO_KEY, JSON.stringify(list));
-  }
 }
 
 function cleanStrList(arr) {
@@ -833,26 +780,32 @@ function cleanStrList(arr) {
   return out;
 }
 
+function getPressList() { try { return cleanStrList(JSON.parse(localStorage.getItem(STORAGE_PRESS_KEY) || "[]")); } catch (e) { return []; } }
+function rememberPressName(pressName) {
+  const p = String(pressName || "").trim();
+  if (!p) return;
+  const list = getPressList();
+  if (!list.includes(p)) { list.push(p); localStorage.setItem(STORAGE_PRESS_KEY, JSON.stringify(list)); }
+}
+
+function getTempoList() { try { return cleanStrList(JSON.parse(localStorage.getItem(STORAGE_TEMPO_KEY) || "[]")); } catch (e) { return []; } }
+function rememberTempoName(tempoName) {
+  const tm = String(tempoName || "").trim();
+  if (!tm) return;
+  const list = getTempoList();
+  if (!list.includes(tm)) { list.push(tm); localStorage.setItem(STORAGE_TEMPO_KEY, JSON.stringify(list)); }
+}
+
 function getMasterCache() {
   let raw = {};
-  try {
-    raw = JSON.parse(localStorage.getItem(STORAGE_MASTER_KEY) || "{}");
-  } catch (e) {
-    raw = {};
-  }
-  if (!raw || typeof raw !== "object") raw = {};
-  const phonesObj = (raw.phones && typeof raw.phones === "object") ? raw.phones : {};
+  try { raw = JSON.parse(localStorage.getItem(STORAGE_MASTER_KEY) || "{}"); } catch (e) { raw = {}; }
+  const phonesObj = (raw && raw.phones && typeof raw.phones === "object") ? raw.phones : {};
   const cleanPhones = {};
   for (const [k, v] of Object.entries(phonesObj)) {
     const ks = String(k || "").trim();
     if (ks && v !== null && v !== undefined) cleanPhones[ks] = String(v).trim();
   }
-  return {
-    parties: cleanStrList(raw.parties),
-    tokens: cleanStrList(raw.tokens),
-    qualities: cleanStrList(raw.qualities),
-    phones: cleanPhones
-  };
+  return { parties: cleanStrList(raw.parties), tokens: cleanStrList(raw.tokens), qualities: cleanStrList(raw.qualities), phones: cleanPhones };
 }
 
 function mergeMasterToCache(masterObj) {
@@ -874,9 +827,7 @@ function mergeMasterToCache(masterObj) {
 
 function rememberMaster(party, token, quality, pressName, tempoName) {
   const cache = getMasterCache();
-  const p = String(party || "").trim();
-  const t = String(token || "").trim();
-  const q = String(quality || "").trim();
+  const p = String(party || "").trim(), t = String(token || "").trim(), q = String(quality || "").trim();
   if (p && !cache.parties.includes(p)) cache.parties.push(p);
   if (t && !cache.tokens.includes(t)) cache.tokens.push(t);
   if (q && !cache.qualities.includes(q)) cache.qualities.push(q);
@@ -885,45 +836,16 @@ function rememberMaster(party, token, quality, pressName, tempoName) {
   if (tempoName) rememberTempoName(tempoName);
 }
 
-function getStoredRecords() {
-  try {
-    const arr = JSON.parse(localStorage.getItem(STORAGE_DATA_KEY) || "[]");
-    return Array.isArray(arr) ? arr : [];
-  } catch (e) {
-    return [];
-  }
-}
-
+function getStoredRecords() { try { const arr = JSON.parse(localStorage.getItem(STORAGE_DATA_KEY) || "[]"); return Array.isArray(arr) ? arr : []; } catch (e) { return []; } }
 function saveStoredRecords(recs) {
   const list = Array.isArray(recs) ? recs : [];
-  list.forEach(r => {
-    if (!r) return;
-    if (r.press_name) rememberPressName(r.press_name);
-    if (isDoRecord(r) && r.than) rememberTempoName(r.than);
-  });
+  list.forEach(r => { if (!r) return; if (r.press_name) rememberPressName(r.press_name); if (isDoRecord(r) && r.than) rememberTempoName(r.than); });
   localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(list));
 }
 
-function getPendingQueue() {
-  try {
-    const arr = JSON.parse(localStorage.getItem(STORAGE_PENDING_KEY) || "[]");
-    return Array.isArray(arr) ? arr : [];
-  } catch (e) {
-    return [];
-  }
-}
-
-function savePendingQueue(q) {
-  localStorage.setItem(STORAGE_PENDING_KEY, JSON.stringify(Array.isArray(q) ? q : []));
-}
-
-function enqueuePendingPayload(payload) {
-  const q = getPendingQueue();
-  if (!q.some(item => item.sync_id === payload.sync_id)) {
-    q.push(payload);
-    savePendingQueue(q);
-  }
-}
+function getPendingQueue() { try { const arr = JSON.parse(localStorage.getItem(STORAGE_PENDING_KEY) || "[]"); return Array.isArray(arr) ? arr : []; } catch (e) { return []; } }
+function savePendingQueue(q) { localStorage.setItem(STORAGE_PENDING_KEY, JSON.stringify(Array.isArray(q) ? q : [])); }
+function enqueuePendingPayload(payload) { const q = getPendingQueue(); if (!q.some(item => item.sync_id === payload.sync_id)) { q.push(payload); savePendingQueue(q); } }
 
 async function flushPendingQueue(apiUrl) {
   const q = getPendingQueue();
@@ -931,16 +853,10 @@ async function flushPendingQueue(apiUrl) {
   const remaining = [];
   for (const item of q) {
     try {
-      const res = await fetch(apiUrl, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(item)
-      });
+      const res = await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(item) });
       const js = await res.json();
       if (!js || js.status !== "ok") remaining.push(item);
-    } catch (e) {
-      remaining.push(item);
-    }
+    } catch (e) { remaining.push(item); }
   }
   savePendingQueue(remaining);
 }
@@ -956,16 +872,8 @@ function mergeCloudWithLocal(cloudRecords) {
   const localRecs = getStoredRecords();
   const cloudArr = Array.isArray(cloudRecords) ? cloudRecords.slice().reverse() : [];
   if (!cloudArr.length && localRecs.length) return localRecs;
-
-  const localByKey = new Map();
-  for (const lr of localRecs) {
-    const k = recordKey(lr);
-    if (k) localByKey.set(k, lr);
-  }
-
-  const merged = [];
-  const seenKeys = new Set();
-
+  const localByKey = new Map(localRecs.map(lr => [recordKey(lr), lr]).filter(([k]) => k));
+  const merged = [], seenKeys = new Set();
   for (const cr of cloudArr) {
     if (!cr || (!String(cr.party || "").trim() && !String(cr.p_no || "").trim())) continue;
     const k = recordKey(cr);
@@ -979,96 +887,59 @@ function mergeCloudWithLocal(cloudRecords) {
     if (k) seenKeys.add(k);
     merged.push(item);
   }
-
-  for (const lr of localRecs) {
-    const k = recordKey(lr);
-    if (!k || !seenKeys.has(k)) merged.push(lr);
-  }
-
+  for (const lr of localRecs) { const k = recordKey(lr); if (!k || !seenKeys.has(k)) merged.push(lr); }
   return merged.slice(0, 300);
 }
 
 function isDuplicatePno(pnoVal, recordsArr) {
   const target = String(pnoVal || "").trim().toLowerCase();
   if (!target) return false;
-  const list = Array.isArray(recordsArr) ? recordsArr : getStoredRecords();
-  return list.some(r => r && String(r.p_no || "").trim().toLowerCase() === target && String(r.entry_type || "PAVATI").toUpperCase() === entryMode);
+  return (Array.isArray(recordsArr) ? recordsArr : getStoredRecords()).some(r => r && String(r.p_no || "").trim().toLowerCase() === target && String(r.entry_type || "PAVATI").toUpperCase() === entryMode);
 }
 
 function applyNextSerialPno(recordsArr) {
-  const list = Array.isArray(recordsArr) ? recordsArr : getStoredRecords();
   let maxNo = 0;
-  for (const r of list) {
+  for (const r of (Array.isArray(recordsArr) ? recordsArr : getStoredRecords())) {
     if (!r || String(r.entry_type || "PAVATI").toUpperCase() !== entryMode) continue;
     const raw = String(r.p_no || "").trim();
-    if (/^\d+$/.test(raw)) {
-      const n = parseInt(raw, 10);
-      if (n > maxNo) maxNo = n;
-    }
+    if (/^\d+$/.test(raw)) maxNo = Math.max(maxNo, parseInt(raw, 10));
   }
   document.getElementById("p_no").value = maxNo > 0 ? String(maxNo + 1) : "1";
 }
 
 async function pullFromCloud(silent = true) {
   const apiUrl = (localStorage.getItem(STORAGE_URL_KEY) || "").trim();
-  if (!apiUrl) {
-    if (!silent) {
-      toggleSettings();
-      setStatus("Pehle ⚙️ URL me Google Apps Script URL dalein!", "#ffcccc");
-    }
-    return;
-  }
-
+  if (!apiUrl) { if (!silent) { toggleSettings(); setStatus("Pehle ⚙️ URL me Google Apps Script URL dalein!", "#ffcccc"); } return; }
   try {
-    if (!silent) setStatus("Master List aur Data sync ho raha hai...", "#fff3cd");
+    if (!silent) setStatus("Master List aur Data sync ho raha hai...", "#fef9c3");
     await flushPendingQueue(apiUrl);
-    const fetchUrl = apiUrl + (apiUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
-    const res = await fetch(fetchUrl, { method: "GET", cache: "no-store" });
-    const rawText = await res.text();
-    let data = null;
-    try { data = JSON.parse(rawText); } catch (e) { throw new Error("Server se sahi JSON nahi mila"); }
-
+    const res = await fetch(`${apiUrl}${apiUrl.includes("?") ? "&" : "?"}t=${Date.now()}`, { method: "GET", cache: "no-store" });
+    const data = JSON.parse(await res.text());
     if (data && data.status === "ok") {
       if (data.master) mergeMasterToCache(data.master);
       const mergedRecs = mergeCloudWithLocal(Array.isArray(data.records) ? data.records : []);
       saveStoredRecords(mergedRecs);
       applyNextSerialPno(mergedRecs);
-      renderRecent();
-      populateDashDropdowns();
-      renderDashboard();
-      populateDoPressDropdown();
-      renderDoReportTab();
-
-      const mCache = getMasterCache();
-      const tCount = getTempoList().length;
-      const qCount = getPendingQueue().length;
-      document.getElementById("syncMeta").textContent =
-        `P:${mCache.parties.length} • T:${mCache.tokens.length} • Q:${mCache.qualities.length} • Tempo:${tCount} • ${mergedRecs.length} Rows` + (qCount ? ` • ${qCount} Pending` : "");
+      renderRecent(); populateDashDropdowns(); renderDashboard(); populateDoPressDropdown(); renderDoReportTab();
+      const mCache = getMasterCache(), tCount = getTempoList().length, qCount = getPendingQueue().length;
+      document.getElementById("syncMeta").textContent = `P:${mCache.parties.length} • T:${mCache.tokens.length} • Q:${mCache.qualities.length} • Tempo:${tCount} • ${mergedRecs.length} Rows` + (qCount ? ` • ${qCount} Pending` : "");
       if (!silent) setStatus(`Synced! Data: ${mergedRecs.length} rows`, "#d4edda");
-    } else {
-      throw new Error((data && data.message) || "Cloud sync failed");
     }
-  } catch (err) {
-    if (!silent) setStatus("Sync error: " + err.message, "#ffcccc");
-  }
+  } catch (err) { if (!silent) setStatus("Sync error: " + err.message, "#ffcccc"); }
 }
 
 function openDoStatusModalByRecord(target) {
   if (!target) return;
   activeDoEditItem = target;
   const split = getDoSplit(target);
-
   document.getElementById("doStatusModalTitle").textContent = `DO-${target.p_no || "-"}  |  ${target.v_date || "-"}`;
   document.getElementById("doStatusDetailsBox").innerHTML =
     `<b>Party Name :</b> ${escapeHtml(target.party || "-")}<br>` +
     `<b>Token No.  :</b> ${escapeHtml(target.token || "-")}<br>` +
     `<b>Press Name :</b> ${escapeHtml(target.press_name || "-")}<br>` +
     `<span style="color:#475569;">Tempo: ${escapeHtml(target.than || "-")} • Total: ${split.total} Bales • ${escapeHtml(target.bale_no || "-")}</span>`;
-
   const inp = document.getElementById("doOkBalesInput");
-  inp.max = String(split.total);
-  inp.value = String(split.ok);
-
+  inp.max = String(split.total); inp.value = String(split.ok);
   previewDoSplit();
   document.getElementById("doStatusModal").style.display = "flex";
 }
@@ -1087,17 +958,8 @@ function previewDoSplit() {
   document.getElementById("doSplitPreview").textContent = `Status: ${st}  →  OK Bales: ${ok}  |  Pending Bales: ${pending}`;
 }
 
-function setAllDoOk() {
-  if (!activeDoEditItem) return;
-  document.getElementById("doOkBalesInput").value = String(parseInt(activeDoEditItem.bales, 10) || 0);
-  previewDoSplit();
-}
-
-function setAllDoPending() {
-  if (!activeDoEditItem) return;
-  document.getElementById("doOkBalesInput").value = "0";
-  previewDoSplit();
-}
+function setAllDoOk() { if (activeDoEditItem) { document.getElementById("doOkBalesInput").value = String(parseInt(activeDoEditItem.bales, 10) || 0); previewDoSplit(); } }
+function setAllDoPending() { if (activeDoEditItem) { document.getElementById("doOkBalesInput").value = "0"; previewDoSplit(); } }
 
 async function saveDoSplitStatus() {
   if (!activeDoEditItem) return;
@@ -1107,110 +969,61 @@ async function saveDoSplitStatus() {
   if (ok > total) ok = total;
   const pending = total - ok;
   const nextSt = total > 0 && ok >= total ? "OK" : (ok > 0 ? "PARTIAL" : "PENDING");
-
   const all = getStoredRecords();
   for (const r of all) {
     if (!r) continue;
     const sameId = activeDoEditItem.sync_id && r.sync_id && r.sync_id === activeDoEditItem.sync_id;
     const sameDoc = !activeDoEditItem.sync_id && isDoRecord(r) && String(r.p_no || "") === String(activeDoEditItem.p_no || "") && String(r.party || "") === String(activeDoEditItem.party || "");
-    if (sameId || sameDoc) {
-      r.ok_bales = ok;
-      r.pending_bales = pending;
-      r.report_status = nextSt;
-    }
+    if (sameId || sameDoc) { r.ok_bales = ok; r.pending_bales = pending; r.report_status = nextSt; }
   }
-  saveStoredRecords(all);
-  closeModal("doStatusModal");
-  renderRecent();
-  renderDashboard();
-  populateDoPressDropdown();
-  renderDoReportTab();
-
+  saveStoredRecords(all); closeModal("doStatusModal");
+  renderRecent(); renderDashboard(); populateDoPressDropdown(); renderDoReportTab();
   const apiUrl = (localStorage.getItem(STORAGE_URL_KEY) || "").trim();
   if (apiUrl && activeDoEditItem.sync_id) {
-    try {
-      await fetch(apiUrl, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          action: "update_status",
-          sync_id: activeDoEditItem.sync_id,
-          ok_bales: ok,
-          pending_bales: pending,
-          report_status: nextSt
-        })
-      });
-    } catch (e) {}
+    try { await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "update_status", sync_id: activeDoEditItem.sync_id, ok_bales: ok, pending_bales: pending, report_status: nextSt }) }); } catch (e) {}
   }
 }
 
-function getAllDoRows() {
-  return getStoredRecords().filter(r => isDoRecord(r));
-}
+function getAllDoRows() { return getStoredRecords().filter(r => isDoRecord(r)); }
 
 function populateDoPressDropdown() {
   const sel = document.getElementById("doPressFilter");
   if (!sel) return;
   const cur = sel.value || "ALL";
   const presses = Array.from(new Set(getAllDoRows().map(r => String(r.press_name || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
-  sel.innerHTML = `<option value="ALL">ALL PRESS (${presses.length})</option>` +
-    presses.map(pr => `<option value="${escapeHtml(pr)}">${escapeHtml(pr)}</option>`).join("");
+  sel.innerHTML = `<option value="ALL">ALL PRESS (${presses.length})</option>` + presses.map(pr => `<option value="${escapeHtml(pr)}">${escapeHtml(pr)}</option>`).join("");
   if (presses.includes(cur)) sel.value = cur;
 }
 
-function clearDoDate() {
-  document.getElementById("doDateFilter").value = "";
-  renderDoReportTab();
-}
-
-function filterDoByParty(ptyName) {
-  document.getElementById("doSearchInp").value = ptyName || "";
-  renderDoReportTab();
-}
-
-function getPriorityScore(r) {
-  const sp = getDoSplit(r);
-  if (sp.pending <= 0) return -1000;
-  return (daysPendingCount(r.v_date) * 100) + sp.pending;
-}
+function clearDoDate() { document.getElementById("doDateFilter").value = ""; renderDoReportTab(); }
+function filterDoByParty(ptyName) { document.getElementById("doSearchInp").value = ptyName || ""; renderDoReportTab(); }
+function getPriorityScore(r) { const sp = getDoSplit(r); return sp.pending <= 0 ? -1000 : (daysPendingCount(r.v_date) * 100) + sp.pending; }
 
 function getBaseActiveDoRows() {
-  const dtFilter = document.getElementById("doDateFilter") ? document.getElementById("doDateFilter").value.trim() : "";
-  const showOldOk = document.getElementById("doShowOldOk") ? document.getElementById("doShowOldOk").checked : false;
-  return getAllDoRows().filter(r => {
-    if (dtFilter && String(r.v_date || "").trim() !== dtFilter) return false;
-    if (shouldHideOkDoNextDay(r, showOldOk)) return false;
-    return true;
-  });
+  const dtFilter = document.getElementById("doDateFilter").value.trim();
+  const showOldOk = document.getElementById("doShowOldOk").checked;
+  return getAllDoRows().filter(r => (!dtFilter || String(r.v_date || "").trim() === dtFilter) && !shouldHideOkDoNextDay(r, showOldOk));
 }
 
 function getFilteredDoRows() {
-  const stFilter = document.getElementById("doStatusFilter") ? document.getElementById("doStatusFilter").value : "ALL";
-  const pressFilter = document.getElementById("doPressFilter") ? document.getElementById("doPressFilter").value : "ALL";
-  const q = document.getElementById("doSearchInp") ? document.getElementById("doSearchInp").value.trim().toLowerCase() : "";
-
-  const filtered = getBaseActiveDoRows().filter(r => {
-    const sp = getDoSplit(r);
-    const pr = String(r.press_name || "").trim();
+  const stFilter = document.getElementById("doStatusFilter").value;
+  const pressFilter = document.getElementById("doPressFilter").value;
+  const q = document.getElementById("doSearchInp").value.trim().toLowerCase();
+  return getBaseActiveDoRows().filter(r => {
+    const sp = getDoSplit(r), pr = String(r.press_name || "").trim();
     if (stFilter === "PENDING" && sp.pending <= 0) return false;
     if (stFilter === "PARTIAL" && sp.status !== "PARTIAL") return false;
     if (stFilter === "OK" && sp.status !== "OK") return false;
     if (pressFilter !== "ALL" && pr !== pressFilter) return false;
-    if (q) {
-      const hay = `${r.v_date} ${r.p_no} ${r.party} ${r.token} ${r.quality} ${r.bale_no} ${r.than || ""} ${pr} ${sp.status}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
+    if (q && !`${r.v_date} ${r.p_no} ${r.party} ${r.token} ${r.quality} ${r.bale_no} ${r.than || ""} ${pr} ${sp.status}`.toLowerCase().includes(q)) return false;
     return true;
-  });
-
-  return filtered.sort((a, b) => getPriorityScore(b) - getPriorityScore(a));
+  }).sort((a, b) => getPriorityScore(b) - getPriorityScore(a));
 }
 
 function getDoSmartLabel() {
-  const st = document.getElementById("doStatusFilter") ? document.getElementById("doStatusFilter").value : "ALL";
-  const pr = document.getElementById("doPressFilter") ? document.getElementById("doPressFilter").value : "ALL";
-  const dt = document.getElementById("doDateFilter") ? document.getElementById("doDateFilter").value.trim() : "";
-  const parts = [`DO ${st}`];
+  const parts = [`DO ${document.getElementById("doStatusFilter").value}`];
+  const dt = document.getElementById("doDateFilter").value.trim();
+  const pr = document.getElementById("doPressFilter").value;
   if (dt) parts.push(dt);
   if (pr !== "ALL") parts.push(pr);
   return parts.join(" | ");
@@ -1219,339 +1032,167 @@ function getDoSmartLabel() {
 function renderDoReportTab() {
   const baseDo = getBaseActiveDoRows();
   visibleDoRecords = getFilteredDoRows();
-
   let allTotalB = 0, allOkB = 0, allPendB = 0;
-  const pressStats = {};
-  const partyStats = {};
+  const pressStats = {}, partyStats = {};
   for (const r of baseDo) {
     const sp = getDoSplit(r);
-    allTotalB += sp.total;
-    allOkB += sp.ok;
-    allPendB += sp.pending;
-
+    allTotalB += sp.total; allOkB += sp.ok; allPendB += sp.pending;
     const pr = String(r.press_name || "No Press").trim();
-    if (!pressStats[pr]) pressStats[pr] = { totalB: 0, okB: 0, pendB: 0 };
-    pressStats[pr].totalB += sp.total;
-    pressStats[pr].okB += sp.ok;
-    pressStats[pr].pendB += sp.pending;
-
     const pty = String(r.party || "No Party").trim();
-    if (!partyStats[pty]) partyStats[pty] = { totalB: 0, okB: 0, pendB: 0 };
-    partyStats[pty].totalB += sp.total;
-    partyStats[pty].okB += sp.ok;
-    partyStats[pty].pendB += sp.pending;
+    pressStats[pr] = pressStats[pr] || { totalB: 0, okB: 0, pendB: 0 };
+    pressStats[pr].totalB += sp.total; pressStats[pr].okB += sp.ok; pressStats[pr].pendB += sp.pending;
+    partyStats[pty] = partyStats[pty] || { totalB: 0, okB: 0, pendB: 0 };
+    partyStats[pty].totalB += sp.total; partyStats[pty].okB += sp.ok; partyStats[pty].pendB += sp.pending;
   }
-
   document.getElementById("doKpiTotal").textContent = allTotalB;
   document.getElementById("doKpiPending").textContent = allPendB;
   document.getElementById("doKpiOk").textContent = allOkB;
   document.getElementById("doTabBadge").textContent = `${baseDo.length} DO`;
 
   let visTotalB = 0, visOkB = 0, visPendB = 0;
-  for (const r of visibleDoRecords) {
-    const sp = getDoSplit(r);
-    visTotalB += sp.total;
-    visOkB += sp.ok;
-    visPendB += sp.pending;
-  }
-  document.getElementById("doTabSummary").textContent =
-    `Showing: ${visibleDoRecords.length} DO • Total: ${visTotalB} • OK: ${visOkB} • Pending: ${visPendB}`;
+  for (const r of visibleDoRecords) { const sp = getDoSplit(r); visTotalB += sp.total; visOkB += sp.ok; visPendB += sp.pending; }
+  document.getElementById("doTabSummary").textContent = `Showing: ${visibleDoRecords.length} DO • Total: ${visTotalB} • OK: ${visOkB} • Pending: ${visPendB}`;
 
-  const pressEntries = Object.entries(pressStats).sort((a, b) => b[1].pendB - a[1].pendB || b[1].totalB - a[1].totalB);
-  const pBox = document.getElementById("doPressSummaryList");
-  pBox.innerHTML = pressEntries.length
-    ? pressEntries.map(([prName, stObj]) => `
-        <div class="item">
-          <div><b>${escapeHtml(prName)}</b><br><small style="color:#64748b;">Total: ${stObj.totalB} Bales</small></div>
-          <div style="text-align:right;font-size:11px;font-weight:bold;">
-            <span style="color:#b45309;">Pending: ${stObj.pendB}</span> •
-            <span style="color:#15803d;">OK: ${stObj.okB}</span>
-          </div>
-        </div>`).join("")
-    : `<div style="color:#64748b;font-size:12px;">Koi Press data nahi hai.</div>`;
+  document.getElementById("doPressSummaryList").innerHTML = Object.entries(pressStats).sort((a, b) => b[1].pendB - a[1].pendB).map(([prName, stObj]) =>
+    `<div class="item"><div><b>${escapeHtml(prName)}</b><br><small style="color:#64748b;">Total: ${stObj.totalB} Bales</small></div><div style="text-align:right;font-size:12px;font-weight:bold;"><span style="color:#b45309;">Pending: ${stObj.pendB}</span> • <span style="color:#15803d;">OK: ${stObj.okB}</span></div></div>`
+  ).join("") || `<div style="color:#64748b;font-size:13px;">Koi Press data nahi hai.</div>`;
 
-  const partyEntries = Object.entries(partyStats).sort((a, b) => b[1].pendB - a[1].pendB || b[1].totalB - a[1].totalB);
-  const ptyBox = document.getElementById("doPartySummaryList");
-  ptyBox.innerHTML = partyEntries.length
-    ? partyEntries.map(([ptyName, stObj]) => `
-        <div class="item item-click" onclick="filterDoByParty('${escapeHtml(ptyName)}')">
-          <div><b>${escapeHtml(ptyName)}</b><br><small style="color:#64748b;">Total: ${stObj.totalB} Bales</small></div>
-          <div style="text-align:right;font-size:11px;font-weight:bold;">
-            <span style="color:#b45309;">Pending: ${stObj.pendB}</span> •
-            <span style="color:#15803d;">OK: ${stObj.okB}</span>
-          </div>
-        </div>`).join("")
-    : `<div style="color:#64748b;font-size:12px;">Koi Party data nahi hai.</div>`;
+  document.getElementById("doPartySummaryList").innerHTML = Object.entries(partyStats).sort((a, b) => b[1].pendB - a[1].pendB).map(([ptyName, stObj]) =>
+    `<div class="item item-click" onclick="filterDoByParty('${escapeHtml(ptyName)}')"><div><b>${escapeHtml(ptyName)}</b><br><small style="color:#64748b;">Total: ${stObj.totalB} Bales</small></div><div style="text-align:right;font-size:12px;font-weight:bold;"><span style="color:#b45309;">Pending: ${stObj.pendB}</span> • <span style="color:#15803d;">OK: ${stObj.okB}</span></div></div>`
+  ).join("") || `<div style="color:#64748b;font-size:13px;">Koi Party data nahi hai.</div>`;
 
-  const listBox = document.getElementById("doReportList");
-  if (!visibleDoRecords.length) {
-    listBox.innerHTML = `<div style="color:#64748b;font-size:12px;">Is filter ke liye koi DO entry nahi mili.</div>`;
-    return;
-  }
-
-  listBox.innerHTML = visibleDoRecords.map((r, idx) => {
+  document.getElementById("doReportList").innerHTML = visibleDoRecords.length ? visibleDoRecords.map((r, idx) => {
     const sp = getDoSplit(r);
     const btnCls = sp.status === "OK" ? "st-toggle-ok" : (sp.status === "PARTIAL" ? "st-toggle-part" : "st-toggle-pend");
     const ageDays = daysPendingCount(r.v_date);
-    const prioTag = sp.pending > 0
-      ? (ageDays >= 3 || sp.pending >= 10 ? `<span class="prio-high">URGENT (${ageDays}d)</span>` : `<span class="prio-med">DUE (${ageDays}d)</span>`)
-      : "";
-
-    return `
-      <div class="item">
-        <div>
-          <b>DO-${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})${prioTag}<br>
-          <small style="color:#64748b;">${escapeHtml(r.v_date)} • Token: <b>${escapeHtml(r.token || "-")}</b> • Total: <b>${sp.total}</b> • OK: <b style="color:#15803d;">${sp.ok}</b> • Pending: <b style="color:#b45309;">${sp.pending}</b></small><br>
-          <small style="color:#1f497d;font-weight:bold;">Press: ${escapeHtml(r.press_name || "-")}${r.than ? " • Tempo: " + escapeHtml(r.than) : ""}</small>
-        </div>
-        <div style="text-align:right;flex-shrink:0;">
-          <button type="button" class="${btnCls}" onclick="openDoStatusModal(${idx})">${sp.status} (${sp.ok}/${sp.total})</button>
-        </div>
-      </div>`;
-  }).join("");
+    const prioTag = sp.pending > 0 ? (ageDays >= 3 || sp.pending >= 10 ? `<span class="prio-high">URGENT (${ageDays}d)</span>` : `<span class="prio-med">DUE (${ageDays}d)</span>`) : "";
+    return `<div class="item">
+      <div>
+        <b>DO-${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})${prioTag}<br>
+        <small style="color:#64748b;">${escapeHtml(r.v_date)} • Token: <b>${escapeHtml(r.token || "-")}</b> • Total: <b>${sp.total}</b> • OK: <b style="color:#15803d;">${sp.ok}</b> • Pending: <b style="color:#b45309;">${sp.pending}</b></small><br>
+        <span class="do-tag">Press: ${escapeHtml(r.press_name || "-")}${r.than ? " • Tempo: " + escapeHtml(r.than) : ""}</span>
+      </div>
+      <div style="text-align:right;flex-shrink:0;"><button type="button" class="${btnCls}" onclick="openDoStatusModal(${idx})">${sp.status} (${sp.ok}/${sp.total})</button></div>
+    </div>`;
+  }).join("") : `<div style="color:#64748b;font-size:13px;">Is filter ke liye koi DO entry nahi mili.</div>`;
 }
 
 function populateDashDropdowns() {
-  const all = getStoredRecords();
-  const pSel = document.getElementById("dashPartyFilter");
-  const curP = pSel.value || "ALL";
-  const parties = Array.from(new Set(all.map(r => String(r.party || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
-  pSel.innerHTML = `<option value="ALL">ALL PARTIES (${parties.length})</option>` +
-    parties.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");
+  const pSel = document.getElementById("dashPartyFilter"), curP = pSel.value || "ALL";
+  const parties = Array.from(new Set(getStoredRecords().map(r => String(r.party || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
+  pSel.innerHTML = `<option value="ALL">ALL PARTIES (${parties.length})</option>` + parties.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");
   if (parties.includes(curP)) pSel.value = curP;
 }
 
-function clearDashDate() {
-  document.getElementById("dashDateFilter").value = "";
-  renderDashboard();
-}
-
-function resetDashFilters() {
-  document.getElementById("dashTypeFilter").value = "ALL";
-  document.getElementById("dashStatusFilter").value = "ALL";
-  document.getElementById("dashPartyFilter").value = "ALL";
-  document.getElementById("dashDateFilter").value = "";
-  renderDashboard();
-}
+function clearDashDate() { document.getElementById("dashDateFilter").value = ""; renderDashboard(); }
+function resetDashFilters() { document.getElementById("dashTypeFilter").value = "ALL"; document.getElementById("dashStatusFilter").value = "ALL"; document.getElementById("dashPartyFilter").value = "ALL"; document.getElementById("dashDateFilter").value = ""; renderDashboard(); }
 
 function renderDashboard() {
-  const all = getStoredRecords();
-  const today = todayStr();
-  const partsToday = today.split("/");
+  const all = getStoredRecords(), today = todayStr(), partsToday = today.split("/");
   const curMonthYear = partsToday.length === 3 ? `/${partsToday[1]}/${partsToday[2]}` : "";
-
   let todayBales = 0, todayCnt = 0, monthBales = 0, monthCnt = 0, totalBales = 0, doOkBales = 0, doPendBales = 0;
   const partyTotals = {}, dateTotals = {};
-
   for (const r of all) {
     if (!r) continue;
-    const b = parseInt(r.bales, 10) || 0;
-    const dt = String(r.v_date || "").trim();
-    const p = String(r.party || "Unknown").trim();
-
-    if (isDoRecord(r)) {
-      const sp = getDoSplit(r);
-      doOkBales += sp.ok;
-      doPendBales += sp.pending;
-    }
-
+    const b = parseInt(r.bales, 10) || 0, dt = String(r.v_date || "").trim(), p = String(r.party || "Unknown").trim();
+    if (isDoRecord(r)) { const sp = getDoSplit(r); doOkBales += sp.ok; doPendBales += sp.pending; }
     totalBales += b;
     if (dt === today) { todayBales += b; todayCnt += 1; }
     if (curMonthYear && dt.endsWith(curMonthYear)) { monthBales += b; monthCnt += 1; }
-
-    if (!partyTotals[p]) partyTotals[p] = { bales: 0, count: 0, lastDate: dt };
-    partyTotals[p].bales += b;
-    partyTotals[p].count += 1;
-
-    if (dt) {
-      if (!dateTotals[dt]) dateTotals[dt] = { bales: 0, count: 0 };
-      dateTotals[dt].bales += b;
-      dateTotals[dt].count += 1;
-    }
+    partyTotals[p] = partyTotals[p] || { bales: 0, count: 0, lastDate: dt };
+    partyTotals[p].bales += b; partyTotals[p].count += 1;
+    if (dt) { dateTotals[dt] = dateTotals[dt] || { bales: 0, count: 0 }; dateTotals[dt].bales += b; dateTotals[dt].count += 1; }
   }
-
   const partyEntries = Object.entries(partyTotals).sort((a, b) => b[1].bales - a[1].bales);
-  document.getElementById("kpiTodayBales").textContent = todayBales;
-  document.getElementById("kpiTodayCount").textContent = `${todayCnt} (${today})`;
-  document.getElementById("kpiMonthBales").textContent = monthBales;
-  document.getElementById("kpiMonthCount").textContent = `${monthCnt}`;
-  document.getElementById("kpiTotalBales").textContent = totalBales;
-  document.getElementById("kpiTotalCount").textContent = `${all.length}`;
+  document.getElementById("kpiTodayBales").textContent = todayBales; document.getElementById("kpiTodayCount").textContent = `${todayCnt} (${today})`;
+  document.getElementById("kpiMonthBales").textContent = monthBales; document.getElementById("kpiMonthCount").textContent = `${monthCnt}`;
+  document.getElementById("kpiTotalBales").textContent = totalBales; document.getElementById("kpiTotalCount").textContent = `${all.length}`;
   document.getElementById("kpiReportStatus").textContent = `${doOkBales} / ${doPendBales}`;
   document.getElementById("kpiTopParty").textContent = partyEntries.length ? `Top: ${partyEntries[0][0]} (${partyEntries[0][1].bales})` : "Top: -";
 
-  const selType = document.getElementById("dashTypeFilter").value;
-  const selSt = document.getElementById("dashStatusFilter").value;
-  const selP = document.getElementById("dashPartyFilter").value;
-  const selD = document.getElementById("dashDateFilter").value.trim();
-
+  const selType = document.getElementById("dashTypeFilter").value, selSt = document.getElementById("dashStatusFilter").value, selP = document.getElementById("dashPartyFilter").value, selD = document.getElementById("dashDateFilter").value.trim();
   dashFilteredRows = all.filter(r => {
     if (!r) return false;
     const isDo = isDoRecord(r);
     if (selType === "PAVATI" && isDo) return false;
     if (selType === "DO" && !isDo) return false;
-    if (selSt !== "ALL" && isDo) {
-      const sp = getDoSplit(r);
-      if (selSt === "OK" && sp.status !== "OK") return false;
-      if (selSt === "PARTIAL" && sp.status !== "PARTIAL") return false;
-      if (selSt === "PENDING" && sp.pending <= 0) return false;
-    }
+    if (selSt !== "ALL" && isDo) { const sp = getDoSplit(r); if (selSt === "OK" && sp.status !== "OK") return false; if (selSt === "PARTIAL" && sp.status !== "PARTIAL") return false; if (selSt === "PENDING" && sp.pending <= 0) return false; }
     if (selP !== "ALL" && String(r.party || "").trim() !== selP) return false;
     if (selD && String(r.v_date || "").trim() !== selD) return false;
     return true;
   });
+  document.getElementById("dashFilteredSummary").textContent = `Filtered Result: ${dashFilteredRows.length} • ${dashFilteredRows.reduce((s, r) => s + (parseInt(r.bales, 10) || 0), 0)} Total Bales${selD ? " • " + selD : ""}`;
 
-  const fBales = dashFilteredRows.reduce((s, r) => s + (parseInt(r.bales, 10) || 0), 0);
-  document.getElementById("dashFilteredSummary").textContent = `Filtered Result: ${dashFilteredRows.length} • ${fBales} Total Bales${selD ? " • " + selD : ""}`;
-
-  const pBox = document.getElementById("dashPartyList");
-  if (!partyEntries.length) {
-    pBox.innerHTML = `<div style="color:#64748b;font-size:12px;">Koi data nahi hai.</div>`;
-  } else {
-    const maxBales = partyEntries[0][1].bales || 1;
-    pBox.innerHTML = partyEntries.map(([name, info]) => {
-      const pct = Math.max(6, Math.round((info.bales / maxBales) * 100));
-      return `<div class="party-row">
-        <div class="party-top"><span>${escapeHtml(name)}</span><span style="color:#1f497d;">${info.bales} Bales</span></div>
-        <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
-        <div class="party-meta"><span>${info.count}</span><span>Last: ${escapeHtml(info.lastDate || "-")}</span></div>
-      </div>`;
-    }).join("");
-  }
-
-  const dBox = document.getElementById("dashDateList");
-  const dateEntries = Object.entries(dateTotals).slice(0, 15);
-  dBox.innerHTML = dateEntries.length
-    ? dateEntries.map(([dt, info]) => `<div class="item"><div><b>${escapeHtml(dt)}</b><br><small style="color:#64748b;">${info.count}</small></div><div style="font-weight:bold;color:#16a34a;font-size:14px;">${info.bales} Bales</div></div>`).join("")
-    : `<div style="color:#64748b;font-size:12px;">Koi date record nahi hai.</div>`;
+  const maxBales = (partyEntries[0] && partyEntries[0][1].bales) || 1;
+  document.getElementById("dashPartyList").innerHTML = partyEntries.map(([name, info]) => `<div class="party-row"><div class="party-top"><span>${escapeHtml(name)}</span><span style="color:#1f497d;">${info.bales} Bales</span></div><div class="bar-bg"><div class="bar-fill" style="width:${Math.max(6, Math.round((info.bales / maxBales) * 100))}%"></div></div><div class="party-meta"><span>${info.count}</span><span>Last: ${escapeHtml(info.lastDate || "-")}</span></div></div>`).join("") || `<div style="color:#64748b;font-size:13px;">Koi data nahi hai.</div>`;
+  document.getElementById("dashDateList").innerHTML = Object.entries(dateTotals).slice(0, 15).map(([dt, info]) => `<div class="item"><div><b>${escapeHtml(dt)}</b><br><small style="color:#64748b;">${info.count}</small></div><div style="font-weight:bold;color:#16a34a;font-size:15px;">${info.bales} Bales</div></div>`).join("") || `<div style="color:#64748b;font-size:13px;">Koi date record nahi hai.</div>`;
 }
 
 function getMonthLabelFromRows(rows) {
   const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  for (const r of rows) {
-    const parts = String(r.v_date || "").split("/");
-    if (parts.length === 3) {
-      const m = parseInt(parts[1], 10);
-      if (m >= 1 && m <= 12) return `${monthNames[m - 1]} ${parts[2]}`;
-    }
-  }
-  const now = new Date();
-  return `${monthNames[now.getMonth()]} ${now.getFullYear()}`;
+  for (const r of rows) { const parts = String(r.v_date || "").split("/"); if (parts.length === 3) { const m = parseInt(parts[1], 10); if (m >= 1 && m <= 12) return `${monthNames[m - 1]} ${parts[2]}`; } }
+  const now = new Date(); return `${monthNames[now.getMonth()]} ${now.getFullYear()}`;
 }
 
 function buildRegisterReportCanvas(rows, options = {}) {
-  const isDoReport = Boolean(options.isDoReport);
-  const orderedRows = isDoReport ? rows.slice() : rows.slice().reverse();
-  const totalSlots = Math.max(1, orderedRows.length);
-  const rowH = 44, W = 900, headerBottomY = 205, tableHeaderH = 48, totalRowH = 48, bottomMargin = 28;
+  const isDoReport = Boolean(options.isDoReport), orderedRows = isDoReport ? rows.slice() : rows.slice().reverse();
+  const totalSlots = Math.max(1, orderedRows.length), rowH = 46, W = 960, headerBottomY = 205, tableHeaderH = 48, totalRowH = 50, bottomMargin = 28;
   const H = headerBottomY + tableHeaderH + (totalSlots * rowH) + totalRowH + bottomMargin;
-
-  const canvas = document.createElement("canvas");
-  canvas.width = W; canvas.height = H;
+  const canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext("2d");
-
   ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
-  const M = 28;
-  ctx.strokeStyle = "#1a1a1a"; ctx.lineWidth = 2.5;
-  ctx.strokeRect(M, M, W - (M * 2), H - (M * 2));
-
-  ctx.beginPath(); ctx.arc(88, 78, 28, 0, Math.PI * 2); ctx.stroke();
-  ctx.fillStyle = "#ffffff"; ctx.fillRect(46, 65, 84, 24);
-  ctx.fillStyle = "#111111"; ctx.font = "bold 20px Arial"; ctx.textAlign = "center"; ctx.fillText("HT", 88, 84);
-  ctx.textAlign = "left";
-  ctx.font = "bold 42px Georgia, serif"; ctx.fillText("Hanuman Transport", 155, 92);
-
-  ctx.strokeStyle = "#222222"; ctx.lineWidth = 1.8;
-  ctx.beginPath(); ctx.moveTo(M, 118); ctx.lineTo(W - M, 118); ctx.stroke();
+  ctx.strokeStyle = "#1f497d"; ctx.lineWidth = 3; ctx.strokeRect(24, 24, W - 48, H - 48);
+  ctx.fillStyle = "#1f497d"; ctx.fillRect(24, 24, W - 48, 72);
+  ctx.fillStyle = "#ffffff"; ctx.font = "bold 30px Arial"; ctx.fillText("HANUMAN TRANSPORT — REPORT", 46, 70);
 
   const selP = document.getElementById("dashPartyFilter").value;
   const partyVal = options.partyLabel || (selP === "ALL" ? "ALL PARTIES" : selP);
   const monthVal = getMonthLabelFromRows(orderedRows);
+  ctx.font = "bold 19px Arial"; ctx.fillStyle = "#0f172a";
+  ctx.fillText(`Report : ${partyVal}`, 42, 148);
+  ctx.fillText(`Month  : ${monthVal}`, 42, 184);
 
-  ctx.font = "bold 19px Arial"; ctx.fillStyle = "#111111";
-  ctx.fillText("Report", 42, 152);
-  ctx.beginPath(); ctx.moveTo(125, 156); ctx.lineTo(W - 42, 156); ctx.stroke();
-  ctx.fillStyle = "#1a237e"; ctx.fillText(partyVal, 138, 150);
-
-  ctx.fillStyle = "#111111"; ctx.fillText("Month", 42, 188);
-  ctx.beginPath(); ctx.moveTo(112, 192); ctx.lineTo(W - 42, 192); ctx.stroke();
-  ctx.fillStyle = "#1a237e"; ctx.fillText(monthVal, 125, 186);
-
-  const c0 = M, c1 = 152, c2 = 250, c3 = isDoReport ? 510 : 655, c4 = isDoReport ? 590 : 762, c4b = 735, c5 = W - M;
-  ctx.fillStyle = "#1f2428"; ctx.fillRect(c0, headerBottomY, c5 - c0, tableHeaderH);
-  ctx.fillStyle = "#ffffff"; ctx.font = "bold 18px Arial"; ctx.textAlign = "center";
-  ctx.fillText("Date", (c0 + c1) / 2, headerBottomY + 31);
-  ctx.fillText("Token", (c1 + c2) / 2, headerBottomY + 31);
-  ctx.fillText("Bale No.", (c2 + c3) / 2, headerBottomY + 31);
-  ctx.fillText("Qty.", (c3 + c4) / 2, headerBottomY + 31);
-  if (isDoReport) {
-    ctx.fillText("Press Name", (c4 + c4b) / 2, headerBottomY + 31);
-    ctx.fillText("Report Status", (c4b + c5) / 2, headerBottomY + 31);
-  } else {
-    ctx.fillText("Pavati No.", (c4 + c5) / 2, headerBottomY + 31);
-  }
-
-  ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.5;
-  const sepCols = isDoReport ? [c1, c2, c3, c4, c4b] : [c1, c2, c3, c4];
-  for (const x of sepCols) { ctx.beginPath(); ctx.moveTo(x, headerBottomY); ctx.lineTo(x, headerBottomY + tableHeaderH); ctx.stroke(); }
+  const c0 = 24, c1 = 152, c2 = 262, c3 = isDoReport ? 580 : 690, c4 = isDoReport ? 665 : 795, c4b = 805, c5 = W - 24;
+  ctx.fillStyle = "#0f172a"; ctx.fillRect(c0, headerBottomY, c5 - c0, tableHeaderH);
+  ctx.fillStyle = "#ffffff"; ctx.font = "bold 17px Arial"; ctx.textAlign = "center";
+  ctx.fillText("Date", (c0 + c1) / 2, headerBottomY + 31); ctx.fillText("Token", (c1 + c2) / 2, headerBottomY + 31);
+  ctx.fillText(isDoReport ? "DO & Bale No." : "Bale No.", (c2 + c3) / 2, headerBottomY + 31); ctx.fillText("Qty.", (c3 + c4) / 2, headerBottomY + 31);
+  if (isDoReport) { ctx.fillText("Press Name", (c4 + c4b) / 2, headerBottomY + 31); ctx.fillText("Status", (c4b + c5) / 2, headerBottomY + 31); }
+  else { ctx.fillText("Pavati No.", (c4 + c5) / 2, headerBottomY + 31); }
 
   const rowsStartY = headerBottomY + tableHeaderH;
   let sumQty = 0, sumOk = 0, sumPend = 0;
-
   for (let i = 0; i < totalSlots; i++) {
-    const yTop = rowsStartY + (i * rowH), yBot = yTop + rowH, yText = yTop + 30;
-    ctx.strokeStyle = "#2b2b2b"; ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.moveTo(c0, yBot); ctx.lineTo(c5, yBot); ctx.stroke();
+    const yTop = rowsStartY + (i * rowH), yBot = yTop + rowH, yText = yTop + 31;
+    ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(c0, yBot); ctx.lineTo(c5, yBot); ctx.stroke();
     const r = orderedRows[i];
-    if (r) {
-      const sp = getDoSplit(r);
-      sumQty += sp.total; sumOk += sp.ok; sumPend += sp.pending;
-      ctx.fillStyle = "#111827"; ctx.font = "bold 16px Arial"; ctx.textAlign = "center";
-      ctx.fillText(String(r.v_date || ""), (c0 + c1) / 2, yText);
-      ctx.fillText(String(r.token || ""), (c1 + c2) / 2, yText);
-      ctx.textAlign = "left";
-      const detailText = isDoReport ? `${r.party || ""} • ${r.bale_no || ""}` : (partyVal === "ALL PARTIES" ? `${r.party || ""} • ${r.bale_no || ""}` : String(r.bale_no || ""));
-      ctx.fillText(detailText.slice(0, isDoReport ? 27 : 38), c2 + 10, yText);
-      ctx.textAlign = "center"; ctx.fillStyle = "#1a237e";
-      ctx.fillText(String(sp.total), (c3 + c4) / 2, yText);
-      if (isDoReport) {
-        ctx.fillStyle = "#111827"; ctx.fillText(String(r.press_name || "-").slice(0, 15), (c4 + c4b) / 2, yText);
-        const stLabel = formatDoPhotoStatusLabel(sp);
-        ctx.font = "bold 15px Arial";
-        ctx.fillStyle = stLabel === "OK" ? "#15803d" : (stLabel === "PENDING" ? "#b45309" : "#0369a1");
-        ctx.fillText(stLabel, (c4b + c5) / 2, yText);
-      } else {
-        ctx.fillStyle = "#b91c1c"; ctx.fillText(`#${String(r.p_no || "")}`, (c4 + c5) / 2, yText);
-      }
-    }
+    if (!r) continue;
+    const sp = getDoSplit(r); sumQty += sp.total; sumOk += sp.ok; sumPend += sp.pending;
+    ctx.fillStyle = "#0f172a"; ctx.font = "bold 16px Arial"; ctx.textAlign = "center";
+    ctx.fillText(String(r.v_date || ""), (c0 + c1) / 2, yText); ctx.fillText(String(r.token || "-").slice(0, 11), (c1 + c2) / 2, yText);
+    ctx.textAlign = "left"; ctx.fillText(`${isDoReport ? "DO-" + (r.p_no || "-") + " • " : ""}${r.party || ""} • ${r.bale_no || ""}`.slice(0, 36), c2 + 10, yText);
+    ctx.textAlign = "center"; ctx.fillStyle = "#1a237e"; ctx.fillText(String(sp.total), (c3 + c4) / 2, yText);
+    if (isDoReport) {
+      ctx.fillStyle = "#0f172a"; ctx.fillText(String(r.press_name || "-").slice(0, 15), (c4 + c4b) / 2, yText);
+      const stLabel = formatDoPhotoStatusLabel(sp);
+      ctx.fillStyle = stLabel === "OK" ? "#15803d" : (stLabel === "PENDING" ? "#b45309" : "#0369a1");
+      ctx.fillText(stLabel, (c4b + c5) / 2, yText);
+    } else { ctx.fillStyle = "#b91c1c"; ctx.fillText(`#${String(r.p_no || "")}`, (c4 + c5) / 2, yText); }
   }
 
-  const totalRowTop = rowsStartY + (totalSlots * rowH), totalRowBot = totalRowTop + totalRowH;
-  ctx.strokeStyle = "#1a1a1a"; ctx.lineWidth = 1.8;
-  for (const x of sepCols) { ctx.beginPath(); ctx.moveTo(x, rowsStartY); ctx.lineTo(x, totalRowBot); ctx.stroke(); }
-
-  ctx.fillStyle = "#f1f5f9"; ctx.fillRect(c0 + 1, totalRowTop + 1, (c5 - c0) - 2, totalRowH - 2);
-  ctx.strokeStyle = "#1a1a1a"; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(c0, totalRowBot); ctx.lineTo(c5, totalRowBot); ctx.stroke();
-
-  ctx.fillStyle = "#111111"; ctx.font = "bold 19px Arial"; ctx.textAlign = "right";
-  ctx.fillText(`TOTAL (${orderedRows.length}) :`, c3 - 12, totalRowTop + 31);
-  ctx.textAlign = "center"; ctx.fillStyle = "#b91c1c"; ctx.font = "bold 20px Arial";
-  ctx.fillText(String(sumQty), (c3 + c4) / 2, totalRowTop + 32);
-
+  const totalRowTop = rowsStartY + (totalSlots * rowH);
+  ctx.fillStyle = "#e2e8f0"; ctx.fillRect(c0, totalRowTop, c5 - c0, totalRowH);
+  ctx.fillStyle = "#0f172a"; ctx.font = "bold 18px Arial"; ctx.textAlign = "right"; ctx.fillText(`TOTAL (${orderedRows.length}) :`, c3 - 10, totalRowTop + 32);
+  ctx.textAlign = "center"; ctx.fillStyle = "#b91c1c"; ctx.fillText(String(sumQty), (c3 + c4) / 2, totalRowTop + 32);
   if (isDoReport) {
-    ctx.font = "bold 15px Arial";
-    if (sumPend === 0 && sumQty > 0) { ctx.fillStyle = "#15803d"; ctx.fillText("OK", (c4b + c5) / 2, totalRowTop + 31); }
-    else if (sumOk === 0) { ctx.fillStyle = "#b45309"; ctx.fillText("PENDING", (c4b + c5) / 2, totalRowTop + 31); }
-    else { ctx.fillStyle = "#0369a1"; ctx.fillText(`${sumOk} OK / ${sumPend} P`, (c4b + c5) / 2, totalRowTop + 31); }
+    ctx.fillStyle = sumPend === 0 && sumQty > 0 ? "#15803d" : (sumOk === 0 ? "#b45309" : "#0369a1");
+    ctx.fillText(sumPend === 0 && sumQty > 0 ? "OK" : (sumOk === 0 ? "PENDING" : `${sumOk} OK / ${sumPend} P`), (c4b + c5) / 2, totalRowTop + 32);
   }
-  ctx.textAlign = "left";
-  return canvas;
+  ctx.textAlign = "left"; return canvas;
 }
 
 function showReportCanvasInModal(canvas, modalTitle, fileLabel) {
-  activeReportLabel = fileLabel;
-  activeReportDataUrl = canvas.toDataURL("image/png");
+  activeReportLabel = fileLabel; activeReportDataUrl = canvas.toDataURL("image/png");
   document.getElementById("reportPhotoTitle").textContent = modalTitle;
   document.getElementById("reportPreviewImg").src = activeReportDataUrl;
   canvas.toBlob(blob => { activeReportBlob = blob; }, "image/png");
@@ -1561,57 +1202,68 @@ function showReportCanvasInModal(canvas, modalTitle, fileLabel) {
 function openDoReportPhoto() {
   const doRows = getFilteredDoRows();
   if (!doRows.length) { alert("Is date/filter ke liye koi DO entry nahi mili!"); return; }
-  const lbl = getDoSmartLabel();
-  const canvas = buildRegisterReportCanvas(doRows, { isDoReport: true, partyLabel: lbl });
-  showReportCanvasInModal(canvas, "DO REPORT PHOTO", "DO_Report");
+  showReportCanvasInModal(buildRegisterReportCanvas(doRows, { isDoReport: true, partyLabel: getDoSmartLabel() }), "ALL DO REPORT PHOTO", "DO_Report_All");
+}
+
+function openPartyWiseDoPhoto() {
+  const doRows = getFilteredDoRows();
+  if (!doRows.length) { alert("Is filter ke liye koi DO entry nahi mili!"); return; }
+  const grouped = {};
+  for (const r of doRows) { const p = String(r.party || "No Party").trim(); grouped[p] = grouped[p] || []; grouped[p].push(r); }
+  const entries = Object.entries(grouped);
+  showReportCanvasInModal(buildRegisterReportCanvas(entries[0][1], { isDoReport: true, partyLabel: `${entries[0][0]} | ${getDoSmartLabel()}` }), `PARTY DO PHOTO — ${entries[0][0]}`, `DO_${entries[0][0]}`);
+  if (entries.length > 1) {
+    setTimeout(() => {
+      for (let i = 1; i < entries.length; i++) {
+        const a = document.createElement("a");
+        a.href = buildRegisterReportCanvas(entries[i][1], { isDoReport: true, partyLabel: `${entries[i][0]} | ${getDoSmartLabel()}` }).toDataURL("image/png");
+        a.download = `DO_${entries[i][0].replace(/[^a-zA-Z0-9_-]/g, "_")}.png`; a.click();
+      }
+    }, 350);
+  }
 }
 
 function openRegisterReportModal() {
   if (!dashFilteredRows.length) { alert("Report photo banane ke liye pehle koi data hona zaroori hai!"); return; }
-  const selP = document.getElementById("dashPartyFilter").value;
-  const selType = document.getElementById("dashTypeFilter").value;
-  const canvas = buildRegisterReportCanvas(dashFilteredRows, { isDoReport: selType === "DO" });
-  showReportCanvasInModal(canvas, "Register Ledger Report Photo", `Hanuman_Report_${selP}`);
+  const selP = document.getElementById("dashPartyFilter").value, selType = document.getElementById("dashTypeFilter").value;
+  showReportCanvasInModal(buildRegisterReportCanvas(dashFilteredRows, { isDoReport: selType === "DO" }), "Register Ledger Report Photo", `Hanuman_Report_${selP}`);
 }
 
 async function shareRegisterReportPhoto() {
   const safeName = String(activeReportLabel || "Report").replace(/[^a-zA-Z0-9_-]/g, "_");
-  const fileName = `${safeName}.png`;
   if (navigator.share && activeReportBlob) {
-    try {
-      const file = new File([activeReportBlob], fileName, { type: "image/png" });
-      if (!navigator.canShare || navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: `Hanuman Transport ${safeName}` });
-        return;
-      }
-    } catch (e) {}
+    try { const file = new File([activeReportBlob], `${safeName}.png`, { type: "image/png" }); if (!navigator.canShare || navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: safeName }); return; } } catch (e) {}
   }
   downloadRegisterReportPhoto();
 }
 
 function downloadRegisterReportPhoto() {
-  const safeName = String(activeReportLabel || "Report").replace(/[^a-zA-Z0-9_-]/g, "_");
-  const a = document.createElement("a");
-  a.href = activeReportDataUrl;
-  a.download = `${safeName}.png`;
-  a.click();
+  const a = document.createElement("a"); a.href = activeReportDataUrl; a.download = `${String(activeReportLabel || "Report").replace(/[^a-zA-Z0-9_-]/g, "_")}.png`; a.click();
 }
 
 function sendDoReportWhatsApp() {
   const doRows = getFilteredDoRows();
   if (!doRows.length) { alert("Is date/filter ke liye koi DO entry nahi mili!"); return; }
-  let totalB = 0, okB = 0, pendB = 0;
-  const lines = [`*HANUMAN TRANSPORT - ${getDoSmartLabel()}*`, "--------------------------------"];
+  const grouped = {};
+  let grandTotal = 0, grandOk = 0, grandPend = 0;
   for (const r of doRows) {
-    const sp = getDoSplit(r);
-    totalB += sp.total; okB += sp.ok; pendB += sp.pending;
-    lines.push(`${r.v_date} | DO-${r.p_no || "-"} | ${r.party} | Token:${r.token || "-"} | Bales:${r.bale_no} | Press:${r.press_name || "-"} | Total:${sp.total} | *${formatDoPhotoStatusLabel(sp)}*`);
+    const p = String(r.party || "No Party").trim(), sp = getDoSplit(r);
+    grandTotal += sp.total; grandOk += sp.ok; grandPend += sp.pending;
+    grouped[p] = grouped[p] || { total: 0, ok: 0, pend: 0, rows: [] };
+    grouped[p].total += sp.total; grouped[p].ok += sp.ok; grouped[p].pend += sp.pending; grouped[p].rows.push({ r, sp });
   }
-  lines.push("--------------------------------");
-  lines.push(`*TOTAL (${doRows.length}):* *${totalB} Bales* | *OK:* *${okB}* | *PENDING:* *${pendB}*`);
-  const msg = lines.join("\n");
-  copyTextSafe(msg);
-  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+  const lines = ["🚛 *HANUMAN TRANSPORT — DO REPORT*", `📌 *Filter:* ${getDoSmartLabel()}`, "━━━━━━━━━━━━━━━━━━━━"];
+  Object.entries(grouped).sort((a, b) => b[1].pend - a[1].pend || b[1].total - a[1].total).forEach(([party, info], idx) => {
+    const pStatus = info.pend === 0 && info.total > 0 ? "✅ OK" : (info.ok === 0 ? "⏳ PENDING" : `🔵 ${info.ok} OK / ${info.pend} P`);
+    lines.push(`\n*${idx + 1}. ${party}*  (${pStatus})`);
+    info.rows.forEach(({ r, sp }) => {
+      const stTag = sp.pending === 0 && sp.total > 0 ? "OK" : (sp.ok === 0 ? "PENDING" : `${sp.ok} OK / ${sp.pending} P`);
+      lines.push(`  • *DO-${r.p_no || "-"}* (${r.v_date}) | Bales: *${r.bale_no || "-"}* | Qty: *${sp.total}*`, `    Token: ${r.token || "-"} | Press: ${r.press_name || "-"}${r.than ? " | Tempo: " + r.than : ""} | *${stTag}*`);
+    });
+    lines.push(`  _Party Total: ${info.total} | OK: ${info.ok} | Pending: ${info.pend}_`);
+  });
+  lines.push("\n━━━━━━━━━━━━━━━━━━━━", `📊 *GRAND TOTAL (${doRows.length} DO)*`, `• Total Bales: *${grandTotal}*`, `• OK Bales: *${grandOk}*`, `• Pending Bales: *${grandPend}*`);
+  const msg = lines.join("\n"); copyTextSafe(msg); window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
 function sendPartyWiseDoWhatsApp() {
@@ -1619,40 +1271,26 @@ function sendPartyWiseDoWhatsApp() {
   if (!doRows.length) { alert("Party-Wise DO report ke liye koi entry nahi hai!"); return; }
   const ptyMap = {};
   for (const r of doRows) {
-    const pty = String(r.party || "No Party").trim();
-    const sp = getDoSplit(r);
-    if (!ptyMap[pty]) ptyMap[pty] = { t: 0, ok: 0, p: 0 };
+    const pty = String(r.party || "No Party").trim(), sp = getDoSplit(r);
+    ptyMap[pty] = ptyMap[pty] || { t: 0, ok: 0, p: 0 };
     ptyMap[pty].t += sp.total; ptyMap[pty].ok += sp.ok; ptyMap[pty].p += sp.pending;
   }
   const lines = [`*HANUMAN TRANSPORT - PARTY-WISE (${getDoSmartLabel()})*`, "--------------------------------"];
-  Object.entries(ptyMap).sort((a, b) => b[1].p - a[1].p).forEach(([pty, d]) => {
-    lines.push(`*${pty}* | Total:${d.t} | OK:${d.ok} | Pending:*${d.p}*`);
-  });
-  const msg = lines.join("\n");
-  copyTextSafe(msg);
-  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+  Object.entries(ptyMap).sort((a, b) => b[1].p - a[1].p).forEach(([pty, d]) => lines.push(`*${pty}* | Total:${d.t} | OK:${d.ok} | Pending:*${d.p}*`));
+  const msg = lines.join("\n"); copyTextSafe(msg); window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
 function sendDashboardWhatsApp() {
   if (!dashFilteredRows.length) { alert("Is filter ke liye koi entry nahi mili!"); return; }
-  const selP = document.getElementById("dashPartyFilter").value;
-  const selD = document.getElementById("dashDateFilter").value.trim() || "ALL DATES";
+  const selP = document.getElementById("dashPartyFilter").value, selD = document.getElementById("dashDateFilter").value.trim() || "ALL DATES";
   const totalB = dashFilteredRows.reduce((s, r) => s + (parseInt(r.bales, 10) || 0), 0);
   const lines = ["*HANUMAN TRANSPORT - MALEGAON*", `*PARTY:* ${selP}`, `*DATE:* ${selD}`, "--------------------------------"];
   for (const r of dashFilteredRows) {
-    if (isDoRecord(r)) {
-      const sp = getDoSplit(r);
-      lines.push(`${r.v_date} | DO-${r.p_no || "-"} | ${r.party} | Token:${r.token || "-"} | ${r.bale_no} | Press:${r.press_name || "-"} | *${formatDoPhotoStatusLabel(sp)}* | *${sp.total} Bales*`);
-    } else {
-      const q = r.quality ? ` | Q:${r.quality}` : "";
-      lines.push(`${r.v_date} | #${r.p_no || "-"} | ${r.party} | ${r.bale_no}${q} | *${r.bales} Bales*`);
-    }
+    if (isDoRecord(r)) { const sp = getDoSplit(r); lines.push(`${r.v_date} | DO-${r.p_no || "-"} | ${r.party} | Token:${r.token || "-"} | ${r.bale_no} | Press:${r.press_name || "-"} | *${formatDoPhotoStatusLabel(sp)}* | *${sp.total} Bales*`); }
+    else { lines.push(`${r.v_date} | #${r.p_no || "-"} | ${r.party} | ${r.bale_no}${r.quality ? " | Q:" + r.quality : ""} | *${r.bales} Bales*`); }
   }
-  lines.push("--------------------------------");
-  lines.push(`*TOTAL (${dashFilteredRows.length}):* *${totalB} Bales*`);
-  const msg = lines.join("\n");
-  copyTextSafe(msg);
-  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+  lines.push("--------------------------------", `*TOTAL (${dashFilteredRows.length}):* *${totalB} Bales*`);
+  const msg = lines.join("\n"); copyTextSafe(msg); window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
 function openSearchPopup(type) {
@@ -1661,58 +1299,35 @@ function openSearchPopup(type) {
   const nextMap = { party: "token", token: "quality", quality: "bales", tempo: "press_name", press: "bales" };
   const titleMap = { party: "Select Party Name", token: "Select Token No", quality: "Select Quality", tempo: "Select Tempo No.", press: "Select Press Name" };
   popupNextField = nextMap[type] || "bales";
-
   document.getElementById("searchModalTitle").textContent = titleMap[type] || "Select";
-  const inp = document.getElementById("searchModalInput");
-  inp.value = "";
-
+  document.getElementById("searchModalInput").value = "";
   document.getElementById("searchModal").style.display = "flex";
   filterPopupList();
-  setTimeout(() => inp.focus(), 40);
 }
 
 function filterPopupList() {
   let all = [];
   if (popupType === "press") all = getPressList().slice().sort((a, b) => a.localeCompare(b));
   else if (popupType === "tempo") all = getTempoList().slice().sort((a, b) => a.localeCompare(b));
-  else {
-    const cache = getMasterCache();
-    const keyMap = { party: "parties", token: "tokens", quality: "qualities" };
-    all = (cache[keyMap[popupType]] || []).slice().sort((a, b) => a.localeCompare(b));
-  }
+  else { const cache = getMasterCache(); all = (cache[{ party: "parties", token: "tokens", quality: "qualities" }[popupType]] || []).slice().sort((a, b) => a.localeCompare(b)); }
   const q = document.getElementById("searchModalInput").value.trim().toLowerCase();
   popupFiltered = q ? all.filter(x => x.toLowerCase().includes(q)) : all;
-  popupActiveIdx = 0;
-  renderPopupOptions();
+  popupActiveIdx = 0; renderPopupOptions();
 }
 
 function renderPopupOptions() {
-  const box = document.getElementById("searchPopupList");
-  const typed = document.getElementById("searchModalInput").value.trim();
+  const box = document.getElementById("searchPopupList"), typed = document.getElementById("searchModalInput").value.trim();
   if (!popupFiltered.length) {
-    box.innerHTML = typed
-      ? `<div class="popup-option active" onclick="pickPopupValue('${escapeHtml(typed)}')">+ Use New: "${escapeHtml(typed)}"</div>`
-      : `<div style="padding:12px;color:#64748b;font-size:13px;">List khali hai. 🔄 SYNC dabayein ya upar naya naam type karein.</div>`;
+    box.innerHTML = typed ? `<div class="popup-option active" onclick="pickPopupValue('${escapeHtml(typed)}')">+ Use New: "${escapeHtml(typed)}"</div>` : `<div style="padding:12px;color:#64748b;font-size:13px;">List khali hai. 🔄 SYNC dabayein ya upar naya naam type karein.</div>`;
     return;
   }
-  box.innerHTML = popupFiltered.map((item, idx) =>
-    `<div class="popup-option ${idx === popupActiveIdx ? "active" : ""}" onclick="pickPopupValue('${escapeHtml(item)}')">${escapeHtml(item)}</div>`
-  ).join("");
+  box.innerHTML = popupFiltered.map((item, idx) => `<div class="popup-option ${idx === popupActiveIdx ? "active" : ""}" onclick="pickPopupValue('${escapeHtml(item)}')">${escapeHtml(item)}</div>`).join("");
 }
 
 function onPopupSearchKey(e) {
-  if (e.key === "ArrowDown") {
-    e.preventDefault();
-    if (popupFiltered.length) { popupActiveIdx = (popupActiveIdx + 1) % popupFiltered.length; renderPopupOptions(); }
-  } else if (e.key === "ArrowUp") {
-    e.preventDefault();
-    if (popupFiltered.length) { popupActiveIdx = (popupActiveIdx - 1 + popupFiltered.length) % popupFiltered.length; renderPopupOptions(); }
-  } else if (e.key === "Enter") {
-    e.preventDefault();
-    const typed = document.getElementById("searchModalInput").value.trim();
-    const chosen = popupFiltered.length ? popupFiltered[popupActiveIdx] : typed;
-    if (chosen) pickPopupValue(chosen);
-  }
+  if (e.key === "ArrowDown") { e.preventDefault(); if (popupFiltered.length) { popupActiveIdx = (popupActiveIdx + 1) % popupFiltered.length; renderPopupOptions(); } }
+  else if (e.key === "ArrowUp") { e.preventDefault(); if (popupFiltered.length) { popupActiveIdx = (popupActiveIdx - 1 + popupFiltered.length) % popupFiltered.length; renderPopupOptions(); } }
+  else if (e.key === "Enter") { e.preventDefault(); const typed = document.getElementById("searchModalInput").value.trim(); const chosen = popupFiltered.length ? popupFiltered[popupActiveIdx] : typed; if (chosen) pickPopupValue(chosen); }
 }
 
 function pickPopupValue(val) {
@@ -1728,364 +1343,161 @@ function openCalendarPopup(target = "entry") {
   calendarTarget = target;
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   const srcId = target === "dash" ? "dashDateFilter" : (target === "do" ? "doDateFilter" : "v_date");
-  const cur = document.getElementById(srcId).value.trim() || todayStr();
-  const parts = cur.split("/");
-  if (parts.length === 3) {
-    const m = parseInt(parts[1], 10) - 1, y = parseInt(parts[2], 10);
-    if (!isNaN(m) && !isNaN(y) && m >= 0 && m <= 11) { calMonth = m; calYear = y; }
-  }
-  document.getElementById("calendarModal").style.display = "flex";
-  renderCalendar();
+  const parts = (document.getElementById(srcId).value.trim() || todayStr()).split("/");
+  if (parts.length === 3) { const m = parseInt(parts[1], 10) - 1, y = parseInt(parts[2], 10); if (!isNaN(m) && !isNaN(y) && m >= 0 && m <= 11) { calMonth = m; calYear = y; } }
+  document.getElementById("calendarModal").style.display = "flex"; renderCalendar();
 }
 
-function changeCalMonth(delta) {
-  calMonth += delta;
-  if (calMonth < 0) { calMonth = 11; calYear -= 1; }
-  if (calMonth > 11) { calMonth = 0; calYear += 1; }
-  renderCalendar();
-}
+function changeCalMonth(delta) { calMonth += delta; if (calMonth < 0) { calMonth = 11; calYear -= 1; } if (calMonth > 11) { calMonth = 0; calYear += 1; } renderCalendar(); }
 
 function renderCalendar() {
   const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   document.getElementById("calMonthTitle").textContent = `${monthNames[calMonth]} ${calYear}`;
-  const grid = document.getElementById("calGrid");
   let html = ["Mo","Tu","We","Th","Fr","Sa","Su"].map(d => `<div class="cal-dow">${d}</div>`).join("");
-  const startOffset = (new Date(calYear, calMonth, 1).getDay() + 6) % 7;
-  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-  const now = new Date();
+  const startOffset = (new Date(calYear, calMonth, 1).getDay() + 6) % 7, daysInMonth = new Date(calYear, calMonth + 1, 0).getDate(), now = new Date();
   for (let i = 0; i < startOffset; i++) html += `<div></div>`;
   for (let day = 1; day <= daysInMonth; day++) {
     const isToday = day === now.getDate() && calMonth === now.getMonth() && calYear === now.getFullYear();
     const formatted = `${String(day).padStart(2, "0")}/${String(calMonth + 1).padStart(2, "0")}/${calYear}`;
     html += `<button type="button" class="cal-day ${isToday ? "cal-today" : ""}" onclick="selectCalDate('${formatted}')">${day}</button>`;
   }
-  grid.innerHTML = html;
+  document.getElementById("calGrid").innerHTML = html;
 }
 
 function selectCalDate(val) {
   closeModal("calendarModal");
-  if (calendarTarget === "dash") {
-    document.getElementById("dashDateFilter").value = val;
-    renderDashboard();
-  } else if (calendarTarget === "do") {
-    document.getElementById("doDateFilter").value = val;
-    renderDoReportTab();
-  } else {
-    document.getElementById("v_date").value = val;
-  }
+  if (calendarTarget === "dash") { document.getElementById("dashDateFilter").value = val; renderDashboard(); }
+  else if (calendarTarget === "do") { document.getElementById("doDateFilter").value = val; renderDoReportTab(); }
+  else { document.getElementById("v_date").value = val; }
 }
 
 function pickTodayDate() { selectCalDate(todayStr()); }
 
 function prependStoredRecord(item) {
-  const list = getStoredRecords();
-  list.unshift(item);
-  saveStoredRecords(list.slice(0, 300));
-  renderRecent();
-  populateDashDropdowns();
-  renderDashboard();
-  populateDoPressDropdown();
-  renderDoReportTab();
+  const list = getStoredRecords(); list.unshift(item); saveStoredRecords(list.slice(0, 300));
+  renderRecent(); populateDashDropdowns(); renderDashboard(); populateDoPressDropdown(); renderDoReportTab();
 }
 
 function renderRecent() {
-  const all = getStoredRecords();
-  const grpMap = getPartyGroupMap();
-  const q = (document.getElementById("dataFilterInp").value || "").trim().toLowerCase();
-  const isDoMode = entryMode === "DO";
+  const all = getStoredRecords(), grpMap = getPartyGroupMap(), q = (document.getElementById("dataFilterInp").value || "").trim().toLowerCase(), isDoMode = entryMode === "DO";
   const matchesFilter = (r) => !q || `${r.v_date} ${r.party} ${r.p_no} ${r.token} ${r.quality} ${r.bale_no} ${r.press_name || ""} ${r.report_status || ""}`.toLowerCase().includes(q);
-
   recentOpenList = all.filter(r => !isDoRecord(r) && matchesFilter(r)).slice(0, 25);
   recentDoList = all.filter(r => isDoRecord(r) && matchesFilter(r)).slice(0, 25);
   const box = document.getElementById("recentList");
-
   if (isDoMode) {
-    box.innerHTML = recentDoList.length
-      ? recentDoList.map((r, idx) => {
-          const sp = getDoSplit(r);
-          const btnCls = sp.status === "OK" ? "st-toggle-ok" : (sp.status === "PARTIAL" ? "st-toggle-part" : "st-toggle-pend");
-          return `<div class="item">
-            <div>
-              <b>DO-${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})<br>
-              <small style="color:#64748b;">${escapeHtml(r.v_date)} • Token: <b>${escapeHtml(r.token || "-")}</b> • Total: <b>${sp.total}</b> • OK: <b style="color:#15803d;">${sp.ok}</b> • Pending: <b style="color:#b45309;">${sp.pending}</b></small><br>
-              <span class="do-tag">Press: ${escapeHtml(r.press_name || "-")}${r.than ? " • Tempo: " + escapeHtml(r.than) : ""}</span>
-            </div>
-            <div style="text-align:right;flex-shrink:0;">
-              <button type="button" class="${btnCls}" onclick="openRecentDoStatusModal(${idx})">${escapeHtml(formatDoPhotoStatusLabel(sp))}</button>
-            </div>
-          </div>`;
-        }).join("")
-      : `<div style="color:#64748b;font-size:12px;">Koi DO entry nahi mili. 🔄 SYNC dabayein.</div>`;
+    box.innerHTML = recentDoList.length ? recentDoList.map((r, idx) => {
+      const sp = getDoSplit(r), btnCls = sp.status === "OK" ? "st-toggle-ok" : (sp.status === "PARTIAL" ? "st-toggle-part" : "st-toggle-pend");
+      return `<div class="item"><div><b>DO-${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})<br><small style="color:#64748b;">${escapeHtml(r.v_date)} • Token: <b>${escapeHtml(r.token || "-")}</b> • Total: <b>${sp.total}</b> • OK: <b style="color:#15803d;">${sp.ok}</b> • Pending: <b style="color:#b45309;">${sp.pending}</b></small><br><span class="do-tag">Press: ${escapeHtml(r.press_name || "-")}${r.than ? " • Tempo: " + escapeHtml(r.than) : ""}</span></div><div style="text-align:right;flex-shrink:0;"><button type="button" class="${btnCls}" onclick="openRecentDoStatusModal(${idx})">${escapeHtml(formatDoPhotoStatusLabel(sp))}</button></div></div>`;
+    }).join("") : `<div style="color:#64748b;font-size:13px;">Koi DO entry nahi mili. 🔄 SYNC dabayein.</div>`;
   } else {
-    box.innerHTML = recentOpenList.length
-      ? recentOpenList.map((r, idx) => {
-          const grp = grpMap[r.party] || "";
-          const grpBadge = grp ? `<span class="grp-tag">WA Group: ${escapeHtml(grp)}</span>` : `<span class="grp-tag" style="background:#f8fafc;color:#64748b;border-color:#cbd5e1;">Group: "Group / Slip"</span>`;
-          return `<div class="item">
-            <div>
-              <b>#${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})<br>
-              <small style="color:#64748b;">${escapeHtml(r.v_date)} • ${escapeHtml(String(r.bales))} Bales${r.quality ? " • " + escapeHtml(r.quality) : ""}</small><br>
-              ${grpBadge}
-            </div>
-            <div class="item-actions">
-              <button type="button" class="btn-grp-send" onclick="openSlipModal(${idx})">Group / Slip</button>
-              <button type="button" class="btn-slip" onclick="manualPhotoOnly(${idx})">WA Slip</button>
-              <button type="button" class="btn-wa" onclick="manualTextOnly(${idx})">WA Text</button>
-            </div>
-          </div>`;
-        }).join("")
-      : `<div style="color:#64748b;font-size:12px;">Koi Open entry nahi mili. 🔄 SYNC dabayein.</div>`;
+    box.innerHTML = recentOpenList.length ? recentOpenList.map((r, idx) => {
+      const grp = grpMap[r.party] || "", grpBadge = grp ? `<span class="grp-tag">WA Group: ${escapeHtml(grp)}</span>` : `<span class="grp-tag" style="background:#f8fafc;color:#64748b;border-color:#cbd5e1;">Group: "Group / Slip"</span>`;
+      return `<div class="item"><div><b>#${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})<br><small style="color:#64748b;">${escapeHtml(r.v_date)} • ${escapeHtml(String(r.bales))} Bales${r.quality ? " • " + escapeHtml(r.quality) : ""}</small><br>${grpBadge}</div><div class="item-actions"><button type="button" class="btn-grp-send" onclick="openSlipModal(${idx})">Group / Slip</button><button type="button" class="btn-slip" onclick="manualPhotoOnly(${idx})">WA Slip</button><button type="button" class="btn-wa" onclick="manualTextOnly(${idx})">WA Text</button></div></div>`;
+    }).join("") : `<div style="color:#64748b;font-size:13px;">Koi Open entry nahi mili. 🔄 SYNC dabayein.</div>`;
   }
 }
 
 function buildSlipCanvas(r) {
-  const W = 720, H = 900;
-  const canvas = document.createElement("canvas");
-  canvas.width = W; canvas.height = H;
+  const W = 720, H = 900, canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = "#999999"; ctx.lineWidth = 2; ctx.strokeRect(15, 15, W - 30, H - 30);
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = "#999999"; ctx.lineWidth = 2; ctx.strokeRect(15, 15, W - 30, H - 30);
   ctx.fillStyle = "#222222"; ctx.font = "bold 33px Arial"; ctx.fillText("HANUMAN TRANSPORT", 150, 72);
-  ctx.font = "bold 17px Arial";
-  ctx.fillText("150/3/2, Trupati Market, Motibag Naka, Malegaon - 423203", 40, 118);
-  ctx.fillText("Dist. Nashik (Maharastra) Mob. : 93254 12149, 77269 70691", 40, 144);
+  ctx.font = "bold 17px Arial"; ctx.fillText("150/3/2, Trupati Market, Motibag Naka, Malegaon - 423203", 40, 118); ctx.fillText("Dist. Nashik (Maharastra) Mob. : 93254 12149, 77269 70691", 40, 144);
   ctx.strokeStyle = "#333333"; ctx.beginPath(); ctx.moveTo(30, 172); ctx.lineTo(W - 30, 172); ctx.stroke();
-  ctx.fillStyle = "#222222"; ctx.font = "bold 24px Arial"; ctx.fillText("No.", 35, 220);
-  ctx.fillStyle = "#c0392b"; ctx.font = "bold 32px Arial"; ctx.fillText(String(r.p_no || ""), 95, 222);
-  ctx.fillStyle = "#222222"; ctx.font = "bold 24px Arial"; ctx.fillText("Date", 370, 220);
-  ctx.beginPath(); ctx.moveTo(435, 228); ctx.lineTo(W - 35, 228); ctx.stroke();
-  ctx.fillStyle = "#1a237e"; ctx.font = "bold 26px Arial"; ctx.fillText(String(r.v_date || ""), 455, 220);
-
+  ctx.fillStyle = "#222222"; ctx.font = "bold 24px Arial"; ctx.fillText("No.", 35, 220); ctx.fillStyle = "#c0392b"; ctx.font = "bold 32px Arial"; ctx.fillText(String(r.p_no || ""), 95, 222);
+  ctx.fillStyle = "#222222"; ctx.font = "bold 24px Arial"; ctx.fillText("Date", 370, 220); ctx.beginPath(); ctx.moveTo(435, 228); ctx.lineTo(W - 35, 228); ctx.stroke(); ctx.fillStyle = "#1a237e"; ctx.font = "bold 26px Arial"; ctx.fillText(String(r.v_date || ""), 455, 220);
   let y = 310;
-  for (const [label, val, lineStartX] of [
-    ["M/s.", r.party || "", 110], ["Token", r.token || "", 125], ["Quality", r.quality || "", 140],
-    ["Bales", r.bale_no || "", 120], ["Than", r.than || "", 115], ["Total Bale", String(r.bales ?? ""), 175]
-  ]) {
-    ctx.fillStyle = "#222222"; ctx.font = "bold 24px Arial"; ctx.fillText(label, 35, y);
-    ctx.beginPath(); ctx.moveTo(lineStartX, y + 8); ctx.lineTo(W - 35, y + 8); ctx.stroke();
-    ctx.fillStyle = "#1a237e"; ctx.font = "bold 26px Arial"; ctx.fillText(String(val), lineStartX + 25, y);
-    y += 86;
+  for (const [label, val, lineStartX] of [["M/s.", r.party || "", 110], ["Token", r.token || "", 125], ["Quality", r.quality || "", 140], ["Bales", r.bale_no || "", 120], ["Than", r.than || "", 115], ["Total Bale", String(r.bales ?? ""), 175]]) {
+    ctx.fillStyle = "#222222"; ctx.font = "bold 24px Arial"; ctx.fillText(label, 35, y); ctx.beginPath(); ctx.moveTo(lineStartX, y + 8); ctx.lineTo(W - 35, y + 8); ctx.stroke();
+    ctx.fillStyle = "#1a237e"; ctx.font = "bold 26px Arial"; ctx.fillText(String(val), lineStartX + 25, y); y += 86;
   }
   ctx.fillStyle = "#333333"; ctx.font = "bold 22px Arial"; ctx.fillText("Signature", W - 180, H - 65);
   return canvas;
 }
 
 function openSlipModal(idx) {
-  const r = recentOpenList[idx];
-  if (!r) return;
-  activeSlipItem = r;
-  const canvas = buildSlipCanvas(r);
-  activeSlipDataUrl = canvas.toDataURL("image/png");
-  document.getElementById("slipPreviewImg").src = activeSlipDataUrl;
-  document.getElementById("slipModalTitle").textContent = `${r.party} • Pavati #${r.p_no || ""}`;
+  const r = recentOpenList[idx]; if (!r) return; activeSlipItem = r;
+  const canvas = buildSlipCanvas(r); activeSlipDataUrl = canvas.toDataURL("image/png");
+  document.getElementById("slipPreviewImg").src = activeSlipDataUrl; document.getElementById("slipModalTitle").textContent = `${r.party} • Pavati #${r.p_no || ""}`;
   document.getElementById("slipWaGroupName").value = getPartyGroupMap()[r.party] || "";
-  const cache = getMasterCache();
-  document.getElementById("slipWaPhone").value = (cache.phones && cache.phones[r.party]) || "";
-  canvas.toBlob(blob => { activeSlipBlob = blob; }, "image/png");
-  document.getElementById("slipModal").style.display = "flex";
+  const cache = getMasterCache(); document.getElementById("slipWaPhone").value = (cache.phones && cache.phones[r.party]) || "";
+  canvas.toBlob(blob => { activeSlipBlob = blob; }, "image/png"); document.getElementById("slipModal").style.display = "flex";
 }
 
-function formatSlipText(r) {
-  return [
-    "*HANUMAN TRANSPORT - MALEGAON*",
-    `*No.:* ${r.p_no || "-"}  |  *Date:* ${r.v_date || ""}`,
-    `*M/s.:* ${r.party || ""}`,
-    `*Token:* ${r.token || "-"}`,
-    `*Quality:* ${r.quality || "-"}`,
-    `*Bales:* ${r.bale_no || ""}`,
-    `*Than:* ${r.than || "-"}`,
-    `*Total Bale:* *${r.bales}*`
-  ].join("\n");
-}
-
-function copyTextSafe(txt) {
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {});
-}
+function formatSlipText(r) { return ["*HANUMAN TRANSPORT - MALEGAON*", `*No.:* ${r.p_no || "-"}  |  *Date:* ${r.v_date || ""}`, `*M/s.:* ${r.party || ""}`, `*Token:* ${r.token || "-"}`, `*Quality:* ${r.quality || "-"}`, `*Bales:* ${r.bale_no || ""}`, `*Than:* ${r.than || "-"}`, `*Total Bale:* *${r.bales}*`].join("\n"); }
+function copyTextSafe(txt) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {}); }
 
 async function manualPhotoOnly(idx) {
-  const r = recentOpenList[idx];
-  if (!r) return;
-  const canvas = buildSlipCanvas(r);
-  const fileName = `Pavati_${r.p_no || "hanuman"}.png`;
-  if (navigator.share) {
-    try {
-      const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
-      if (blob) {
-        const file = new File([blob], fileName, { type: "image/png" });
-        if (!navigator.canShare || navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: `Pavati #${r.p_no || ""}` });
-          return;
-        }
-      }
-    } catch (e) {}
-  }
-  const a = document.createElement("a");
-  a.href = canvas.toDataURL("image/png");
-  a.download = fileName;
-  a.click();
-  window.open("https://web.whatsapp.com/", "_blank");
+  const r = recentOpenList[idx]; if (!r) return; const canvas = buildSlipCanvas(r), fileName = `Pavati_${r.p_no || "hanuman"}.png`;
+  if (navigator.share) { try { const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png")); if (blob) { const file = new File([blob], fileName, { type: "image/png" }); if (!navigator.canShare || navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: `Pavati #${r.p_no || ""}` }); return; } } } catch (e) {} }
+  const a = document.createElement("a"); a.href = canvas.toDataURL("image/png"); a.download = fileName; a.click(); window.open("https://web.whatsapp.com/", "_blank");
 }
 
-function manualTextOnly(idx) {
-  const r = recentOpenList[idx];
-  if (!r) return;
-  const txt = formatSlipText(r);
-  copyTextSafe(txt);
-  window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank");
-}
+function manualTextOnly(idx) { const r = recentOpenList[idx]; if (!r) return; const txt = formatSlipText(r); copyTextSafe(txt); window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank"); }
 
 function sendSlipTextOnly() {
-  if (!activeSlipItem) return;
-  savePartyGroupName(activeSlipItem.party, document.getElementById("slipWaGroupName").value.trim());
-  renderRecent();
-  let phone = document.getElementById("slipWaPhone").value.replace(/\D/g, "");
-  if (phone.length === 10) phone = "91" + phone;
-  const text = formatSlipText(activeSlipItem);
-  copyTextSafe(text);
-  window.open(phone ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}` : `https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+  if (!activeSlipItem) return; savePartyGroupName(activeSlipItem.party, document.getElementById("slipWaGroupName").value.trim()); renderRecent();
+  let phone = document.getElementById("slipWaPhone").value.replace(/\D/g, ""); if (phone.length === 10) phone = "91" + phone;
+  const text = formatSlipText(activeSlipItem); copyTextSafe(text); window.open(phone ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}` : `https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
 }
 
 async function shareSlipPhotoOnly() {
-  if (!activeSlipItem) return;
-  savePartyGroupName(activeSlipItem.party, document.getElementById("slipWaGroupName").value.trim());
-  renderRecent();
+  if (!activeSlipItem) return; savePartyGroupName(activeSlipItem.party, document.getElementById("slipWaGroupName").value.trim()); renderRecent();
   const fileName = `Pavati_${activeSlipItem.p_no || "hanuman"}.png`;
-  if (navigator.share && activeSlipBlob) {
-    try {
-      const file = new File([activeSlipBlob], fileName, { type: "image/png" });
-      if (!navigator.canShare || navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: `Pavati #${activeSlipItem.p_no || ""}` });
-        return;
-      }
-    } catch (e) {}
-  }
-  const a = document.createElement("a");
-  a.href = activeSlipDataUrl;
-  a.download = fileName;
-  a.click();
-  let phone = document.getElementById("slipWaPhone").value.replace(/\D/g, "");
-  if (phone.length === 10) phone = "91" + phone;
-  window.open(phone ? `https://wa.me/${phone}` : "https://web.whatsapp.com/", "_blank");
+  if (navigator.share && activeSlipBlob) { try { const file = new File([activeSlipBlob], fileName, { type: "image/png" }); if (!navigator.canShare || navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: `Pavati #${activeSlipItem.p_no || ""}` }); return; } } catch (e) {} }
+  const a = document.createElement("a"); a.href = activeSlipDataUrl; a.download = fileName; a.click();
+  let phone = document.getElementById("slipWaPhone").value.replace(/\D/g, ""); if (phone.length === 10) phone = "91" + phone; window.open(phone ? `https://wa.me/${phone}` : "https://web.whatsapp.com/", "_blank");
 }
 
-function escapeHtml(str) {
-  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-}
+function escapeHtml(str) { return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
 
 function clearForm() {
-  document.getElementById("party").value = "";
-  document.getElementById("token").value = "";
-  document.getElementById("quality").value = "";
-  document.getElementById("bales").value = "";
-  document.getElementById("start_no").value = "";
-  document.getElementById("bale_no").value = "";
-  document.getElementById("than").value = "";
-  document.getElementById("press_name").value = "";
+  ["party", "token", "quality", "bales", "start_no", "bale_no", "than", "press_name"].forEach(id => { document.getElementById(id).value = ""; });
   applyNextSerialPno();
 }
 
 async function submitEntry() {
-  const apiUrl = (localStorage.getItem(STORAGE_URL_KEY) || "").trim();
-  const isDo = entryMode === "DO";
-  const docLabel = isDo ? "DO NO." : "Pavati No.";
-  const pnoVal = document.getElementById("p_no").value.trim();
+  const apiUrl = (localStorage.getItem(STORAGE_URL_KEY) || "").trim(), isDo = entryMode === "DO", docLabel = isDo ? "DO NO." : "Pavati No.", pnoVal = document.getElementById("p_no").value.trim();
   if (!pnoVal) { setStatus(`${docLabel} khali nahi reh sakta!`, "#ffcccc"); document.getElementById("p_no").focus(); return; }
-  if (isDuplicatePno(pnoVal)) {
-    setStatus(`Duplicate ${docLabel} (${pnoVal})! Ye pehle se darj hai.`, "#ffcccc");
-    alert(`Duplicate ${docLabel}!\n${docLabel} "${pnoVal}" pehle se entry me maujood hai.`);
-    return;
-  }
-
-  const totalBalesVal = parseInt(document.getElementById("bales").value, 10) || 0;
-  const tempoVal = isDo ? document.getElementById("than").value.trim() : "";
+  if (isDuplicatePno(pnoVal)) { setStatus(`Duplicate ${docLabel} (${pnoVal})!`, "#ffcccc"); alert(`Duplicate ${docLabel}!\n${docLabel} "${pnoVal}" pehle se darj hai.`); return; }
+  const totalBalesVal = parseInt(document.getElementById("bales").value, 10) || 0, tempoVal = isDo ? document.getElementById("than").value.trim() : "";
   const payload = {
-    sync_id: "MOB-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
-    entry_type: entryMode,
-    v_date: document.getElementById("v_date").value.trim() || todayStr(),
-    party: document.getElementById("party").value.trim(),
-    p_no: pnoVal,
-    token: document.getElementById("token").value.trim(),
-    quality: document.getElementById("quality").value.trim(),
-    bales: totalBalesVal,
-    bale_no: document.getElementById("bale_no").value.trim(),
-    than: document.getElementById("than").value.trim(),
-    press_name: isDo ? document.getElementById("press_name").value.trim() : "",
-    ok_bales: isDo ? 0 : totalBalesVal,
-    pending_bales: isDo ? totalBalesVal : 0,
-    report_status: isDo ? "PENDING" : "OK"
+    sync_id: "MOB-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6), entry_type: entryMode,
+    v_date: document.getElementById("v_date").value.trim() || todayStr(), party: document.getElementById("party").value.trim(),
+    p_no: pnoVal, token: document.getElementById("token").value.trim(), quality: document.getElementById("quality").value.trim(),
+    bales: totalBalesVal, bale_no: document.getElementById("bale_no").value.trim(), than: document.getElementById("than").value.trim(),
+    press_name: isDo ? document.getElementById("press_name").value.trim() : "", ok_bales: isDo ? 0 : totalBalesVal,
+    pending_bales: isDo ? totalBalesVal : 0, report_status: isDo ? "PENDING" : "OK"
   };
+  if (!payload.party || !payload.bales || !payload.bale_no) { setStatus("Party, Total Bales aur Bale No zaroori hai!", "#ffcccc"); return; }
+  if (!apiUrl) { rememberMaster(payload.party, payload.token, payload.quality, payload.press_name, tempoVal); prependStoredRecord(payload); enqueuePendingPayload(payload); setStatus(`Saved locally! ${docLabel} ${payload.p_no}`, "#fef9c3"); clearForm(); return; }
 
-  if (!payload.party || !payload.bales || !payload.bale_no) {
-    setStatus("Party, Total Bales aur Bale No zaroori hai!", "#ffcccc");
-    return;
-  }
-
-  if (!apiUrl) {
-    rememberMaster(payload.party, payload.token, payload.quality, payload.press_name, tempoVal);
-    prependStoredRecord(payload);
-    enqueuePendingPayload(payload);
-    setStatus(`Saved locally! ${docLabel} ${payload.p_no} (URL set karne par sync hoga).`, "#fff3cd");
-    clearForm();
-    return;
-  }
-
-  const btn = document.getElementById("saveBtn");
-  btn.disabled = true;
-  btn.textContent = "CHECKING & SYNCING...";
-  setStatus(`Cloud me ${docLabel} check karke save kiya ja raha hai...`);
-
+  const btn = document.getElementById("saveBtn"); btn.disabled = true; btn.textContent = "CHECKING & SYNCING...";
   try {
     await flushPendingQueue(apiUrl);
-    const checkUrl = apiUrl + (apiUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
-    const checkRes = await fetch(checkUrl, { method: "GET", cache: "no-store" });
+    const checkRes = await fetch(`${apiUrl}${apiUrl.includes("?") ? "&" : "?"}t=${Date.now()}`, { method: "GET", cache: "no-store" });
     const checkData = await checkRes.json();
     if (checkData && checkData.status === "ok" && Array.isArray(checkData.records)) {
-      const merged = mergeCloudWithLocal(checkData.records);
-      saveStoredRecords(merged);
-      if (isDuplicatePno(pnoVal, merged)) {
-        applyNextSerialPno(merged);
-        renderRecent();
-        setStatus(`Duplicate ${docLabel} (${pnoVal})! Cloud me pehle se hai.`, "#ffcccc");
-        alert(`Duplicate ${docLabel}! Cloud me "${pnoVal}" pehle se save hai.`);
-        return;
-      }
+      const merged = mergeCloudWithLocal(checkData.records); saveStoredRecords(merged);
+      if (isDuplicatePno(pnoVal, merged)) { applyNextSerialPno(merged); renderRecent(); alert(`Duplicate ${docLabel}! Cloud me "${pnoVal}" pehle se save hai.`); return; }
     }
-
-    const res = await fetch(apiUrl, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
-    });
+    const res = await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
     const json = await res.json();
     rememberMaster(payload.party, payload.token, payload.quality, payload.press_name, tempoVal);
     prependStoredRecord(payload);
-    if (json.status === "ok") {
-      setStatus(`Saved! ${docLabel} ${payload.p_no} sync ho gaya.`, "#d4edda");
-    } else {
-      enqueuePendingPayload(payload);
-      setStatus("Saved locally (Cloud retry queued): " + (json.message || "Sync failed"), "#fde68a");
-    }
+    if (json.status === "ok") setStatus(`Saved! ${docLabel} ${payload.p_no} sync ho gaya.`, "#d4edda");
+    else { enqueuePendingPayload(payload); setStatus("Saved locally (Cloud retry queued)", "#fde68a"); }
     clearForm();
   } catch (err) {
     rememberMaster(payload.party, payload.token, payload.quality, payload.press_name, tempoVal);
-    prependStoredRecord(payload);
-    enqueuePendingPayload(payload);
-    setStatus("Saved offline! Net aane par sync hoga.", "#fde68a");
-    clearForm();
-  } finally {
-    btn.disabled = false;
-    btn.textContent = isDo ? "SAVE D.O. & SYNC" : "SAVE PAVATI & SYNC";
-  }
+    prependStoredRecord(payload); enqueuePendingPayload(payload); setStatus("Saved offline! Net aane par sync hoga.", "#fde68a"); clearForm();
+  } finally { btn.disabled = false; btn.textContent = isDo ? "SAVE D.O. & SYNC" : "SAVE PAVATI & SYNC"; }
 }
 
 document.getElementById("v_date").value = todayStr();
 document.getElementById("apiUrlInput").value = localStorage.getItem(STORAGE_URL_KEY) || "";
 setEntryMode("PAVATI");
-renderRecent();
-populateDashDropdowns();
-renderDashboard();
-populateDoPressDropdown();
-renderDoReportTab();
+renderRecent(); populateDashDropdowns(); renderDashboard(); populateDoPressDropdown(); renderDoReportTab();
 pullFromCloud(true);
 </script>
 </body>
