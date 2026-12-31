@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#1f497d">
+<meta name="theme-color" content="#14365d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,144 +13,254 @@
 <link rel="apple-touch-icon" href="icon.svg">
 <title>Hanuman Transport - Smart App</title>
 <style>
-  * { box-sizing: border-box; font-family: Arial, sans-serif; }
-  body { margin: 0; background: #e6ecf5; color: #0f172a; font-size: 14px; }
-  .header { background: linear-gradient(135deg, #1f497d, #0f294a); color: #fff; padding: 13px 14px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 25; gap: 6px; box-shadow: 0 2px 8px rgba(15,23,42,0.22); }
-  .header h1 { margin: 0; font-size: 16px; letter-spacing: 0.4px; }
-  .header small { color: #dbeafe; font-size: 11px; font-weight: bold; }
-  .hdr-btns { display: flex; gap: 5px; align-items: center; }
-  .gear-btn { background: #16365c; color: #fff; border: 1px solid #93c5fd; border-radius: 7px; padding: 7px 9px; font-size: 12px; font-weight: bold; cursor: pointer; }
-  .sync-btn { background: #16a34a; color: #fff; border: none; border-radius: 7px; padding: 7px 10px; font-size: 12px; font-weight: bold; cursor: pointer; }
-  .install-btn { display: none; background: #f59e0b; color: #111; border: none; border-radius: 7px; padding: 7px 10px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  :root {
+    --brand: #14365d;
+    --brand-2: #0f766e;
+    --bg: #edf2f7;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #cbd5e1;
+    --ok: #15803d;
+    --pend: #b45309;
+    --part: #0369a1;
+  }
+  * { box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-size: 14px; }
 
-  .nav-tabs { max-width: 540px; margin: 10px auto 0; padding: 0 12px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-  .tab-btn { padding: 10px 6px; border: 2px solid #cbd5e1; border-radius: 9px; background: #fff; color: #1f497d; font-size: 12px; font-weight: bold; cursor: pointer; text-align: center; }
-  .tab-btn.active { background: #1f497d; color: #fff; border-color: #1f497d; box-shadow: 0 3px 8px rgba(31,73,125,0.28); }
+  .header {
+    background: linear-gradient(135deg, #14365d, #0b1f38);
+    color: #fff;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    gap: 8px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22);
+  }
+  .header h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: 0.3px; }
+  .header small { display: block; color: #cbd5e1; font-size: 11px; font-weight: 600; margin-top: 1px; }
+  .hdr-btns { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
+  .gear-btn { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35); border-radius: 8px; padding: 7px 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .sync-btn { background: #16a34a; color: #fff; border: none; border-radius: 8px; padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .install-btn { display: none; background: #f59e0b; color: #0f172a; border: none; border-radius: 8px; padding: 7px 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
 
-  .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: rgba(15,23,42,0.22); padding: 4px; border-radius: 9px; margin-bottom: 12px; }
-  .mode-btn { padding: 9px 6px; border: none; border-radius: 7px; background: transparent; color: #f1f5f9; font-size: 13px; font-weight: bold; cursor: pointer; }
-  .mode-btn.active { background: #fff; color: #0f294a; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+  .nav-tabs {
+    max-width: 540px;
+    margin: 10px auto 0;
+    padding: 0 12px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .tab-btn {
+    padding: 10px 6px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--brand);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn.active {
+    background: var(--brand);
+    color: #fff;
+    border-color: var(--brand);
+    box-shadow: 0 3px 8px rgba(20, 54, 93, 0.25);
+  }
 
-  .container { max-width: 540px; margin: 10px auto; padding: 0 12px 40px; }
-  .install-banner { display: none; background: #fffbeb; border: 1.5px solid #f59e0b; color: #78350f; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 13px; justify-content: space-between; align-items: center; gap: 8px; }
-  .install-banner button { background: #1f497d; color: #fff; border: none; border-radius: 6px; padding: 7px 11px; font-weight: bold; font-size: 12px; cursor: pointer; flex-shrink: 0; }
+  .container { max-width: 540px; margin: 10px auto; padding: 0 12px 44px; }
+
+  .install-banner {
+    display: none;
+    background: #fffbeb;
+    border: 1.5px solid #f59e0b;
+    color: #78350f;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .install-banner button { background: var(--brand); color: #fff; border: none; border-radius: 8px; padding: 7px 12px; font-weight: 700; font-size: 12px; cursor: pointer; }
+
+  .settings-box {
+    display: none;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .settings-box input { width: 100%; padding: 10px; border: 1.5px solid #94a3b8; border-radius: 8px; font-size: 13px; margin: 6px 0 10px; }
+  .btn-url { background: var(--brand); color: #fff; border: none; border-radius: 8px; padding: 9px 15px; font-weight: 700; cursor: pointer; }
+
+  .section-banner {
+    background: linear-gradient(135deg, #14365d, #0f766e);
+    color: #fff;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    box-shadow: 0 3px 10px rgba(15,23,42,0.14);
+  }
+  .section-banner h2 { margin: 0; font-size: 16px; font-weight: 800; }
+  .section-banner small { color: #d1fae5; font-size: 11px; font-weight: 700; }
+
+  .card {
+    background: linear-gradient(165deg, #0f766e, #115e59);
+    color: #fff;
+    border-radius: 14px;
+    padding: 15px;
+    box-shadow: 0 6px 18px rgba(15,23,42,0.16);
+  }
+  .card h2 { margin: 0 0 12px; font-size: 16px; font-weight: 800; text-align: center; letter-spacing: 0.4px; }
+
+  .mode-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: rgba(0,0,0,0.22);
+    padding: 4px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+  .mode-btn { padding: 9px 6px; border: none; border-radius: 7px; background: transparent; color: #e2e8f0; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .mode-btn.active { background: #fff; color: var(--brand); box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
+
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #f0fdfa; }
+  .input-group { display: flex; gap: 6px; }
+  .field input, .field select {
+    width: 100%;
+    padding: 11px;
+    border-radius: 8px;
+    border: none;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    background: #fff;
+    color: var(--ink);
+  }
+  .picker-input { cursor: pointer; caret-color: transparent; }
+  .mini-btn { background: var(--brand); color: #fff; border: none; border-radius: 8px; padding: 0 12px; font-size: 14px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+  .preview-box { background: #dcfce7 !important; color: #991b1b !important; }
+
+  .btn-save { width: 100%; background: #22c55e; color: #052e16; border: none; border-radius: 10px; padding: 13px; font-size: 16px; font-weight: 900; cursor: pointer; margin-top: 6px; }
+  .btn-clear { width: 100%; background: #facc15; color: #0f172a; border: none; border-radius: 10px; padding: 10px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 8px; }
+  .status { margin-top: 10px; text-align: center; font-size: 13px; font-weight: 700; min-height: 20px; color: #fef08a; }
 
   .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-  .kpi-card { border-radius: 11px; padding: 14px; color: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.14); }
-  .kpi-card small { display: block; font-size: 12px; font-weight: bold; opacity: 0.95; text-transform: uppercase; }
-  .kpi-card .val { font-size: 26px; font-weight: bold; margin: 4px 0 2px; }
-  .kpi-card .sub { font-size: 12px; opacity: 0.92; }
+  .kpi-card { border-radius: 12px; padding: 13px 14px; color: #fff; box-shadow: 0 4px 12px rgba(15,23,42,0.12); }
+  .kpi-card small { display: block; font-size: 11px; font-weight: 800; opacity: 0.92; text-transform: uppercase; }
+  .kpi-card .val { font-size: 25px; font-weight: 900; margin: 4px 0 2px; }
+  .kpi-card .sub { font-size: 11px; opacity: 0.92; }
   .kpi-green { background: linear-gradient(135deg, #16a34a, #15803d); }
-  .kpi-blue { background: linear-gradient(135deg, #0284c7, #1f497d); }
+  .kpi-blue { background: linear-gradient(135deg, #0284c7, #14365d); }
   .kpi-teal { background: linear-gradient(135deg, #0d9488, #0f766e); }
   .kpi-orange { background: linear-gradient(135deg, #ea580c, #c2410c); }
 
   .do-mini-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-  .do-mini-card { background: #fff; border-radius: 10px; padding: 12px 8px; text-align: center; box-shadow: 0 2px 7px rgba(0,0,0,0.09); border-top: 4px solid #0284c7; }
+  .do-mini-card { background: var(--card); border-radius: 10px; padding: 11px 8px; text-align: center; box-shadow: 0 2px 7px rgba(0,0,0,0.07); border-top: 4px solid #0284c7; }
   .do-mini-card.pend { border-top-color: #d97706; }
   .do-mini-card.ok { border-top-color: #16a34a; }
-  .do-mini-card b { display: block; font-size: 22px; color: #0f172a; }
-  .do-mini-card span { font-size: 11px; font-weight: bold; color: #475569; }
+  .do-mini-card b { display: block; font-size: 21px; font-weight: 900; }
+  .do-mini-card span { font-size: 10px; font-weight: 800; color: var(--muted); }
 
-  .prio-high { display: inline-block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; border-radius: 4px; padding: 2px 6px; font-size: 11px; font-weight: bold; margin-left: 4px; }
-  .prio-med { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; border-radius: 4px; padding: 2px 6px; font-size: 11px; font-weight: bold; margin-left: 4px; }
-
-  .section-banner { background: linear-gradient(135deg, #1f497d, #0369a1); color: #fff; border-radius: 11px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 3px 8px rgba(15,23,42,0.16); }
-  .section-banner h2 { margin: 0; font-size: 17px; letter-spacing: 0.4px; }
-  .section-banner small { color: #e0f2fe; font-size: 12px; font-weight: bold; }
-
-  .dash-box { background: #fff; border-radius: 11px; padding: 13px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.09); border: 1px solid #e2e8f0; }
-  .dash-box-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; }
-  .dash-box-head h3 { margin: 0; font-size: 15px; color: #1f497d; }
+  .dash-box, .recent {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 13px;
+    margin-bottom: 12px;
+    margin-top: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    border: 1px solid #e2e8f0;
+  }
+  .dash-box-head, .recent-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; }
+  .dash-box-head h3, .recent-head h3 { margin: 0; font-size: 14px; font-weight: 800; color: var(--brand); }
   .dash-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-  .dash-filters select, .dash-filters input { width: 100%; padding: 9px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 13px; font-weight: bold; background: #f8fafc; color: #0f172a; }
+  .dash-filters select, .dash-filters input { width: 100%; padding: 9px; border: 1.5px solid var(--line); border-radius: 8px; font-size: 13px; font-weight: 700; background: #f8fafc; color: var(--ink); }
   .dash-cal-group { display: flex; gap: 4px; align-items: center; }
-  .dash-cal-group input { flex: 1; min-width: 0; padding: 9px 6px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 13px; font-weight: bold; text-align: center; background: #f8fafc; color: #0f172a; cursor: pointer; caret-color: transparent; }
-  .dash-cal-btn { background: #1f497d; color: #fff; border: none; border-radius: 7px; padding: 9px 9px; font-size: 13px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
-  .dash-clr-btn { background: #e2e8f0; color: #0f172a; border: none; border-radius: 7px; padding: 9px 8px; font-size: 12px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
-  .dash-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .dash-btn-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-  .btn-rep-photo { width: 100%; background: #1f497d; color: #fff; border: none; border-radius: 8px; padding: 11px 6px; font-size: 12px; font-weight: bold; cursor: pointer; }
-  .btn-wa-sum { width: 100%; background: #16a34a; color: #fff; border: none; border-radius: 8px; padding: 11px 6px; font-size: 12px; font-weight: bold; cursor: pointer; }
-  .btn-party-wa { width: 100%; background: #0f766e; color: #fff; border: none; border-radius: 8px; padding: 11px 6px; font-size: 12px; font-weight: bold; cursor: pointer; }
-  .btn-pty-photo { width: 100%; background: #7c3aed; color: #fff; border: none; border-radius: 8px; padding: 11px 8px; font-size: 13px; font-weight: bold; cursor: pointer; margin-top: 7px; }
+  .dash-cal-group input { flex: 1; min-width: 0; padding: 9px 6px; border: 1.5px solid var(--line); border-radius: 8px; font-size: 12px; font-weight: 700; text-align: center; background: #f8fafc; cursor: pointer; caret-color: transparent; }
+  .dash-cal-btn { background: var(--brand); color: #fff; border: none; border-radius: 8px; padding: 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .dash-clr-btn { background: #e2e8f0; color: var(--ink); border: none; border-radius: 8px; padding: 9px 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-  .chk-row { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: bold; color: #1e293b; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 7px; padding: 7px 9px; cursor: pointer; }
+  .chk-row { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 7px 9px; cursor: pointer; }
   .chk-row input { width: auto; margin: 0; transform: scale(1.15); }
 
-  .party-row { padding: 9px 0; border-bottom: 1px solid #f1f5f9; }
-  .party-row:last-child { border-bottom: none; }
-  .party-top { display: flex; justify-content: space-between; font-size: 14px; font-weight: bold; margin-bottom: 4px; }
-  .bar-bg { width: 100%; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
-  .bar-fill { height: 100%; background: linear-gradient(90deg, #0d9488, #1f497d); border-radius: 99px; }
-  .party-meta { display: flex; justify-content: space-between; font-size: 12px; color: #64748b; margin-top: 3px; }
+  .dash-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .dash-btn-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .btn-rep-photo { width: 100%; background: var(--brand); color: #fff; border: none; border-radius: 8px; padding: 10px 6px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .btn-wa-sum { width: 100%; background: #16a34a; color: #fff; border: none; border-radius: 8px; padding: 10px 6px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .btn-party-wa { width: 100%; background: #0f766e; color: #fff; border: none; border-radius: 8px; padding: 10px 6px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .btn-pty-photo { width: 100%; background: #6d28d9; color: #fff; border: none; border-radius: 8px; padding: 11px 8px; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 7px; }
 
-  .card { background: linear-gradient(160deg, #0f9b8e, #20b2aa); color: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 4px 14px rgba(15,23,42,0.16); }
-  .card h2 { margin: 0 0 11px; font-size: 17px; text-align: center; letter-spacing: 0.4px; }
-  .field { margin-bottom: 11px; }
-  .field label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; }
-  .input-group { display: flex; gap: 6px; }
-  .field input, .field select { width: 100%; padding: 11px; border-radius: 7px; border: none; font-size: 16px; font-weight: bold; text-align: center; background: #fff; color: #0f172a; }
-  .picker-input { cursor: pointer; caret-color: transparent; }
-  .mini-btn { background: #16365c; color: #fff; border: none; border-radius: 7px; padding: 0 13px; font-size: 15px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
-  .preview-box { background: #dcfce7 !important; color: #b91c1c !important; }
-  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .btn-save { width: 100%; background: #16a34a; color: #fff; border: none; border-radius: 9px; padding: 14px; font-size: 17px; font-weight: bold; cursor: pointer; margin-top: 6px; box-shadow: 0 3px 8px rgba(0,0,0,0.18); }
-  .btn-clear { width: 100%; background: #facc15; color: #0f172a; border: none; border-radius: 9px; padding: 11px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 8px; }
-  .status { margin-top: 10px; text-align: center; font-size: 14px; font-weight: bold; min-height: 22px; color: #fef9c3; }
-  .settings-box { display: none; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
-  .settings-box input { width: 100%; padding: 9px; border: 1px solid #94a3b8; border-radius: 7px; font-size: 14px; margin: 6px 0 10px; }
-  .btn-url { background: #1f497d; color: #fff; border: none; border-radius: 7px; padding: 9px 15px; font-weight: bold; cursor: pointer; }
-
-  .recent { background: #fff; border-radius: 11px; padding: 13px; margin-top: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.09); border: 1px solid #e2e8f0; }
-  .recent-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
-  .recent-head h3 { margin: 0; font-size: 15px; color: #1f497d; }
-  .filter-inp { padding: 7px 9px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 13px; width: 155px; }
-  .item { border-bottom: 1px solid #e2e8f0; padding: 10px 4px; font-size: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .filter-inp { padding: 7px 9px; border: 1.5px solid var(--line); border-radius: 8px; font-size: 12px; width: 155px; }
+  .item { border-bottom: 1px solid #e2e8f0; padding: 10px 4px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .item:last-child { border-bottom: none; }
-  .item-click { cursor: pointer; border-radius: 6px; }
+  .item-click { cursor: pointer; border-radius: 8px; }
   .item-click:hover { background: #eff6ff; }
-  .grp-tag { display: inline-block; background: #e6fffa; color: #0f766e; border: 1px solid #99f6e4; border-radius: 4px; padding: 2px 6px; font-size: 11px; font-weight: bold; margin-top: 3px; margin-right: 4px; }
-  .do-tag { display: inline-block; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 4px; padding: 2px 6px; font-size: 11px; font-weight: bold; margin-top: 3px; }
-  .st-toggle-ok { background: #dcfce7; color: #166534; border: 1.5px solid #86efac; border-radius: 6px; padding: 6px 9px; font-size: 12px; font-weight: bold; cursor: pointer; }
-  .st-toggle-part { background: #e0f2fe; color: #0369a1; border: 1.5px solid #7dd3fc; border-radius: 6px; padding: 6px 9px; font-size: 12px; font-weight: bold; cursor: pointer; }
-  .st-toggle-pend { background: #fef3c7; color: #92400e; border: 1.5px solid #fcd34d; border-radius: 6px; padding: 6px 9px; font-size: 12px; font-weight: bold; cursor: pointer; }
-  .item-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; flex-shrink: 0; width: 156px; }
-  .btn-grp-send { grid-column: 1 / -1; background: #0f766e; color: #fff; border: none; border-radius: 6px; padding: 7px 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
-  .btn-slip { background: #128C7E; color: #fff; border: none; border-radius: 6px; padding: 7px 6px; font-size: 11px; font-weight: bold; cursor: pointer; }
-  .btn-wa { background: #16a34a; color: #fff; border: none; border-radius: 6px; padding: 7px 6px; font-size: 11px; font-weight: bold; cursor: pointer; }
-  .btn-edit { background: #0284c7; color: #fff; border: none; border-radius: 6px; padding: 6px 8px; font-size: 11px; font-weight: bold; cursor: pointer; }
-  .btn-del { background: #dc3545; color: #fff; border: none; border-radius: 6px; padding: 6px 8px; font-size: 11px; font-weight: bold; cursor: pointer; }
+
+  .grp-tag { display: inline-block; background: #e6fffa; color: #0f766e; border: 1px solid #99f6e4; border-radius: 5px; padding: 2px 6px; font-size: 10px; font-weight: 700; margin-top: 3px; margin-right: 4px; }
+  .do-tag { display: inline-block; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 5px; padding: 2px 6px; font-size: 10px; font-weight: 700; margin-top: 3px; }
+  .prio-high { display: inline-block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; border-radius: 5px; padding: 1px 6px; font-size: 10px; font-weight: 800; margin-left: 4px; }
+  .prio-med { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; border-radius: 5px; padding: 1px 6px; font-size: 10px; font-weight: 800; margin-left: 4px; }
+
+  .st-toggle-ok { background: #dcfce7; color: #166534; border: 1.5px solid #86efac; border-radius: 6px; padding: 5px 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
+  .st-toggle-part { background: #e0f2fe; color: #0369a1; border: 1.5px solid #7dd3fc; border-radius: 6px; padding: 5px 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
+  .st-toggle-pend { background: #fef3c7; color: #92400e; border: 1.5px solid #fcd34d; border-radius: 6px; padding: 5px 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
+
+  .item-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; flex-shrink: 0; width: 152px; }
+  .btn-grp-send { grid-column: 1 / -1; background: #0f766e; color: #fff; border: none; border-radius: 6px; padding: 6px 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
+  .btn-slip { background: #128C7E; color: #fff; border: none; border-radius: 6px; padding: 6px; font-size: 10px; font-weight: 800; cursor: pointer; }
+  .btn-wa { background: #16a34a; color: #fff; border: none; border-radius: 6px; padding: 6px; font-size: 10px; font-weight: 800; cursor: pointer; }
+  .btn-edit { background: #0284c7; color: #fff; border: none; border-radius: 6px; padding: 5px 8px; font-size: 10px; font-weight: 800; cursor: pointer; }
+  .btn-del { background: #dc3545; color: #fff; border: none; border-radius: 6px; padding: 5px 8px; font-size: 10px; font-weight: 800; cursor: pointer; }
   .do-row-btns { display: flex; gap: 5px; justify-content: flex-end; margin-top: 5px; }
 
-  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.58); z-index: 50; justify-content: center; align-items: center; padding: 14px; }
-  .modal-card { background: #fff; color: #0f172a; width: 100%; max-width: 420px; border-radius: 13px; padding: 15px; box-shadow: 0 10px 28px rgba(0,0,0,0.3); max-height: 92vh; overflow-y: auto; }
+  .party-row { padding: 8px 0; border-bottom: 1px solid #f1f5f9; }
+  .party-row:last-child { border-bottom: none; }
+  .party-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .bar-bg { width: 100%; height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, #0d9488, #14365d); border-radius: 99px; }
+  .party-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 60; justify-content: center; align-items: center; padding: 14px; }
+  .modal-card { background: #fff; color: var(--ink); width: 100%; max-width: 420px; border-radius: 14px; padding: 15px; box-shadow: 0 12px 30px rgba(0,0,0,0.3); max-height: 92vh; overflow-y: auto; }
   .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  .modal-head h3 { margin: 0; font-size: 16px; color: #1f497d; }
-  .close-x { background: #dc3545; color: #fff; border: none; border-radius: 7px; padding: 5px 10px; font-weight: bold; cursor: pointer; }
-  .search-box { width: 100%; padding: 10px 12px; border: 2px solid #0d9488; border-radius: 8px; font-size: 15px; font-weight: bold; margin-bottom: 8px; }
-  .popup-list { max-height: 250px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 8px; }
-  .popup-option { padding: 12px 13px; border-bottom: 1px solid #f1f5f9; font-size: 15px; font-weight: bold; cursor: pointer; }
-  .popup-option:hover, .popup-option.active { background: #0d9488; color: #fff; }
+  .modal-head h3 { margin: 0; font-size: 15px; font-weight: 800; color: var(--brand); }
+  .close-x { background: #dc3545; color: #fff; border: none; border-radius: 7px; padding: 5px 10px; font-weight: 800; cursor: pointer; }
+  .search-box { width: 100%; padding: 10px 12px; border: 2px solid var(--brand-2); border-radius: 8px; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .popup-list { max-height: 250px; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .popup-option { padding: 11px 13px; border-bottom: 1px solid #f1f5f9; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .popup-option:hover, .popup-option.active { background: var(--brand-2); color: #fff; }
   .popup-option:last-child { border-bottom: none; }
 
   .cal-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-  .cal-nav button { background: #1f497d; color: #fff; border: none; border-radius: 7px; padding: 7px 13px; font-weight: bold; font-size: 14px; cursor: pointer; }
+  .cal-nav button { background: var(--brand); color: #fff; border: none; border-radius: 7px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
   .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
-  .cal-dow { font-size: 12px; font-weight: bold; color: #1f497d; padding: 4px 0; }
-  .cal-day { padding: 9px 0; border: none; border-radius: 7px; background: #f8fafc; font-weight: bold; font-size: 14px; cursor: pointer; }
-  .cal-day:hover { background: #0d9488; color: #fff; }
+  .cal-dow { font-size: 11px; font-weight: 800; color: var(--brand); padding: 4px 0; }
+  .cal-day { padding: 8px 0; border: none; border-radius: 7px; background: #f8fafc; font-weight: 700; font-size: 13px; cursor: pointer; }
+  .cal-day:hover { background: var(--brand-2); color: #fff; }
   .cal-today { background: #16a34a; color: #fff; }
 
-  .slip-img-wrap { text-align: center; max-height: 360px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px; background: #f8fafc; margin-bottom: 10px; }
+  .slip-img-wrap { text-align: center; max-height: 360px; overflow-y: auto; border: 1px solid var(--line); border-radius: 9px; padding: 6px; background: #f8fafc; margin-bottom: 10px; }
   .slip-img-wrap img { max-width: 100%; height: auto; border-radius: 4px; }
-  .slip-cfg-box { background: #f1f5f9; border-radius: 8px; padding: 9px; margin-bottom: 8px; }
-  .slip-cfg-box label { display: block; font-size: 12px; font-weight: bold; color: #334155; margin-bottom: 3px; }
-  .slip-cfg-box input { width: 100%; padding: 8px; border: 1px solid #94a3b8; border-radius: 7px; font-size: 14px; font-weight: bold; margin-bottom: 6px; }
+  .slip-cfg-box { background: #f1f5f9; border-radius: 9px; padding: 9px; margin-bottom: 8px; }
+  .slip-cfg-box label { display: block; font-size: 11px; font-weight: 800; color: #334155; margin-bottom: 3px; }
+  .slip-cfg-box input { width: 100%; padding: 8px; border: 1px solid #94a3b8; border-radius: 7px; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
   .slip-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .slip-btns button { padding: 11px; border: none; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; color: #fff; }
-  .do-detail-box { background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; font-size: 14px; color: #0f172a; line-height: 1.55; }
-  .do-detail-box b { color: #1e3a8a; }
+  .slip-btns button { padding: 10px; border: none; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; color: #fff; }
+  .do-detail-box { background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 9px; padding: 10px 12px; margin-bottom: 10px; font-size: 13px; line-height: 1.55; }
+  .do-detail-box b { color: var(--brand); }
 </style>
 </head>
 <body>
@@ -181,7 +291,7 @@
   </div>
 
   <div class="settings-box" id="settingsBox">
-    <label style="font-size:13px;font-weight:bold;">Google Apps Script Web App URL:</label>
+    <label style="font-size:13px;font-weight:800;">Google Apps Script Web App URL:</label>
     <input type="text" id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
     <button type="button" class="btn-url" onclick="saveApiUrl()">Save URL</button>
   </div>
@@ -291,26 +401,10 @@
     </div>
 
     <div class="kpi-grid">
-      <div class="kpi-card kpi-green">
-        <small>Today Bales</small>
-        <div class="val" id="kpiTodayBales">0</div>
-        <div class="sub" id="kpiTodayCount">0</div>
-      </div>
-      <div class="kpi-card kpi-blue">
-        <small>This Month Bales</small>
-        <div class="val" id="kpiMonthBales">0</div>
-        <div class="sub" id="kpiMonthCount">0</div>
-      </div>
-      <div class="kpi-card kpi-teal">
-        <small>Total Bales (All)</small>
-        <div class="val" id="kpiTotalBales">0</div>
-        <div class="sub" id="kpiTotalCount">0</div>
-      </div>
-      <div class="kpi-card kpi-orange">
-        <small>DO OK / Pending Bales</small>
-        <div class="val" id="kpiReportStatus">0 / 0</div>
-        <div class="sub" id="kpiTopParty">Top: -</div>
-      </div>
+      <div class="kpi-card kpi-green"><small>Today Bales</small><div class="val" id="kpiTodayBales">0</div><div class="sub" id="kpiTodayCount">0</div></div>
+      <div class="kpi-card kpi-blue"><small>This Month Bales</small><div class="val" id="kpiMonthBales">0</div><div class="sub" id="kpiMonthCount">0</div></div>
+      <div class="kpi-card kpi-teal"><small>Total Bales (All)</small><div class="val" id="kpiTotalBales">0</div><div class="sub" id="kpiTotalCount">0</div></div>
+      <div class="kpi-card kpi-orange"><small>DO OK / Pending Bales</small><div class="val" id="kpiReportStatus">0 / 0</div><div class="sub" id="kpiTopParty">Top: -</div></div>
     </div>
 
     <div class="dash-box">
@@ -332,16 +426,14 @@
         </select>
       </div>
       <div class="dash-filters">
-        <select id="dashPartyFilter" onchange="renderDashboard()">
-          <option value="ALL">ALL PARTIES</option>
-        </select>
+        <select id="dashPartyFilter" onchange="renderDashboard()"><option value="ALL">ALL PARTIES</option></select>
         <div class="dash-cal-group">
           <input type="text" id="dashDateFilter" readonly inputmode="none" tabindex="-1" onfocus="this.blur()" placeholder="ALL DATES" onpointerdown="event.preventDefault(); openCalendarPopup('dash');" onclick="openCalendarPopup('dash')">
           <button type="button" class="dash-cal-btn" onclick="openCalendarPopup('dash')">📅</button>
           <button type="button" class="dash-clr-btn" onclick="clearDashDate()">✕</button>
         </div>
       </div>
-      <div id="dashFilteredSummary" style="font-size:13px;font-weight:bold;color:#1f497d;margin-bottom:8px;">Filtered: 0 • 0 Bales</div>
+      <div id="dashFilteredSummary" style="font-size:13px;font-weight:800;color:var(--brand);margin-bottom:8px;">Filtered: 0 • 0 Bales</div>
       <div class="dash-btn-row">
         <button type="button" class="btn-rep-photo" onclick="openRegisterReportModal()">🖼️ REPORT PHOTO</button>
         <button type="button" class="btn-wa-sum" onclick="sendDashboardWhatsApp()">💬 WA TEXT REPORT</button>
@@ -349,19 +441,13 @@
     </div>
 
     <div class="dash-box">
-      <div class="dash-box-head">
-        <h3>Party-Wise Bales Summary</h3>
-        <small style="color:#64748b;font-weight:bold;">Highest First</small>
-      </div>
-      <div id="dashPartyList"><div style="color:#64748b;font-size:13px;">Data nahi hai.</div></div>
+      <div class="dash-box-head"><h3>Party-Wise Bales Summary</h3><small style="color:var(--muted);font-weight:700;">Highest First</small></div>
+      <div id="dashPartyList"><div style="color:var(--muted);font-size:13px;">Data nahi hai.</div></div>
     </div>
 
     <div class="dash-box">
-      <div class="dash-box-head">
-        <h3>Date-Wise Bales Summary</h3>
-        <small style="color:#64748b;font-weight:bold;">Latest First</small>
-      </div>
-      <div id="dashDateList"><div style="color:#64748b;font-size:13px;">Data nahi hai.</div></div>
+      <div class="dash-box-head"><h3>Date-Wise Bales Summary</h3><small style="color:var(--muted);font-weight:700;">Latest First</small></div>
+      <div id="dashDateList"><div style="color:var(--muted);font-size:13px;">Data nahi hai.</div></div>
     </div>
   </div>
 
@@ -373,25 +459,13 @@
     </div>
 
     <div class="do-mini-kpis">
-      <div class="do-mini-card">
-        <b id="doKpiTotal">0</b>
-        <span>TOTAL DO BALES</span>
-      </div>
-      <div class="do-mini-card pend">
-        <b id="doKpiPending">0</b>
-        <span>PENDING BALES</span>
-      </div>
-      <div class="do-mini-card ok">
-        <b id="doKpiOk">0</b>
-        <span>OK BALES</span>
-      </div>
+      <div class="do-mini-card"><b id="doKpiTotal">0</b><span>TOTAL DO BALES</span></div>
+      <div class="do-mini-card pend"><b id="doKpiPending">0</b><span>PENDING BALES</span></div>
+      <div class="do-mini-card ok"><b id="doKpiOk">0</b><span>OK BALES</span></div>
     </div>
 
     <div class="dash-box">
-      <div class="dash-box-head">
-        <h3>Filters & Smart DO Actions</h3>
-        <span style="font-size:12px;font-weight:bold;color:#0369a1;" id="doTabBadge">0 DO</span>
-      </div>
+      <div class="dash-box-head"><h3>Filters & Smart DO Actions</h3><span style="font-size:12px;font-weight:800;color:var(--part);" id="doTabBadge">0 DO</span></div>
       <div class="dash-filters">
         <select id="doStatusFilter" onchange="renderDoReportTab()">
           <option value="ALL">ALL DO</option>
@@ -399,14 +473,10 @@
           <option value="PARTIAL">PARTIAL (OK + PENDING)</option>
           <option value="OK">FULL OK ONLY</option>
         </select>
-        <select id="doPressFilter" onchange="renderDoReportTab()">
-          <option value="ALL">ALL PRESS</option>
-        </select>
+        <select id="doPressFilter" onchange="renderDoReportTab()"><option value="ALL">ALL PRESS</option></select>
       </div>
       <div class="dash-filters">
-        <select id="doPartyFilter" onchange="renderDoReportTab()" style="grid-column: 1 / -1;">
-          <option value="ALL">ALL PARTIES</option>
-        </select>
+        <select id="doPartyFilter" onchange="renderDoReportTab()" style="grid-column:1 / -1;"><option value="ALL">ALL PARTIES</option></select>
       </div>
       <div class="dash-filters">
         <div class="dash-cal-group">
@@ -414,17 +484,14 @@
           <button type="button" class="dash-cal-btn" onclick="openCalendarPopup('do')">📅</button>
           <button type="button" class="dash-clr-btn" onclick="clearDoDate()">✕</button>
         </div>
-        <label class="chk-row">
-          <input type="checkbox" id="doShowOldOk" onchange="renderDoReportTab()">
-          <span>Show Old OK</span>
-        </label>
+        <label class="chk-row"><input type="checkbox" id="doShowOldOk" onchange="renderDoReportTab()"><span>Show Old OK</span></label>
       </div>
       <div class="dash-filters">
-        <input type="text" id="doSearchInp" placeholder="Search DO / Party / Token / Press..." oninput="renderDoReportTab()" style="grid-column: 1 / -1;">
+        <input type="text" id="doSearchInp" placeholder="Search DO / Party / Token / Press..." oninput="renderDoReportTab()" style="grid-column:1 / -1;">
       </div>
-      <div id="doTabSummary" style="font-size:13px;font-weight:bold;color:#1f497d;margin-bottom:8px;">Showing: 0 DO • Total: 0 • OK: 0 • Pending: 0</div>
+      <div id="doTabSummary" style="font-size:13px;font-weight:800;color:var(--brand);margin-bottom:8px;">Showing: 0 DO • Total: 0 • OK: 0 • Pending: 0</div>
       <div class="dash-btn-row-3">
-        <button type="button" class="btn-rep-photo" style="background:#0369a1;" onclick="openDoReportPhoto()">🖼️ ALL DO PHOTO</button>
+        <button type="button" class="btn-rep-photo" style="background:var(--part);" onclick="openDoReportPhoto()">🖼️ ALL DO PHOTO</button>
         <button type="button" class="btn-wa-sum" onclick="sendDoReportWhatsApp()">💬 DO WA TEXT</button>
         <button type="button" class="btn-party-wa" onclick="sendPartyWiseDoWhatsApp()">👥 PARTY WA</button>
       </div>
@@ -432,27 +499,18 @@
     </div>
 
     <div class="dash-box">
-      <div class="dash-box-head">
-        <h3>Press-Wise DO Bales</h3>
-        <small style="color:#64748b;font-weight:bold;">OK vs Pending</small>
-      </div>
-      <div id="doPressSummaryList"><div style="color:#64748b;font-size:13px;">Koi Press data nahi hai.</div></div>
+      <div class="dash-box-head"><h3>Press-Wise DO Bales</h3><small style="color:var(--muted);font-weight:700;">OK vs Pending</small></div>
+      <div id="doPressSummaryList"><div style="color:var(--muted);font-size:13px;">Koi Press data nahi hai.</div></div>
     </div>
 
     <div class="dash-box">
-      <div class="dash-box-head">
-        <h3>Party-Wise DO Report (Tap to Filter)</h3>
-        <small style="color:#64748b;font-weight:bold;">Pending First</small>
-      </div>
-      <div id="doPartySummaryList"><div style="color:#64748b;font-size:13px;">Koi Party data nahi hai.</div></div>
+      <div class="dash-box-head"><h3>Party-Wise DO Report (Tap to Filter)</h3><small style="color:var(--muted);font-weight:700;">Pending First</small></div>
+      <div id="doPartySummaryList"><div style="color:var(--muted);font-size:13px;">Koi Party data nahi hai.</div></div>
     </div>
 
     <div class="dash-box">
-      <div class="dash-box-head">
-        <h3>DO Entries (Tap Status for Token & Update)</h3>
-        <small style="color:#64748b;font-weight:bold;">Partial Allowed</small>
-      </div>
-      <div id="doReportList"><div style="color:#64748b;font-size:13px;">Koi DO entry nahi hai.</div></div>
+      <div class="dash-box-head"><h3>DO Entries (Tap Status for Token & Update)</h3><small style="color:var(--muted);font-weight:700;">Partial Allowed</small></div>
+      <div id="doReportList"><div style="color:var(--muted);font-size:13px;">Koi DO entry nahi hai.</div></div>
     </div>
   </div>
 </div>
@@ -460,48 +518,31 @@
 <!-- EDIT RECORD MODAL -->
 <div class="modal-backdrop" id="editRecordModal" onclick="backdropClose(event, 'editRecordModal')">
   <div class="modal-card">
-    <div class="modal-head">
-      <h3 id="editModalTitle">Edit Entry</h3>
-      <button type="button" class="close-x" onclick="closeModal('editRecordModal')">✕</button>
-    </div>
+    <div class="modal-head"><h3 id="editModalTitle">Edit Entry</h3><button type="button" class="close-x" onclick="closeModal('editRecordModal')">✕</button></div>
     <div class="slip-cfg-box">
-      <label>Date (DD/MM/YYYY):</label>
-      <input type="text" id="ed_date">
-      <label>Party Name:</label>
-      <input type="text" id="ed_party">
-      <label>Serial No. (Pavati / DO No.):</label>
-      <input type="text" id="ed_pno">
-      <label>Token No.:</label>
-      <input type="text" id="ed_token">
-      <label>Quality:</label>
-      <input type="text" id="ed_quality">
-      <label>Total Bales:</label>
-      <input type="number" id="ed_bales" min="1">
-      <label>Bale No:</label>
-      <input type="text" id="ed_bale_no">
-      <label id="ed_than_lbl">Than / Tempo:</label>
-      <input type="text" id="ed_than">
-      <div id="ed_press_wrap">
-        <label>Press Name:</label>
-        <input type="text" id="ed_press">
-      </div>
+      <label>Date (DD/MM/YYYY):</label><input type="text" id="ed_date">
+      <label>Party Name:</label><input type="text" id="ed_party">
+      <label>Serial No. (Pavati / DO No.):</label><input type="text" id="ed_pno">
+      <label>Token No.:</label><input type="text" id="ed_token">
+      <label>Quality:</label><input type="text" id="ed_quality">
+      <label>Total Bales:</label><input type="number" id="ed_bales" min="1">
+      <label>Bale No:</label><input type="text" id="ed_bale_no">
+      <label id="ed_than_lbl">Than / Tempo:</label><input type="text" id="ed_than">
+      <div id="ed_press_wrap"><label>Press Name:</label><input type="text" id="ed_press"></div>
     </div>
     <button type="button" class="btn-save" style="margin-top:0;padding:12px;font-size:15px;" onclick="saveEditedRecord()">UPDATE ENTRY</button>
   </div>
 </div>
 
-<!-- PARTIAL / OK / PENDING DO BALES MODAL -->
+<!-- DO STATUS MODAL -->
 <div class="modal-backdrop" id="doStatusModal" onclick="backdropClose(event, 'doStatusModal')">
   <div class="modal-card">
-    <div class="modal-head">
-      <h3 id="doStatusModalTitle">DO Report Status</h3>
-      <button type="button" class="close-x" onclick="closeModal('doStatusModal')">✕</button>
-    </div>
+    <div class="modal-head"><h3 id="doStatusModalTitle">DO Report Status</h3><button type="button" class="close-x" onclick="closeModal('doStatusModal')">✕</button></div>
     <div class="do-detail-box" id="doStatusDetailsBox"></div>
     <div class="slip-cfg-box">
       <label>Kitni Bales OK ho gayi hain? (0 se Total Bales ke beech):</label>
       <input type="number" id="doOkBalesInput" min="0" inputmode="numeric" oninput="previewDoSplit()">
-      <div id="doSplitPreview" style="font-size:13px;font-weight:bold;color:#0f172a;margin-top:4px;"></div>
+      <div id="doSplitPreview" style="font-size:13px;font-weight:800;margin-top:4px;"></div>
     </div>
     <div class="slip-btns" style="margin-bottom:8px;">
       <button type="button" style="background:#16a34a;" onclick="setAllDoOk()">ALL OK</button>
@@ -511,52 +552,33 @@
   </div>
 </div>
 
-<!-- SMART SEARCH POPUP MODAL -->
+<!-- SEARCH POPUP MODAL -->
 <div class="modal-backdrop" id="searchModal" onclick="backdropClose(event, 'searchModal')">
   <div class="modal-card">
-    <div class="modal-head">
-      <h3 id="searchModalTitle">Search</h3>
-      <button type="button" class="close-x" onclick="closeModal('searchModal')">✕</button>
-    </div>
+    <div class="modal-head"><h3 id="searchModalTitle">Search</h3><button type="button" class="close-x" onclick="closeModal('searchModal')">✕</button></div>
     <input type="text" id="searchModalInput" class="search-box" placeholder="Tap here to type or search..." oninput="filterPopupList()" onkeydown="onPopupSearchKey(event)">
     <div class="popup-list" id="searchPopupList"></div>
   </div>
 </div>
 
-<!-- DATE CALENDAR POPUP MODAL -->
+<!-- CALENDAR MODAL -->
 <div class="modal-backdrop" id="calendarModal" onclick="backdropClose(event, 'calendarModal')">
   <div class="modal-card">
-    <div class="modal-head">
-      <h3>Select Date</h3>
-      <button type="button" class="close-x" onclick="closeModal('calendarModal')">✕</button>
-    </div>
-    <div class="cal-nav">
-      <button type="button" onclick="changeCalMonth(-1)">&lt;</button>
-      <b id="calMonthTitle">Month Year</b>
-      <button type="button" onclick="changeCalMonth(1)">&gt;</button>
-    </div>
+    <div class="modal-head"><h3>Select Date</h3><button type="button" class="close-x" onclick="closeModal('calendarModal')">✕</button></div>
+    <div class="cal-nav"><button type="button" onclick="changeCalMonth(-1)">&lt;</button><b id="calMonthTitle">Month Year</b><button type="button" onclick="changeCalMonth(1)">&gt;</button></div>
     <div class="cal-grid" id="calGrid"></div>
-    <div style="margin-top:10px;text-align:center;">
-      <button type="button" class="btn-url" style="background:#16a34a;width:100%;" onclick="pickTodayDate()">Today</button>
-    </div>
+    <div style="margin-top:10px;text-align:center;"><button type="button" class="btn-url" style="background:#16a34a;width:100%;" onclick="pickTodayDate()">Today</button></div>
   </div>
 </div>
 
-<!-- WHATSAPP SLIP PHOTO & PARTY GROUP MODAL (OPEN PAVATI ONLY) -->
+<!-- SLIP MODAL -->
 <div class="modal-backdrop" id="slipModal" onclick="backdropClose(event, 'slipModal')">
   <div class="modal-card">
-    <div class="modal-head">
-      <h3 id="slipModalTitle">Open Pavati Slip & Group</h3>
-      <button type="button" class="close-x" onclick="closeModal('slipModal')">✕</button>
-    </div>
-    <div class="slip-img-wrap">
-      <img id="slipPreviewImg" alt="Slip Preview">
-    </div>
+    <div class="modal-head"><h3 id="slipModalTitle">Open Pavati Slip & Group</h3><button type="button" class="close-x" onclick="closeModal('slipModal')">✕</button></div>
+    <div class="slip-img-wrap"><img id="slipPreviewImg" alt="Slip Preview"></div>
     <div class="slip-cfg-box">
-      <label>Party WhatsApp Group Name (Yaad rakhne ke liye):</label>
-      <input type="text" id="slipWaGroupName" placeholder="e.g. MTT Malegaon Group">
-      <label>WhatsApp No (Optional - Direct Chat ke liye):</label>
-      <input type="tel" id="slipWaPhone" placeholder="10-digit WhatsApp No (Optional)">
+      <label>Party WhatsApp Group Name:</label><input type="text" id="slipWaGroupName" placeholder="e.g. MTT Malegaon Group">
+      <label>WhatsApp No (Optional):</label><input type="tel" id="slipWaPhone" placeholder="10-digit WhatsApp No">
     </div>
     <div class="slip-btns">
       <button type="button" style="background:#128C7E;" onclick="shareSlipPhotoOnly()">🖼️ SLIP PHOTO ONLY</button>
@@ -565,81 +587,37 @@
   </div>
 </div>
 
-<!-- REGISTER LEDGER REPORT PHOTO MODAL -->
+<!-- REPORT PHOTO MODAL -->
 <div class="modal-backdrop" id="reportPhotoModal" onclick="backdropClose(event, 'reportPhotoModal')">
   <div class="modal-card">
-    <div class="modal-head">
-      <h3 id="reportPhotoTitle">Register Ledger Report Photo</h3>
-      <button type="button" class="close-x" onclick="closeModal('reportPhotoModal')">✕</button>
-    </div>
-    <div class="slip-img-wrap" style="max-height:420px;">
-      <img id="reportPreviewImg" alt="Register Report Preview">
-    </div>
+    <div class="modal-head"><h3 id="reportPhotoTitle">Register Ledger Report Photo</h3><button type="button" class="close-x" onclick="closeModal('reportPhotoModal')">✕</button></div>
+    <div class="slip-img-wrap" style="max-height:420px;"><img id="reportPreviewImg" alt="Register Report Preview"></div>
     <div class="slip-btns">
       <button type="button" style="background:#128C7E;" onclick="shareRegisterReportPhoto()">📤 SHARE PHOTO</button>
-      <button type="button" style="background:#1f497d;" onclick="downloadRegisterReportPhoto()">⬇️ DOWNLOAD PNG</button>
+      <button type="button" style="background:#14365d;" onclick="downloadRegisterReportPhoto()">⬇️ DOWNLOAD PNG</button>
     </div>
   </div>
 </div>
 
 <script>
-const STORAGE_URL_KEY = "ht_sync_url";
-const STORAGE_MASTER_KEY = "ht_master_cache";
-const STORAGE_DATA_KEY = "ht_cloud_records";
-const STORAGE_PARTY_GRP_KEY = "ht_party_wa_groups";
-const STORAGE_PRESS_KEY = "ht_press_master";
-const STORAGE_TEMPO_KEY = "ht_tempo_master";
-const STORAGE_PENDING_KEY = "ht_pending_queue";
+const STORAGE_URL_KEY = "ht_sync_url", STORAGE_MASTER_KEY = "ht_master_cache", STORAGE_DATA_KEY = "ht_cloud_records";
+const STORAGE_PARTY_GRP_KEY = "ht_party_wa_groups", STORAGE_PRESS_KEY = "ht_press_master", STORAGE_TEMPO_KEY = "ht_tempo_master", STORAGE_PENDING_KEY = "ht_pending_queue";
 
-let entryMode = "PAVATI";
-let calendarTarget = "entry";
-let popupType = "";
-let popupNextField = "";
-let popupFiltered = [];
-let popupActiveIdx = 0;
-
-let calYear = new Date().getFullYear();
-let calMonth = new Date().getMonth();
-let activeSlipItem = null;
-let activeSlipDataUrl = "";
-let activeSlipBlob = null;
-let activeDoEditItem = null;
-let activeEditRecord = null;
-let activeReportDataUrl = "";
-let activeReportBlob = null;
-let activeReportLabel = "Report";
-let recentOpenList = [];
-let recentDoList = [];
-let visibleDoRecords = [];
-let dashFilteredRows = [];
-let deferredInstallPrompt = null;
+let entryMode = "PAVATI", calendarTarget = "entry", popupType = "", popupNextField = "", popupFiltered = [], popupActiveIdx = 0;
+let calYear = new Date().getFullYear(), calMonth = new Date().getMonth();
+let activeSlipItem = null, activeSlipDataUrl = "", activeSlipBlob = null, activeDoEditItem = null, activeEditRecord = null;
+let activeReportDataUrl = "", activeReportBlob = null, activeReportLabel = "Report";
+let recentOpenList = [], recentDoList = [], visibleDoRecords = [], dashFilteredRows = [], deferredInstallPrompt = null;
 
 function isDoRecord(r) { return Boolean(r) && String(r.entry_type || "PAVATI").toUpperCase() === "DO"; }
-
 function getDoSplit(r) {
   const total = Math.max(0, parseInt(r && r.bales, 10) || 0);
-  const rawOk = r && r.ok_bales !== undefined && r.ok_bales !== null && r.ok_bales !== ""
-    ? parseInt(r.ok_bales, 10) : (String(r && r.report_status || "").toUpperCase() === "OK" ? total : 0);
-  const ok = Math.max(0, Math.min(total, isNaN(rawOk) ? 0 : rawOk));
-  const pending = Math.max(0, total - ok);
-  let status = "PENDING";
-  if (total > 0 && ok >= total) status = "OK"; else if (ok > 0 && pending > 0) status = "PARTIAL";
-  return { total, ok, pending, status };
+  const rawOk = r && r.ok_bales !== undefined && r.ok_bales !== null && r.ok_bales !== "" ? parseInt(r.ok_bales, 10) : (String(r && r.report_status || "").toUpperCase() === "OK" ? total : 0);
+  const ok = Math.max(0, Math.min(total, isNaN(rawOk) ? 0 : rawOk)), pending = Math.max(0, total - ok);
+  return { total, ok, pending, status: total > 0 && ok >= total ? "OK" : (ok > 0 ? "PARTIAL" : "PENDING") };
 }
-
-function formatDoPhotoStatusLabel(sp) {
-  if (!sp || sp.total <= 0) return "PENDING";
-  if (sp.ok >= sp.total) return "OK";
-  if (sp.ok <= 0) return "PENDING";
-  return `${sp.ok} OK / ${sp.pending} P`;
-}
-
-function shouldHideOkDoNextDay(r, showOldOk) {
-  if (showOldOk) return false;
-  const sp = getDoSplit(r);
-  if (sp.pending > 0 || sp.total <= 0) return false;
-  return String(r.v_date || "").trim() !== todayStr();
-}
+function formatDoPhotoStatusLabel(sp) { return (!sp || sp.total <= 0) ? "PENDING" : (sp.ok >= sp.total ? "OK" : (sp.ok <= 0 ? "PENDING" : `${sp.ok} OK / ${sp.pending} P`)); }
+function shouldHideOkDoNextDay(r, showOldOk) { if (showOldOk) return false; const sp = getDoSplit(r); return !(sp.pending > 0 || sp.total <= 0) && String(r.v_date || "").trim() !== todayStr(); }
 
 function setEntryMode(mode) {
   entryMode = mode === "DO" ? "DO" : "PAVATI";
@@ -652,8 +630,7 @@ function setEntryMode(mode) {
   if (isDo) {
     thanInp.readOnly = true; thanInp.setAttribute("inputmode", "none"); thanInp.setAttribute("tabindex", "-1");
     thanInp.onfocus = function () { this.blur(); }; thanInp.classList.add("picker-input"); thanInp.placeholder = "Tap for Tempo List";
-    thanInp.onpointerdown = function (e) { e.preventDefault(); openSearchPopup("tempo"); };
-    thanInp.onclick = function (e) { e.preventDefault(); openSearchPopup("tempo"); };
+    thanInp.onpointerdown = function (e) { e.preventDefault(); openSearchPopup("tempo"); }; thanInp.onclick = function (e) { e.preventDefault(); openSearchPopup("tempo"); };
     thanInp.onkeydown = function (e) { e.preventDefault(); }; tempoBtn.style.display = "inline-block";
   } else {
     thanInp.readOnly = false; thanInp.removeAttribute("inputmode"); thanInp.removeAttribute("tabindex");
@@ -667,7 +644,6 @@ function setEntryMode(mode) {
 }
 
 function handleThanOrTempoNext(e) { if (e.key === "Enter") { e.preventDefault(); if (entryMode === "DO") openSearchPopup("tempo"); else { const el = document.getElementById("than"); if (el) el.focus(); } } }
-
 function switchTab(tab) {
   document.getElementById("entryView").style.display = tab === "entry" ? "block" : "none";
   document.getElementById("dashView").style.display = tab === "dash" ? "block" : "none";
@@ -675,13 +651,12 @@ function switchTab(tab) {
   document.getElementById("tabEntryBtn").classList.toggle("active", tab === "entry");
   document.getElementById("tabDashBtn").classList.toggle("active", tab === "dash");
   document.getElementById("tabDoBtn").classList.toggle("active", tab === "doreport");
-  if (tab === "dash") { populateDashDropdowns(); renderDashboard(); }
-  else if (tab === "doreport") { populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab(); }
+  if (tab === "dash") { populateDashDropdowns(); renderDashboard(); } else if (tab === "doreport") { populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab(); }
 }
 
 window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstallPrompt = e; document.getElementById("hdrInstallBtn").style.display = "inline-block"; document.getElementById("installBanner").style.display = "flex"; });
 window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; document.getElementById("hdrInstallBtn").style.display = "none"; document.getElementById("installBanner").style.display = "none"; setStatus("App Home Screen par install ho gaya!", "#d4edda"); });
-async function triggerInstallApp() { if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); const c = await deferredInstallPrompt.userChoice; if (c && c.outcome === "accepted") { deferredInstallPrompt = null; document.getElementById("hdrInstallBtn").style.display = "none"; document.getElementById("installBanner").style.display = "none"; } } else alert("Chrome me upar 3 dots (⋮) dabayein aur 'Add to Home screen' chunein."); }
+async function triggerInstallApp() { if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); const c = await deferredInstallPrompt.userChoice; if (c && c.outcome === "accepted") { deferredInstallPrompt = null; document.getElementById("hdrInstallBtn").style.display = "none"; document.getElementById("installBanner").style.display = "none"; } } else alert("Chrome me 3 dots (⋮) se 'Add to Home screen' chunein."); }
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
 function todayStr() { const d = new Date(); return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`; }
@@ -689,7 +664,7 @@ function parseDmyDate(dmy) { const p = String(dmy || "").trim().split("/"); if (
 function daysPendingCount(dmy) { const dt = parseDmyDate(dmy); if (!dt) return 0; const now = new Date(); const diff = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - dt) / 86400000); return diff > 0 ? diff : 0; }
 function toggleSettings() { const b = document.getElementById("settingsBox"); b.style.display = b.style.display === "block" ? "none" : "block"; }
 function saveApiUrl() { localStorage.setItem(STORAGE_URL_KEY, document.getElementById("apiUrlInput").value.trim()); document.getElementById("settingsBox").style.display = "none"; setStatus("URL saved! Syncing...", "#d4edda"); pullFromCloud(false); }
-function setStatus(msg, color = "#fef9c3") { const el = document.getElementById("statusMsg"); el.style.color = color; el.textContent = msg; }
+function setStatus(msg, color = "#fef08a") { const el = document.getElementById("statusMsg"); el.style.color = color; el.textContent = msg; }
 function calcBales() { const qty = parseInt(document.getElementById("bales").value, 10), startRaw = document.getElementById("start_no").value.trim(), start = parseInt(startRaw, 10), out = document.getElementById("bale_no"); if (!isNaN(qty) && qty > 0 && startRaw !== "" && !isNaN(start)) out.value = qty === 1 ? `${start}` : `${start} to ${start + qty - 1}`; }
 function handleEnter(e, nextId) { if (e.key === "Enter") { e.preventDefault(); const el = document.getElementById(nextId); if (el) el.focus(); } }
 function handleThanEnter(e) { if (e.key === "Enter") { e.preventDefault(); submitEntry(); } }
@@ -724,11 +699,8 @@ function mergeMasterToCache(masterObj) {
 
 function rememberMaster(party, token, quality, pressName, tempoName) {
   const cache = getMasterCache(), p = String(party || "").trim(), t = String(token || "").trim(), q = String(quality || "").trim();
-  if (p && !cache.parties.includes(p)) cache.parties.push(p);
-  if (t && !cache.tokens.includes(t)) cache.tokens.push(t);
-  if (q && !cache.qualities.includes(q)) cache.qualities.push(q);
-  localStorage.setItem(STORAGE_MASTER_KEY, JSON.stringify(cache));
-  if (pressName) rememberPressName(pressName); if (tempoName) rememberTempoName(tempoName);
+  if (p && !cache.parties.includes(p)) cache.parties.push(p); if (t && !cache.tokens.includes(t)) cache.tokens.push(t); if (q && !cache.qualities.includes(q)) cache.qualities.push(q);
+  localStorage.setItem(STORAGE_MASTER_KEY, JSON.stringify(cache)); if (pressName) rememberPressName(pressName); if (tempoName) rememberTempoName(tempoName);
 }
 
 function getStoredRecords() { try { const a = JSON.parse(localStorage.getItem(STORAGE_DATA_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
@@ -763,7 +735,7 @@ async function pullFromCloud(silent = true) {
   const apiUrl = (localStorage.getItem(STORAGE_URL_KEY) || "").trim();
   if (!apiUrl) { if (!silent) { toggleSettings(); setStatus("Pehle ⚙️ URL me Google Apps Script URL dalein!", "#ffcccc"); } return; }
   try {
-    if (!silent) setStatus("Master List aur Data sync ho raha hai...", "#fef9c3");
+    if (!silent) setStatus("Master List aur Data sync ho raha hai...", "#fef08a");
     await flushPendingQueue(apiUrl);
     const res = await fetch(`${apiUrl}${apiUrl.includes("?") ? "&" : "?"}t=${Date.now()}`, { method: "GET", cache: "no-store" });
     const data = JSON.parse(await res.text());
@@ -779,7 +751,6 @@ async function pullFromCloud(silent = true) {
   } catch (err) { if (!silent) setStatus("Sync error: " + err.message, "#ffcccc"); }
 }
 
-/* EDIT & DELETE */
 function openEditModalByRecord(rec) {
   if (!rec) return; activeEditRecord = rec; const isDo = isDoRecord(rec);
   document.getElementById("editModalTitle").textContent = isDo ? `Edit DO-${rec.p_no || "-"}` : `Edit Pavati #${rec.p_no || "-"}`;
@@ -823,11 +794,10 @@ async function deleteRecordByTarget(rec) {
 function deleteOpenRecord(idx) { deleteRecordByTarget(recentOpenList[idx]); }
 function deleteDoRecord(idx) { deleteRecordByTarget(visibleDoRecords[idx]); }
 
-/* DO STATUS MODAL */
 function openDoStatusModalByRecord(target) {
   if (!target) return; activeDoEditItem = target; const split = getDoSplit(target);
   document.getElementById("doStatusModalTitle").textContent = `DO-${target.p_no || "-"}  |  ${target.v_date || "-"}`;
-  document.getElementById("doStatusDetailsBox").innerHTML = `<b>Party Name :</b> ${escapeHtml(target.party || "-")}<br><b>Token No.  :</b> ${escapeHtml(target.token || "-")}<br><b>Press Name :</b> ${escapeHtml(target.press_name || "-")}<br><span style="color:#475569;">Tempo: ${escapeHtml(target.than || "-")} • Total: ${split.total} Bales • ${escapeHtml(target.bale_no || "-")}</span>`;
+  document.getElementById("doStatusDetailsBox").innerHTML = `<b>Party Name :</b> ${escapeHtml(target.party || "-")}<br><b>Token No.  :</b> ${escapeHtml(target.token || "-")}<br><b>Press Name :</b> ${escapeHtml(target.press_name || "-")}<br><span style="color:var(--muted);">Tempo: ${escapeHtml(target.than || "-")} • Total: ${split.total} Bales • ${escapeHtml(target.bale_no || "-")}</span>`;
   const inp = document.getElementById("doOkBalesInput"); inp.max = String(split.total); inp.value = String(split.ok);
   previewDoSplit(); document.getElementById("doStatusModal").style.display = "flex";
 }
@@ -845,7 +815,6 @@ async function saveDoSplitStatus() {
   if (apiUrl && activeDoEditItem.sync_id) { try { await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "update_status", sync_id: activeDoEditItem.sync_id, ok_bales: ok, pending_bales: pending, report_status: nextSt }) }); } catch (e) {} }
 }
 
-/* DO FILTERS & REPORT */
 function getAllDoRows() { return getStoredRecords().filter(r => isDoRecord(r)); }
 function populateDoPressDropdown() { const sel = document.getElementById("doPressFilter"); if (!sel) return; const cur = sel.value || "ALL"; const presses = Array.from(new Set(getAllDoRows().map(r => String(r.press_name || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b)); sel.innerHTML = `<option value="ALL">ALL PRESS (${presses.length})</option>` + presses.map(pr => `<option value="${escapeHtml(pr)}">${escapeHtml(pr)}</option>`).join(""); if (presses.includes(cur)) sel.value = cur; }
 function populateDoPartyDropdown() { const sel = document.getElementById("doPartyFilter"); if (!sel) return; const cur = sel.value || "ALL"; const parties = Array.from(new Set(getAllDoRows().map(r => String(r.party || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b)); sel.innerHTML = `<option value="ALL">ALL PARTIES (${parties.length})</option>` + parties.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join(""); if (parties.includes(cur)) sel.value = cur; }
@@ -878,20 +847,19 @@ function renderDoReportTab() {
   let visTotalB = 0, visOkB = 0, visPendB = 0; for (const r of visibleDoRecords) { const sp = getDoSplit(r); visTotalB += sp.total; visOkB += sp.ok; visPendB += sp.pending; }
   document.getElementById("doTabSummary").textContent = `Showing: ${visibleDoRecords.length} DO • Total: ${visTotalB} • OK: ${visOkB} • Pending: ${visPendB}`;
 
-  document.getElementById("doPressSummaryList").innerHTML = Object.entries(pressStats).sort((a, b) => b[1].pendB - a[1].pendB).map(([prName, stObj]) => `<div class="item"><div><b>${escapeHtml(prName)}</b><br><small style="color:#64748b;">Total: ${stObj.totalB} Bales</small></div><div style="text-align:right;font-size:12px;font-weight:bold;"><span style="color:#b45309;">Pending: ${stObj.pendB}</span> • <span style="color:#15803d;">OK: ${stObj.okB}</span></div></div>`).join("") || `<div style="color:#64748b;font-size:13px;">Koi Press data nahi hai.</div>`;
-  document.getElementById("doPartySummaryList").innerHTML = Object.entries(partyStats).sort((a, b) => b[1].pendB - a[1].pendB).map(([ptyName, stObj]) => `<div class="item item-click" onclick="filterDoByParty('${escapeHtml(ptyName)}')"><div><b>${escapeHtml(ptyName)}</b><br><small style="color:#64748b;">Total: ${stObj.totalB} Bales</small></div><div style="text-align:right;font-size:12px;font-weight:bold;"><span style="color:#b45309;">Pending: ${stObj.pendB}</span> • <span style="color:#15803d;">OK: ${stObj.okB}</span></div></div>`).join("") || `<div style="color:#64748b;font-size:13px;">Koi Party data nahi hai.</div>`;
+  document.getElementById("doPressSummaryList").innerHTML = Object.entries(pressStats).sort((a, b) => b[1].pendB - a[1].pendB).map(([prName, stObj]) => `<div class="item"><div><b>${escapeHtml(prName)}</b><br><small style="color:var(--muted);">Total: ${stObj.totalB} Bales</small></div><div style="text-align:right;font-size:12px;font-weight:700;"><span style="color:var(--pend);">Pending: ${stObj.pendB}</span> • <span style="color:var(--ok);">OK: ${stObj.okB}</span></div></div>`).join("") || `<div style="color:var(--muted);font-size:13px;">Koi Press data nahi hai.</div>`;
+  document.getElementById("doPartySummaryList").innerHTML = Object.entries(partyStats).sort((a, b) => b[1].pendB - a[1].pendB).map(([ptyName, stObj]) => `<div class="item item-click" onclick="filterDoByParty('${escapeHtml(ptyName)}')"><div><b>${escapeHtml(ptyName)}</b><br><small style="color:var(--muted);">Total: ${stObj.totalB} Bales</small></div><div style="text-align:right;font-size:12px;font-weight:700;"><span style="color:var(--pend);">Pending: ${stObj.pendB}</span> • <span style="color:var(--ok);">OK: ${stObj.okB}</span></div></div>`).join("") || `<div style="color:var(--muted);font-size:13px;">Koi Party data nahi hai.</div>`;
 
   document.getElementById("doReportList").innerHTML = visibleDoRecords.length ? visibleDoRecords.map((r, idx) => {
     const sp = getDoSplit(r), btnCls = sp.status === "OK" ? "st-toggle-ok" : (sp.status === "PARTIAL" ? "st-toggle-part" : "st-toggle-pend"), ageDays = daysPendingCount(r.v_date);
     const prioTag = sp.pending > 0 ? (ageDays >= 3 || sp.pending >= 10 ? `<span class="prio-high">URGENT (${ageDays}d)</span>` : `<span class="prio-med">DUE (${ageDays}d)</span>`) : "";
     return `<div class="item">
-      <div><b>DO-${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})${prioTag}<br><small style="color:#64748b;">${escapeHtml(r.v_date)} • Token: <b>${escapeHtml(r.token || "-")}</b> • Total: <b>${sp.total}</b> • OK: <b style="color:#15803d;">${sp.ok}</b> • Pending: <b style="color:#b45309;">${sp.pending}</b></small><br><span class="do-tag">Press: ${escapeHtml(r.press_name || "-")}${r.than ? " • Tempo: " + escapeHtml(r.than) : ""}</span></div>
+      <div><b>DO-${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})${prioTag}<br><small style="color:var(--muted);">${escapeHtml(r.v_date)} • Token: <b>${escapeHtml(r.token || "-")}</b> • Total: <b>${sp.total}</b> • OK: <b style="color:var(--ok);">${sp.ok}</b> • Pending: <b style="color:var(--pend);">${sp.pending}</b></small><br><span class="do-tag">Press: ${escapeHtml(r.press_name || "-")}${r.than ? " • Tempo: " + escapeHtml(r.than) : ""}</span></div>
       <div style="text-align:right;flex-shrink:0;"><button type="button" class="${btnCls}" onclick="openDoStatusModal(${idx})">${sp.status} (${sp.ok}/${sp.total})</button><div class="do-row-btns"><button type="button" class="btn-edit" onclick="openEditDoRecord(${idx})">EDIT</button><button type="button" class="btn-del" onclick="deleteDoRecord(${idx})">DEL</button></div></div>
     </div>`;
-  }).join("") : `<div style="color:#64748b;font-size:13px;">Is filter ke liye koi DO entry nahi mili.</div>`;
+  }).join("") : `<div style="color:var(--muted);font-size:13px;">Is filter ke liye koi DO entry nahi mili.</div>`;
 }
 
-/* DASHBOARD & REPORT PHOTO */
 function populateDashDropdowns() { const pSel = document.getElementById("dashPartyFilter"), curP = pSel.value || "ALL"; const parties = Array.from(new Set(getStoredRecords().map(r => String(r.party || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b)); pSel.innerHTML = `<option value="ALL">ALL PARTIES (${parties.length})</option>` + parties.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join(""); if (parties.includes(curP)) pSel.value = curP; }
 function clearDashDate() { document.getElementById("dashDateFilter").value = ""; renderDashboard(); }
 function resetDashFilters() { document.getElementById("dashTypeFilter").value = "ALL"; document.getElementById("dashStatusFilter").value = "ALL"; document.getElementById("dashPartyFilter").value = "ALL"; document.getElementById("dashDateFilter").value = ""; renderDashboard(); }
@@ -922,8 +890,8 @@ function renderDashboard() {
   });
   document.getElementById("dashFilteredSummary").textContent = `Filtered Result: ${dashFilteredRows.length} • ${dashFilteredRows.reduce((s, r) => s + (parseInt(r.bales, 10) || 0), 0)} Total Bales${selD ? " • " + selD : ""}`;
   const maxBales = (partyEntries[0] && partyEntries[0][1].bales) || 1;
-  document.getElementById("dashPartyList").innerHTML = partyEntries.map(([name, info]) => `<div class="party-row"><div class="party-top"><span>${escapeHtml(name)}</span><span style="color:#1f497d;">${info.bales} Bales</span></div><div class="bar-bg"><div class="bar-fill" style="width:${Math.max(6, Math.round((info.bales / maxBales) * 100))}%"></div></div><div class="party-meta"><span>${info.count}</span><span>Last: ${escapeHtml(info.lastDate || "-")}</span></div></div>`).join("") || `<div style="color:#64748b;font-size:13px;">Koi data nahi hai.</div>`;
-  document.getElementById("dashDateList").innerHTML = Object.entries(dateTotals).slice(0, 15).map(([dt, info]) => `<div class="item"><div><b>${escapeHtml(dt)}</b><br><small style="color:#64748b;">${info.count}</small></div><div style="font-weight:bold;color:#16a34a;font-size:15px;">${info.bales} Bales</div></div>`).join("") || `<div style="color:#64748b;font-size:13px;">Koi date record nahi hai.</div>`;
+  document.getElementById("dashPartyList").innerHTML = partyEntries.map(([name, info]) => `<div class="party-row"><div class="party-top"><span>${escapeHtml(name)}</span><span style="color:var(--brand);">${info.bales} Bales</span></div><div class="bar-bg"><div class="bar-fill" style="width:${Math.max(6, Math.round((info.bales / maxBales) * 100))}%"></div></div><div class="party-meta"><span>${info.count}</span><span>Last: ${escapeHtml(info.lastDate || "-")}</span></div></div>`).join("") || `<div style="color:var(--muted);font-size:13px;">Koi data nahi hai.</div>`;
+  document.getElementById("dashDateList").innerHTML = Object.entries(dateTotals).slice(0, 15).map(([dt, info]) => `<div class="item"><div><b>${escapeHtml(dt)}</b><br><small style="color:var(--muted);">${info.count}</small></div><div style="font-weight:800;color:var(--ok);font-size:14px;">${info.bales} Bales</div></div>`).join("") || `<div style="color:var(--muted);font-size:13px;">Koi date record nahi hai.</div>`;
 }
 
 function getMonthLabelFromRows(rows) { const mNames = ["January","February","March","April","May","June","July","August","September","October","November","December"]; for (const r of rows) { const p = String(r.v_date || "").split("/"); if (p.length === 3) { const m = +p[1]; if (m >= 1 && m <= 12) return `${mNames[m - 1]} ${p[2]}`; } } const now = new Date(); return `${mNames[now.getMonth()]} ${now.getFullYear()}`; }
@@ -931,8 +899,8 @@ function getMonthLabelFromRows(rows) { const mNames = ["January","February","Mar
 function buildRegisterReportCanvas(rows, options = {}) {
   const isDoReport = Boolean(options.isDoReport), orderedRows = isDoReport ? rows.slice() : rows.slice().reverse(), totalSlots = Math.max(1, orderedRows.length), rowH = 46, W = 960, headerBottomY = 205, tableHeaderH = 48, totalRowH = 50, bottomMargin = 28;
   const H = headerBottomY + tableHeaderH + (totalSlots * rowH) + totalRowH + bottomMargin, canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
-  const ctx = canvas.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = "#1f497d"; ctx.lineWidth = 3; ctx.strokeRect(24, 24, W - 48, H - 48);
-  ctx.fillStyle = "#1f497d"; ctx.fillRect(24, 24, W - 48, 72); ctx.fillStyle = "#ffffff"; ctx.font = "bold 30px Arial"; ctx.fillText("HANUMAN TRANSPORT — REPORT", 46, 70);
+  const ctx = canvas.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = "#14365d"; ctx.lineWidth = 3; ctx.strokeRect(24, 24, W - 48, H - 48);
+  ctx.fillStyle = "#14365d"; ctx.fillRect(24, 24, W - 48, 72); ctx.fillStyle = "#ffffff"; ctx.font = "bold 30px Arial"; ctx.fillText("HANUMAN TRANSPORT — REPORT", 46, 70);
   const selP = document.getElementById("dashPartyFilter").value, partyVal = options.partyLabel || (selP === "ALL" ? "ALL PARTIES" : selP), monthVal = getMonthLabelFromRows(orderedRows);
   ctx.font = "bold 19px Arial"; ctx.fillStyle = "#0f172a"; ctx.fillText(`Report : ${partyVal}`, 42, 148); ctx.fillText(`Month  : ${monthVal}`, 42, 184);
   const c0 = 24, c1 = 152, c2 = 262, c3 = isDoReport ? 580 : 690, c4 = isDoReport ? 665 : 795, c4b = 805, c5 = W - 24;
@@ -987,10 +955,9 @@ function sendDoReportWhatsApp() {
 function sendPartyWiseDoWhatsApp() { const doRows = getFilteredDoRows(); if (!doRows.length) { alert("Party-Wise DO report ke liye koi entry nahi hai!"); return; } const ptyMap = {}; for (const r of doRows) { const pty = String(r.party || "No Party").trim(), sp = getDoSplit(r); ptyMap[pty] = ptyMap[pty] || { t: 0, ok: 0, p: 0 }; ptyMap[pty].t += sp.total; ptyMap[pty].ok += sp.ok; ptyMap[pty].p += sp.pending; } const lines = [`*HANUMAN TRANSPORT - PARTY-WISE (${getDoSmartLabel()})*`, "--------------------------------"]; Object.entries(ptyMap).sort((a, b) => b[1].p - a[1].p).forEach(([pty, d]) => lines.push(`*${pty}* | Total:${d.t} | OK:${d.ok} | Pending:*${d.p}*`)); const msg = lines.join("\n"); copyTextSafe(msg); window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank"); }
 function sendDashboardWhatsApp() { if (!dashFilteredRows.length) { alert("Is filter ke liye koi entry nahi mili!"); return; } const selP = document.getElementById("dashPartyFilter").value, selD = document.getElementById("dashDateFilter").value.trim() || "ALL DATES", totalB = dashFilteredRows.reduce((s, r) => s + (parseInt(r.bales, 10) || 0), 0); const lines = ["*HANUMAN TRANSPORT - MALEGAON*", `*PARTY:* ${selP}`, `*DATE:* ${selD}`, "--------------------------------"]; for (const r of dashFilteredRows) { if (isDoRecord(r)) { const sp = getDoSplit(r); lines.push(`${r.v_date} | DO-${r.p_no || "-"} | ${r.party} | Token:${r.token || "-"} | ${r.bale_no} | Press:${r.press_name || "-"} | *${formatDoPhotoStatusLabel(sp)}* | *${sp.total} Bales*`); } else lines.push(`${r.v_date} | #${r.p_no || "-"} | ${r.party} | ${r.bale_no}${r.quality ? " | Q:" + r.quality : ""} | *${r.bales} Bales*`); } lines.push("--------------------------------", `*TOTAL (${dashFilteredRows.length}):* *${totalB} Bales*`); const msg = lines.join("\n"); copyTextSafe(msg); window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank"); }
 
-/* POPUPS & CALENDAR */
 function openSearchPopup(type) { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); popupType = type; const nextMap = { party: "token", token: "quality", quality: "bales", tempo: "press_name", press: "bales" }, titleMap = { party: "Select Party Name", token: "Select Token No", quality: "Select Quality", tempo: "Select Tempo No.", press: "Select Press Name" }; popupNextField = nextMap[type] || "bales"; document.getElementById("searchModalTitle").textContent = titleMap[type] || "Select"; document.getElementById("searchModalInput").value = ""; document.getElementById("searchModal").style.display = "flex"; filterPopupList(); }
 function filterPopupList() { let all = []; if (popupType === "press") all = getPressList().slice().sort((a, b) => a.localeCompare(b)); else if (popupType === "tempo") all = getTempoList().slice().sort((a, b) => a.localeCompare(b)); else { const cache = getMasterCache(); all = (cache[{ party: "parties", token: "tokens", quality: "qualities" }[popupType]] || []).slice().sort((a, b) => a.localeCompare(b)); } const q = document.getElementById("searchModalInput").value.trim().toLowerCase(); popupFiltered = q ? all.filter(x => x.toLowerCase().includes(q)) : all; popupActiveIdx = 0; renderPopupOptions(); }
-function renderPopupOptions() { const box = document.getElementById("searchPopupList"), typed = document.getElementById("searchModalInput").value.trim(); if (!popupFiltered.length) { box.innerHTML = typed ? `<div class="popup-option active" onclick="pickPopupValue('${escapeHtml(typed)}')">+ Use New: "${escapeHtml(typed)}"</div>` : `<div style="padding:12px;color:#64748b;font-size:13px;">List khali hai. 🔄 SYNC dabayein ya upar naya naam type karein.</div>`; return; } box.innerHTML = popupFiltered.map((item, idx) => `<div class="popup-option ${idx === popupActiveIdx ? "active" : ""}" onclick="pickPopupValue('${escapeHtml(item)}')">${escapeHtml(item)}</div>`).join(""); }
+function renderPopupOptions() { const box = document.getElementById("searchPopupList"), typed = document.getElementById("searchModalInput").value.trim(); if (!popupFiltered.length) { box.innerHTML = typed ? `<div class="popup-option active" onclick="pickPopupValue('${escapeHtml(typed)}')">+ Use New: "${escapeHtml(typed)}"</div>` : `<div style="padding:12px;color:var(--muted);font-size:13px;">List khali hai. 🔄 SYNC dabayein ya upar naya naam type karein.</div>`; return; } box.innerHTML = popupFiltered.map((item, idx) => `<div class="popup-option ${idx === popupActiveIdx ? "active" : ""}" onclick="pickPopupValue('${escapeHtml(item)}')">${escapeHtml(item)}</div>`).join(""); }
 function onPopupSearchKey(e) { if (e.key === "ArrowDown") { e.preventDefault(); if (popupFiltered.length) { popupActiveIdx = (popupActiveIdx + 1) % popupFiltered.length; renderPopupOptions(); } } else if (e.key === "ArrowUp") { e.preventDefault(); if (popupFiltered.length) { popupActiveIdx = (popupActiveIdx - 1 + popupFiltered.length) % popupFiltered.length; renderPopupOptions(); } } else if (e.key === "Enter") { e.preventDefault(); const typed = document.getElementById("searchModalInput").value.trim(), chosen = popupFiltered.length ? popupFiltered[popupActiveIdx] : typed; if (chosen) pickPopupValue(chosen); } }
 function pickPopupValue(val) { if (popupType === "press") { document.getElementById("press_name").value = val; rememberPressName(val); } else if (popupType === "tempo") { document.getElementById("than").value = val; rememberTempoName(val); } else document.getElementById(popupType).value = val; closeModal("searchModal"); if (popupNextField === "press_name") openSearchPopup("press"); else if (popupNextField === "bales") { const el = document.getElementById("bales"); if (el) el.focus(); } }
 
@@ -1010,13 +977,13 @@ function renderRecent() {
   if (isDoMode) {
     box.innerHTML = recentDoList.length ? recentDoList.map((r, idx) => {
       const sp = getDoSplit(r), btnCls = sp.status === "OK" ? "st-toggle-ok" : (sp.status === "PARTIAL" ? "st-toggle-part" : "st-toggle-pend");
-      return `<div class="item"><div><b>DO-${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})<br><small style="color:#64748b;">${escapeHtml(r.v_date)} • Token: <b>${escapeHtml(r.token || "-")}</b> • Total: <b>${sp.total}</b> • OK: <b style="color:#15803d;">${sp.ok}</b> • Pending: <b style="color:#b45309;">${sp.pending}</b></small><br><span class="do-tag">Press: ${escapeHtml(r.press_name || "-")}${r.than ? " • Tempo: " + escapeHtml(r.than) : ""}</span></div><div style="text-align:right;flex-shrink:0;"><button type="button" class="${btnCls}" onclick="openRecentDoStatusModal(${idx})">${escapeHtml(formatDoPhotoStatusLabel(sp))}</button></div></div>`;
-    }).join("") : `<div style="color:#64748b;font-size:13px;">Koi DO entry nahi mili. 🔄 SYNC dabayein.</div>`;
+      return `<div class="item"><div><b>DO-${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})<br><small style="color:var(--muted);">${escapeHtml(r.v_date)} • Token: <b>${escapeHtml(r.token || "-")}</b> • Total: <b>${sp.total}</b> • OK: <b style="color:var(--ok);">${sp.ok}</b> • Pending: <b style="color:var(--pend);">${sp.pending}</b></small><br><span class="do-tag">Press: ${escapeHtml(r.press_name || "-")}${r.than ? " • Tempo: " + escapeHtml(r.than) : ""}</span></div><div style="text-align:right;flex-shrink:0;"><button type="button" class="${btnCls}" onclick="openRecentDoStatusModal(${idx})">${escapeHtml(formatDoPhotoStatusLabel(sp))}</button></div></div>`;
+    }).join("") : `<div style="color:var(--muted);font-size:13px;">Koi DO entry nahi mili. 🔄 SYNC dabayein.</div>`;
   } else {
     box.innerHTML = recentOpenList.length ? recentOpenList.map((r, idx) => {
-      const grp = grpMap[r.party] || "", grpBadge = grp ? `<span class="grp-tag">WA Group: ${escapeHtml(grp)}</span>` : `<span class="grp-tag" style="background:#f8fafc;color:#64748b;border-color:#cbd5e1;">Group: "Group / Slip"</span>`;
-      return `<div class="item"><div><b>#${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})<br><small style="color:#64748b;">${escapeHtml(r.v_date)} • ${escapeHtml(String(r.bales))} Bales${r.quality ? " • " + escapeHtml(r.quality) : ""}</small><br>${grpBadge}</div><div class="item-actions"><button type="button" class="btn-grp-send" onclick="openSlipModal(${idx})">Group / Slip</button><button type="button" class="btn-slip" onclick="manualPhotoOnly(${idx})">WA Slip</button><button type="button" class="btn-wa" onclick="manualTextOnly(${idx})">WA Text</button><button type="button" class="btn-edit" onclick="openEditOpenRecord(${idx})">EDIT</button><button type="button" class="btn-del" onclick="deleteOpenRecord(${idx})">DEL</button></div></div>`;
-    }).join("") : `<div style="color:#64748b;font-size:13px;">Koi Open entry nahi mili. 🔄 SYNC dabayein.</div>`;
+      const grp = grpMap[r.party] || "", grpBadge = grp ? `<span class="grp-tag">WA Group: ${escapeHtml(grp)}</span>` : `<span class="grp-tag" style="background:#f8fafc;color:var(--muted);border-color:var(--line);">Group: "Group / Slip"</span>`;
+      return `<div class="item"><div><b>#${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})<br><small style="color:var(--muted);">${escapeHtml(r.v_date)} • ${escapeHtml(String(r.bales))} Bales${r.quality ? " • " + escapeHtml(r.quality) : ""}</small><br>${grpBadge}</div><div class="item-actions"><button type="button" class="btn-grp-send" onclick="openSlipModal(${idx})">Group / Slip</button><button type="button" class="btn-slip" onclick="manualPhotoOnly(${idx})">WA Slip</button><button type="button" class="btn-wa" onclick="manualTextOnly(${idx})">WA Text</button><button type="button" class="btn-edit" onclick="openEditOpenRecord(${idx})">EDIT</button><button type="button" class="btn-del" onclick="deleteOpenRecord(${idx})">DEL</button></div></div>`;
+    }).join("") : `<div style="color:var(--muted);font-size:13px;">Koi Open entry nahi mili. 🔄 SYNC dabayein.</div>`;
   }
 }
 
@@ -1025,8 +992,8 @@ function drawSlipLogo(ctx, x, y, w, h) {
   if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
     try { const ratio = Math.min(w / imgEl.naturalWidth, h / imgEl.naturalHeight); const dw = imgEl.naturalWidth * ratio, dh = imgEl.naturalHeight * ratio; ctx.drawImage(imgEl, x, y + (h - dh) / 2, dw, dh); return dw; } catch (e) {}
   }
-  ctx.save(); ctx.strokeStyle = "#1f497d"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x + 36, y + 40, 28, 0, Math.PI * 2); ctx.stroke();
-  ctx.fillStyle = "#ffffff"; ctx.fillRect(x + 4, y + 27, 64, 26); ctx.fillStyle = "#c0392b"; ctx.font = "bold 20px Arial"; ctx.textAlign = "center"; ctx.fillText("HT", x + 36, y + 47); ctx.restore(); return 78;
+  ctx.save(); ctx.strokeStyle = "#14365d"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x + 36, y + 40, 28, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(x + 4, y + 27, 64, 26); ctx.fillStyle = "#dc2626"; ctx.font = "bold 20px Arial"; ctx.textAlign = "center"; ctx.fillText("HT", x + 36, y + 47); ctx.restore(); return 78;
 }
 
 function buildSlipCanvas(r) {
@@ -1046,8 +1013,7 @@ function buildSlipCanvas(r) {
     { label: "Than", value: r.than || "", lineStart: 116, valStart: 142 },
     { label: "Total Bale", value: String(r.bales ?? ""), lineStart: 176, valStart: 198 },
   ]) {
-    ctx.fillStyle = "#1f2937"; ctx.font = "bold 25px Arial"; ctx.fillText(row.label, 36, y);
-    ctx.strokeStyle = "#1f2937"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(row.lineStart, y + 12); ctx.lineTo(W - 34, y + 12); ctx.stroke();
+    ctx.fillStyle = "#1f2937"; ctx.font = "bold 25px Arial"; ctx.fillText(row.label, 36, y); ctx.strokeStyle = "#1f2937"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(row.lineStart, y + 12); ctx.lineTo(W - 34, y + 12); ctx.stroke();
     ctx.fillStyle = "#1d4ed8"; ctx.font = "bold 26px Arial"; ctx.fillText(String(row.value), row.valStart, y); y += 84;
   }
   ctx.fillStyle = "#374151"; ctx.font = "bold 23px Arial"; ctx.textAlign = "right"; ctx.fillText("Signature", W - 78, H - 62); ctx.textAlign = "left"; return canvas;
@@ -1070,7 +1036,7 @@ async function submitEntry() {
   const totalBalesVal = parseInt(document.getElementById("bales").value, 10) || 0, tempoVal = isDo ? document.getElementById("than").value.trim() : "";
   const payload = { sync_id: "MOB-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6), entry_type: entryMode, v_date: document.getElementById("v_date").value.trim() || todayStr(), party: document.getElementById("party").value.trim(), p_no: pnoVal, token: document.getElementById("token").value.trim(), quality: document.getElementById("quality").value.trim(), bales: totalBalesVal, bale_no: document.getElementById("bale_no").value.trim(), than: document.getElementById("than").value.trim(), press_name: isDo ? document.getElementById("press_name").value.trim() : "", ok_bales: isDo ? 0 : totalBalesVal, pending_bales: isDo ? totalBalesVal : 0, report_status: isDo ? "PENDING" : "OK" };
   if (!payload.party || !payload.bales || !payload.bale_no) { setStatus("Party, Total Bales aur Bale No zaroori hai!", "#ffcccc"); return; }
-  if (!apiUrl) { rememberMaster(payload.party, payload.token, payload.quality, payload.press_name, tempoVal); prependStoredRecord(payload); enqueuePendingPayload(payload); setStatus(`Saved locally! ${docLabel} ${payload.p_no}`, "#fef9c3"); clearForm(); return; }
+  if (!apiUrl) { rememberMaster(payload.party, payload.token, payload.quality, payload.press_name, tempoVal); prependStoredRecord(payload); enqueuePendingPayload(payload); setStatus(`Saved locally! ${docLabel} ${payload.p_no}`, "#fef08a"); clearForm(); return; }
 
   const btn = document.getElementById("saveBtn"); btn.disabled = true; btn.textContent = "CHECKING & SYNCING...";
   try {
