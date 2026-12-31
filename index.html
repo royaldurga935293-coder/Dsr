@@ -296,7 +296,6 @@
     <button type="button" class="btn-url" onclick="saveApiUrl()">Save URL</button>
   </div>
 
-  <!-- TAB 1: ENTRY VIEW -->
   <div id="entryView">
     <div class="card">
       <div class="mode-switch">
@@ -393,7 +392,6 @@
     </div>
   </div>
 
-  <!-- TAB 2: DASHBOARD VIEW -->
   <div id="dashView" style="display:none;">
     <div class="section-banner">
       <h2>HANUMAN TRANSPORT — DASHBOARD</h2>
@@ -451,7 +449,6 @@
     </div>
   </div>
 
-  <!-- TAB 3: DO REPORT VIEW -->
   <div id="doReportView" style="display:none;">
     <div class="section-banner">
       <h2>HANUMAN TRANSPORT — DO REPORT</h2>
@@ -515,7 +512,6 @@
   </div>
 </div>
 
-<!-- EDIT RECORD MODAL -->
 <div class="modal-backdrop" id="editRecordModal" onclick="backdropClose(event, 'editRecordModal')">
   <div class="modal-card">
     <div class="modal-head"><h3 id="editModalTitle">Edit Entry</h3><button type="button" class="close-x" onclick="closeModal('editRecordModal')">✕</button></div>
@@ -534,7 +530,6 @@
   </div>
 </div>
 
-<!-- DO STATUS MODAL -->
 <div class="modal-backdrop" id="doStatusModal" onclick="backdropClose(event, 'doStatusModal')">
   <div class="modal-card">
     <div class="modal-head"><h3 id="doStatusModalTitle">DO Report Status</h3><button type="button" class="close-x" onclick="closeModal('doStatusModal')">✕</button></div>
@@ -552,7 +547,6 @@
   </div>
 </div>
 
-<!-- SEARCH POPUP MODAL -->
 <div class="modal-backdrop" id="searchModal" onclick="backdropClose(event, 'searchModal')">
   <div class="modal-card">
     <div class="modal-head"><h3 id="searchModalTitle">Search</h3><button type="button" class="close-x" onclick="closeModal('searchModal')">✕</button></div>
@@ -561,7 +555,6 @@
   </div>
 </div>
 
-<!-- CALENDAR MODAL -->
 <div class="modal-backdrop" id="calendarModal" onclick="backdropClose(event, 'calendarModal')">
   <div class="modal-card">
     <div class="modal-head"><h3>Select Date</h3><button type="button" class="close-x" onclick="closeModal('calendarModal')">✕</button></div>
@@ -571,7 +564,6 @@
   </div>
 </div>
 
-<!-- SLIP MODAL -->
 <div class="modal-backdrop" id="slipModal" onclick="backdropClose(event, 'slipModal')">
   <div class="modal-card">
     <div class="modal-head"><h3 id="slipModalTitle">Open Pavati Slip & Group</h3><button type="button" class="close-x" onclick="closeModal('slipModal')">✕</button></div>
@@ -587,7 +579,6 @@
   </div>
 </div>
 
-<!-- REPORT PHOTO MODAL -->
 <div class="modal-backdrop" id="reportPhotoModal" onclick="backdropClose(event, 'reportPhotoModal')">
   <div class="modal-card">
     <div class="modal-head"><h3 id="reportPhotoTitle">Register Ledger Report Photo</h3><button type="button" class="close-x" onclick="closeModal('reportPhotoModal')">✕</button></div>
@@ -600,8 +591,13 @@
 </div>
 
 <script>
-const STORAGE_URL_KEY = "ht_sync_url", STORAGE_MASTER_KEY = "ht_master_cache", STORAGE_DATA_KEY = "ht_cloud_records";
-const STORAGE_PARTY_GRP_KEY = "ht_party_wa_groups", STORAGE_PRESS_KEY = "ht_press_master", STORAGE_TEMPO_KEY = "ht_tempo_master", STORAGE_PENDING_KEY = "ht_pending_queue";
+const STORAGE_URL_KEY = "ht_sync_url";
+const STORAGE_MASTER_KEY = "ht_master_cache";
+const STORAGE_DATA_KEY = "ht_cloud_records";
+const STORAGE_PARTY_GRP_KEY = "ht_party_wa_groups";
+const STORAGE_PRESS_KEY = "ht_press_master";
+const STORAGE_TEMPO_KEY = "ht_tempo_master";
+const STORAGE_PENDING_KEY = "ht_pending_queue";
 const ACTION_PASSWORD = "1234";
 
 let entryMode = "PAVATI", calendarTarget = "entry", popupType = "", popupNextField = "", popupFiltered = [], popupActiveIdx = 0;
@@ -621,18 +617,39 @@ function verifyActionPassword(label) {
 }
 
 function isDoRecord(r) { return Boolean(r) && String(r.entry_type || "PAVATI").toUpperCase() === "DO"; }
+
 function getDoSplit(r) {
   const total = Math.max(0, parseInt(r && r.bales, 10) || 0);
-  const rawOk = r && r.ok_bales !== undefined && r.ok_bales !== null && r.ok_bales !== "" ? parseInt(r.ok_bales, 10) : (String(r && r.report_status || "").toUpperCase() === "OK" ? total : 0);
-  const ok = Math.max(0, Math.min(total, isNaN(rawOk) ? 0 : rawOk)), pending = Math.max(0, total - ok);
-  return { total, ok, pending, status: total > 0 && ok >= total ? "OK" : (ok > 0 ? "PARTIAL" : "PENDING") };
+  const rawOk = r && r.ok_bales !== undefined && r.ok_bales !== null && r.ok_bales !== ""
+    ? parseInt(r.ok_bales, 10)
+    : (String(r && r.report_status || "").toUpperCase() === "OK" ? total : 0);
+  const ok = Math.max(0, Math.min(total, isNaN(rawOk) ? 0 : rawOk));
+  const pending = Math.max(0, total - ok);
+  let status = "PENDING";
+  if (total > 0 && ok >= total) status = "OK";
+  else if (ok > 0 && pending > 0) status = "PARTIAL";
+  return { total, ok, pending, status };
 }
-function formatDoPhotoStatusLabel(sp) { return (!sp || sp.total <= 0) ? "PENDING" : (sp.ok >= sp.total ? "OK" : (sp.ok <= 0 ? "PENDING" : `${sp.ok} OK / ${sp.pending} P`)); }
-function shouldHideOkDoNextDay(r, showOldOk) { if (showOldOk) return false; const sp = getDoSplit(r); return !(sp.pending > 0 || sp.total <= 0) && String(r.v_date || "").trim() !== todayStr(); }
+
+function formatDoPhotoStatusLabel(sp) {
+  if (!sp || sp.total <= 0) return "PENDING";
+  if (sp.ok >= sp.total) return "OK";
+  if (sp.ok <= 0) return "PENDING";
+  return `${sp.ok} OK / ${sp.pending} P`;
+}
+
+function shouldHideOkDoNextDay(r, showOldOk) {
+  if (showOldOk) return false;
+  const sp = getDoSplit(r);
+  if (sp.pending > 0 || sp.total <= 0) return false;
+  return String(r.v_date || "").trim() !== todayStr();
+}
 
 function setEntryMode(mode) {
   entryMode = mode === "DO" ? "DO" : "PAVATI";
-  const isDo = entryMode === "DO", thanInp = document.getElementById("than"), tempoBtn = document.getElementById("tempoPopBtn");
+  const isDo = entryMode === "DO";
+  const thanInp = document.getElementById("than");
+  const tempoBtn = document.getElementById("tempoPopBtn");
   document.getElementById("modePavatiBtn").classList.toggle("active", !isDo);
   document.getElementById("modeDoBtn").classList.toggle("active", isDo);
   document.getElementById("formHeading").textContent = isDo ? "D.O. ENTRY" : "OPEN BALE PAVATI ENTRY";
@@ -641,12 +658,15 @@ function setEntryMode(mode) {
   if (isDo) {
     thanInp.readOnly = true; thanInp.setAttribute("inputmode", "none"); thanInp.setAttribute("tabindex", "-1");
     thanInp.onfocus = function () { this.blur(); }; thanInp.classList.add("picker-input"); thanInp.placeholder = "Tap for Tempo List";
-    thanInp.onpointerdown = function (e) { e.preventDefault(); openSearchPopup("tempo"); }; thanInp.onclick = function (e) { e.preventDefault(); openSearchPopup("tempo"); };
-    thanInp.onkeydown = function (e) { e.preventDefault(); }; tempoBtn.style.display = "inline-block";
+    thanInp.onpointerdown = function (e) { e.preventDefault(); openSearchPopup("tempo"); };
+    thanInp.onclick = function (e) { e.preventDefault(); openSearchPopup("tempo"); };
+    thanInp.onkeydown = function (e) { e.preventDefault(); };
+    tempoBtn.style.display = "inline-block";
   } else {
     thanInp.readOnly = false; thanInp.removeAttribute("inputmode"); thanInp.removeAttribute("tabindex");
     thanInp.onfocus = null; thanInp.classList.remove("picker-input"); thanInp.placeholder = "e.g. 80";
-    thanInp.onpointerdown = null; thanInp.onclick = null; thanInp.onkeydown = function (e) { handleThanEnter(e); }; tempoBtn.style.display = "none";
+    thanInp.onpointerdown = null; thanInp.onclick = null; thanInp.onkeydown = function (e) { handleThanEnter(e); };
+    tempoBtn.style.display = "none";
   }
   document.getElementById("doExtraFields").style.display = isDo ? "block" : "none";
   document.getElementById("saveBtn").textContent = isDo ? "SAVE D.O. & SYNC" : "SAVE PAVATI & SYNC";
@@ -654,7 +674,14 @@ function setEntryMode(mode) {
   applyNextSerialPno(); renderRecent();
 }
 
-function handleThanOrTempoNext(e) { if (e.key === "Enter") { e.preventDefault(); if (entryMode === "DO") openSearchPopup("tempo"); else { const el = document.getElementById("than"); if (el) el.focus(); } } }
+function handleThanOrTempoNext(e) {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    if (entryMode === "DO") openSearchPopup("tempo");
+    else { const el = document.getElementById("than"); if (el) el.focus(); }
+  }
+}
+
 function switchTab(tab) {
   document.getElementById("entryView").style.display = tab === "entry" ? "block" : "none";
   document.getElementById("dashView").style.display = tab === "dash" ? "block" : "none";
@@ -662,12 +689,19 @@ function switchTab(tab) {
   document.getElementById("tabEntryBtn").classList.toggle("active", tab === "entry");
   document.getElementById("tabDashBtn").classList.toggle("active", tab === "dash");
   document.getElementById("tabDoBtn").classList.toggle("active", tab === "doreport");
-  if (tab === "dash") { populateDashDropdowns(); renderDashboard(); } else if (tab === "doreport") { populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab(); }
+  if (tab === "dash") { populateDashDropdowns(); renderDashboard(); }
+  else if (tab === "doreport") { populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab(); }
 }
 
 window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstallPrompt = e; document.getElementById("hdrInstallBtn").style.display = "inline-block"; document.getElementById("installBanner").style.display = "flex"; });
 window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; document.getElementById("hdrInstallBtn").style.display = "none"; document.getElementById("installBanner").style.display = "none"; setStatus("App Home Screen par install ho gaya!", "#d4edda"); });
-async function triggerInstallApp() { if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); const c = await deferredInstallPrompt.userChoice; if (c && c.outcome === "accepted") { deferredInstallPrompt = null; document.getElementById("hdrInstallBtn").style.display = "none"; document.getElementById("installBanner").style.display = "none"; } } else alert("Chrome me 3 dots (⋮) se 'Add to Home screen' chunein."); }
+async function triggerInstallApp() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    const c = await deferredInstallPrompt.userChoice;
+    if (c && c.outcome === "accepted") { deferredInstallPrompt = null; document.getElementById("hdrInstallBtn").style.display = "none"; document.getElementById("installBanner").style.display = "none"; }
+  } else alert("Chrome me 3 dots (⋮) se 'Add to Home screen' chunein.");
+}
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
 function todayStr() { const d = new Date(); return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`; }
