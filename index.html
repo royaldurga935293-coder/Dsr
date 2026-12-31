@@ -602,12 +602,23 @@
 <script>
 const STORAGE_URL_KEY = "ht_sync_url", STORAGE_MASTER_KEY = "ht_master_cache", STORAGE_DATA_KEY = "ht_cloud_records";
 const STORAGE_PARTY_GRP_KEY = "ht_party_wa_groups", STORAGE_PRESS_KEY = "ht_press_master", STORAGE_TEMPO_KEY = "ht_tempo_master", STORAGE_PENDING_KEY = "ht_pending_queue";
+const ACTION_PASSWORD = "1234";
 
 let entryMode = "PAVATI", calendarTarget = "entry", popupType = "", popupNextField = "", popupFiltered = [], popupActiveIdx = 0;
 let calYear = new Date().getFullYear(), calMonth = new Date().getMonth();
 let activeSlipItem = null, activeSlipDataUrl = "", activeSlipBlob = null, activeDoEditItem = null, activeEditRecord = null;
 let activeReportDataUrl = "", activeReportBlob = null, activeReportLabel = "Report";
 let recentOpenList = [], recentDoList = [], visibleDoRecords = [], dashFilteredRows = [], deferredInstallPrompt = null;
+
+function verifyActionPassword(label) {
+  const entered = prompt(`${label} ke liye Password daalein:`);
+  if (entered === null) return false;
+  if (String(entered).trim() !== ACTION_PASSWORD) {
+    alert("Galat Password! Action cancel kar diya gaya.");
+    return false;
+  }
+  return true;
+}
 
 function isDoRecord(r) { return Boolean(r) && String(r.entry_type || "PAVATI").toUpperCase() === "DO"; }
 function getDoSplit(r) {
@@ -752,7 +763,8 @@ async function pullFromCloud(silent = true) {
 }
 
 function openEditModalByRecord(rec) {
-  if (!rec) return; activeEditRecord = rec; const isDo = isDoRecord(rec);
+  if (!rec || !verifyActionPassword("Edit")) return;
+  activeEditRecord = rec; const isDo = isDoRecord(rec);
   document.getElementById("editModalTitle").textContent = isDo ? `Edit DO-${rec.p_no || "-"}` : `Edit Pavati #${rec.p_no || "-"}`;
   document.getElementById("ed_date").value = rec.v_date || todayStr(); document.getElementById("ed_party").value = rec.party || "";
   document.getElementById("ed_pno").value = rec.p_no || ""; document.getElementById("ed_token").value = rec.token || "";
@@ -764,8 +776,9 @@ function openEditModalByRecord(rec) {
 function openEditOpenRecord(idx) { openEditModalByRecord(recentOpenList[idx]); }
 function openEditDoRecord(idx) { openEditModalByRecord(visibleDoRecords[idx]); }
 
-async function saveEditedRecord() {
-  if (!activeEditRecord) return; const isDo = isDoRecord(activeEditRecord), balesVal = Math.max(0, parseInt(document.getElementById("ed_bales").value, 10) || 0);
+function saveEditedRecord() {
+  if (!activeEditRecord) return;
+  const isDo = isDoRecord(activeEditRecord), balesVal = Math.max(0, parseInt(document.getElementById("ed_bales").value, 10) || 0);
   const updated = Object.assign({}, activeEditRecord, {
     v_date: document.getElementById("ed_date").value.trim() || todayStr(), party: document.getElementById("ed_party").value.trim(),
     p_no: document.getElementById("ed_pno").value.trim(), token: document.getElementById("ed_token").value.trim(),
@@ -777,18 +790,23 @@ async function saveEditedRecord() {
   rememberMaster(updated.party, updated.token, updated.quality, updated.press_name, isDo ? updated.than : "");
   closeModal("editRecordModal"); renderRecent(); populateDashDropdowns(); renderDashboard(); populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab();
   const apiUrl = (localStorage.getItem(STORAGE_URL_KEY) || "").trim();
-  if (apiUrl && updated.sync_id) { try { await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ action: "update_record" }, updated)) }); } catch (e) {} }
+  if (apiUrl && updated.sync_id) {
+    fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ action: "update_record" }, updated)) }).catch(() => {});
+  }
   setStatus(`Updated ${isDo ? "DO-" : "#"}${updated.p_no}`, "#d4edda");
 }
 
-async function deleteRecordByTarget(rec) {
-  if (!rec) return; const tag = isDoRecord(rec) ? `DO-${rec.p_no || "-"}` : `Pavati #${rec.p_no || "-"}`;
+function deleteRecordByTarget(rec) {
+  if (!rec || !verifyActionPassword("Delete")) return;
+  const tag = isDoRecord(rec) ? `DO-${rec.p_no || "-"}` : `Pavati #${rec.p_no || "-"}`;
   if (!confirm(`${tag} (${rec.party || ""}) delete karein?`)) return;
   const remaining = getStoredRecords().filter(r => !isSameRecord(r, rec)); saveStoredRecords(remaining);
   savePendingQueue(getPendingQueue().filter(q => !isSameRecord(q, rec))); applyNextSerialPno(remaining);
   renderRecent(); populateDashDropdowns(); renderDashboard(); populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab();
   const apiUrl = (localStorage.getItem(STORAGE_URL_KEY) || "").trim();
-  if (apiUrl && rec.sync_id) { try { await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "delete_record", sync_id: rec.sync_id }) }); } catch (e) {} }
+  if (apiUrl && rec.sync_id) {
+    fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "delete_record", sync_id: rec.sync_id }) }).catch(() => {});
+  }
   setStatus(`${tag} delete ho gaya.`, "#d4edda");
 }
 function deleteOpenRecord(idx) { deleteRecordByTarget(recentOpenList[idx]); }
@@ -806,13 +824,15 @@ function openRecentDoStatusModal(idx) { openDoStatusModalByRecord(recentDoList[i
 function previewDoSplit() { if (!activeDoEditItem) return; const total = Math.max(0, parseInt(activeDoEditItem.bales, 10) || 0); let ok = parseInt(document.getElementById("doOkBalesInput").value, 10); if (isNaN(ok) || ok < 0) ok = 0; if (ok > total) { ok = total; document.getElementById("doOkBalesInput").value = String(total); } const pending = total - ok, st = total > 0 && ok >= total ? "OK" : (ok > 0 ? "PARTIAL" : "PENDING"); document.getElementById("doSplitPreview").textContent = `Status: ${st}  →  OK Bales: ${ok}  |  Pending Bales: ${pending}`; }
 function setAllDoOk() { if (activeDoEditItem) { document.getElementById("doOkBalesInput").value = String(parseInt(activeDoEditItem.bales, 10) || 0); previewDoSplit(); } }
 function setAllDoPending() { if (activeDoEditItem) { document.getElementById("doOkBalesInput").value = "0"; previewDoSplit(); } }
-async function saveDoSplitStatus() {
+function saveDoSplitStatus() {
   if (!activeDoEditItem) return; const total = Math.max(0, parseInt(activeDoEditItem.bales, 10) || 0); let ok = parseInt(document.getElementById("doOkBalesInput").value, 10); if (isNaN(ok) || ok < 0) ok = 0; if (ok > total) ok = total;
   const pending = total - ok, nextSt = total > 0 && ok >= total ? "OK" : (ok > 0 ? "PARTIAL" : "PENDING"), all = getStoredRecords();
   for (const r of all) { if (isSameRecord(r, activeDoEditItem)) { r.ok_bales = ok; r.pending_bales = pending; r.report_status = nextSt; } }
   saveStoredRecords(all); closeModal("doStatusModal"); renderRecent(); renderDashboard(); populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab();
   const apiUrl = (localStorage.getItem(STORAGE_URL_KEY) || "").trim();
-  if (apiUrl && activeDoEditItem.sync_id) { try { await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "update_status", sync_id: activeDoEditItem.sync_id, ok_bales: ok, pending_bales: pending, report_status: nextSt }) }); } catch (e) {} }
+  if (apiUrl && activeDoEditItem.sync_id) {
+    fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "update_status", sync_id: activeDoEditItem.sync_id, ok_bales: ok, pending_bales: pending, report_status: nextSt }) }).catch(() => {});
+  }
 }
 
 function getAllDoRows() { return getStoredRecords().filter(r => isDoRecord(r)); }
@@ -1029,33 +1049,45 @@ async function shareSlipPhotoOnly() { if (!activeSlipItem) return; savePartyGrou
 function escapeHtml(str) { return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
 function clearForm() { ["party", "token", "quality", "bales", "start_no", "bale_no", "than", "press_name"].forEach(id => { document.getElementById(id).value = ""; }); applyNextSerialPno(); }
 
-async function submitEntry() {
+function submitEntry() {
   const apiUrl = (localStorage.getItem(STORAGE_URL_KEY) || "").trim(), isDo = entryMode === "DO", docLabel = isDo ? "DO NO." : "Pavati No.", pnoVal = document.getElementById("p_no").value.trim();
   if (!pnoVal) { setStatus(`${docLabel} khali nahi reh sakta!`, "#ffcccc"); document.getElementById("p_no").focus(); return; }
   if (isDuplicatePno(pnoVal)) { setStatus(`Duplicate ${docLabel} (${pnoVal})!`, "#ffcccc"); alert(`Duplicate ${docLabel}!\n${docLabel} "${pnoVal}" pehle se darj hai.`); return; }
   const totalBalesVal = parseInt(document.getElementById("bales").value, 10) || 0, tempoVal = isDo ? document.getElementById("than").value.trim() : "";
-  const payload = { sync_id: "MOB-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6), entry_type: entryMode, v_date: document.getElementById("v_date").value.trim() || todayStr(), party: document.getElementById("party").value.trim(), p_no: pnoVal, token: document.getElementById("token").value.trim(), quality: document.getElementById("quality").value.trim(), bales: totalBalesVal, bale_no: document.getElementById("bale_no").value.trim(), than: document.getElementById("than").value.trim(), press_name: isDo ? document.getElementById("press_name").value.trim() : "", ok_bales: isDo ? 0 : totalBalesVal, pending_bales: isDo ? totalBalesVal : 0, report_status: isDo ? "PENDING" : "OK" };
+  const payload = {
+    sync_id: "MOB-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6), entry_type: entryMode,
+    v_date: document.getElementById("v_date").value.trim() || todayStr(), party: document.getElementById("party").value.trim(),
+    p_no: pnoVal, token: document.getElementById("token").value.trim(), quality: document.getElementById("quality").value.trim(),
+    bales: totalBalesVal, bale_no: document.getElementById("bale_no").value.trim(), than: document.getElementById("than").value.trim(),
+    press_name: isDo ? document.getElementById("press_name").value.trim() : "", ok_bales: isDo ? 0 : totalBalesVal,
+    pending_bales: isDo ? totalBalesVal : 0, report_status: isDo ? "PENDING" : "OK"
+  };
   if (!payload.party || !payload.bales || !payload.bale_no) { setStatus("Party, Total Bales aur Bale No zaroori hai!", "#ffcccc"); return; }
-  if (!apiUrl) { rememberMaster(payload.party, payload.token, payload.quality, payload.press_name, tempoVal); prependStoredRecord(payload); enqueuePendingPayload(payload); setStatus(`Saved locally! ${docLabel} ${payload.p_no}`, "#fef08a"); clearForm(); return; }
 
-  const btn = document.getElementById("saveBtn"); btn.disabled = true; btn.textContent = "CHECKING & SYNCING...";
-  try {
-    await flushPendingQueue(apiUrl);
-    const checkRes = await fetch(`${apiUrl}${apiUrl.includes("?") ? "&" : "?"}t=${Date.now()}`, { method: "GET", cache: "no-store" });
-    const checkData = await checkRes.json();
-    if (checkData && checkData.status === "ok" && Array.isArray(checkData.records)) {
-      const merged = mergeCloudWithLocal(checkData.records); saveStoredRecords(merged);
-      if (isDuplicatePno(pnoVal, merged)) { applyNextSerialPno(merged); renderRecent(); alert(`Duplicate ${docLabel}! Cloud me "${pnoVal}" pehle se save hai.`); return; }
-    }
-    const res = await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
-    const json = await res.json();
-    rememberMaster(payload.party, payload.token, payload.quality, payload.press_name, tempoVal); prependStoredRecord(payload);
-    if (json.status === "ok") { setStatus(`Saved! ${docLabel} ${payload.p_no} sync ho gaya.`, "#d4edda"); await pullFromCloud(true); }
-    else { enqueuePendingPayload(payload); setStatus("Saved locally (Cloud retry queued)", "#fde68a"); }
-    clearForm();
-  } catch (err) {
-    rememberMaster(payload.party, payload.token, payload.quality, payload.press_name, tempoVal); prependStoredRecord(payload); enqueuePendingPayload(payload); setStatus("Saved offline! Net aane par sync hoga.", "#fde68a"); clearForm();
-  } finally { btn.disabled = false; btn.textContent = isDo ? "SAVE D.O. & SYNC" : "SAVE PAVATI & SYNC"; }
+  rememberMaster(payload.party, payload.token, payload.quality, payload.press_name, tempoVal);
+  prependStoredRecord(payload);
+  enqueuePendingPayload(payload);
+  clearForm();
+  setStatus(`Saved! ${docLabel} ${payload.p_no} (Background sync...)`, "#d4edda");
+
+  if (!apiUrl) return;
+  fetch(apiUrl, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  })
+    .then(r => r.json())
+    .then(json => {
+      if (json && json.status === "ok") {
+        savePendingQueue(getPendingQueue().filter(q => q.sync_id !== payload.sync_id));
+        setStatus(`Saved & Synced! ${docLabel} ${payload.p_no}`, "#d4edda");
+      } else {
+        setStatus(`Saved offline queue (${docLabel} ${payload.p_no})`, "#fde68a");
+      }
+    })
+    .catch(() => {
+      setStatus(`Saved offline queue (${docLabel} ${payload.p_no})`, "#fde68a");
+    });
 }
 
 document.getElementById("v_date").value = todayStr();
