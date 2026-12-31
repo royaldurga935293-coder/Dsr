@@ -154,6 +154,8 @@
 </style>
 </head>
 <body>
+<img id="slipLogoSource" src="./logo.png" alt="" style="display:none;" onload="this.dataset.ok='1'" onerror="if(!this.dataset.tryJpg){this.dataset.tryJpg='1';this.src='./logo.jpg';}">
+
 <div class="header">
   <div>
     <h1>HANUMAN TRANSPORT</h1>
@@ -612,20 +614,16 @@ let visibleDoRecords = [];
 let dashFilteredRows = [];
 let deferredInstallPrompt = null;
 
-function isDoRecord(r) {
-  return Boolean(r) && String(r.entry_type || "PAVATI").toUpperCase() === "DO";
-}
+function isDoRecord(r) { return Boolean(r) && String(r.entry_type || "PAVATI").toUpperCase() === "DO"; }
 
 function getDoSplit(r) {
   const total = Math.max(0, parseInt(r && r.bales, 10) || 0);
   const rawOk = r && r.ok_bales !== undefined && r.ok_bales !== null && r.ok_bales !== ""
-    ? parseInt(r.ok_bales, 10)
-    : (String(r && r.report_status || "").toUpperCase() === "OK" ? total : 0);
+    ? parseInt(r.ok_bales, 10) : (String(r && r.report_status || "").toUpperCase() === "OK" ? total : 0);
   const ok = Math.max(0, Math.min(total, isNaN(rawOk) ? 0 : rawOk));
   const pending = Math.max(0, total - ok);
   let status = "PENDING";
-  if (total > 0 && ok >= total) status = "OK";
-  else if (ok > 0 && pending > 0) status = "PARTIAL";
+  if (total > 0 && ok >= total) status = "OK"; else if (ok > 0 && pending > 0) status = "PARTIAL";
   return { total, ok, pending, status };
 }
 
@@ -645,16 +643,12 @@ function shouldHideOkDoNextDay(r, showOldOk) {
 
 function setEntryMode(mode) {
   entryMode = mode === "DO" ? "DO" : "PAVATI";
-  const isDo = entryMode === "DO";
-  const thanInp = document.getElementById("than");
-  const tempoBtn = document.getElementById("tempoPopBtn");
-
+  const isDo = entryMode === "DO", thanInp = document.getElementById("than"), tempoBtn = document.getElementById("tempoPopBtn");
   document.getElementById("modePavatiBtn").classList.toggle("active", !isDo);
   document.getElementById("modeDoBtn").classList.toggle("active", isDo);
   document.getElementById("formHeading").textContent = isDo ? "D.O. ENTRY" : "OPEN BALE PAVATI ENTRY";
   document.getElementById("docNoLabel").textContent = isDo ? "DO NO. (Unique Serial)" : "Pavati No. (Unique Serial)";
   document.getElementById("thanOrTempoLabel").textContent = isDo ? "Tempo No. (Tap for List)" : "Than";
-
   if (isDo) {
     thanInp.readOnly = true; thanInp.setAttribute("inputmode", "none"); thanInp.setAttribute("tabindex", "-1");
     thanInp.onfocus = function () { this.blur(); }; thanInp.classList.add("picker-input"); thanInp.placeholder = "Tap for Tempo List";
@@ -664,19 +658,15 @@ function setEntryMode(mode) {
   } else {
     thanInp.readOnly = false; thanInp.removeAttribute("inputmode"); thanInp.removeAttribute("tabindex");
     thanInp.onfocus = null; thanInp.classList.remove("picker-input"); thanInp.placeholder = "e.g. 80";
-    thanInp.onpointerdown = null; thanInp.onclick = null;
-    thanInp.onkeydown = function (e) { handleThanEnter(e); }; tempoBtn.style.display = "none";
+    thanInp.onpointerdown = null; thanInp.onclick = null; thanInp.onkeydown = function (e) { handleThanEnter(e); }; tempoBtn.style.display = "none";
   }
-
   document.getElementById("doExtraFields").style.display = isDo ? "block" : "none";
   document.getElementById("saveBtn").textContent = isDo ? "SAVE D.O. & SYNC" : "SAVE PAVATI & SYNC";
   document.getElementById("recentHeading").textContent = isDo ? "Recent DO Entries" : "Recent Open Entries";
   applyNextSerialPno(); renderRecent();
 }
 
-function handleThanOrTempoNext(e) {
-  if (e.key === "Enter") { e.preventDefault(); if (entryMode === "DO") openSearchPopup("tempo"); else { const el = document.getElementById("than"); if (el) el.focus(); } }
-}
+function handleThanOrTempoNext(e) { if (e.key === "Enter") { e.preventDefault(); if (entryMode === "DO") openSearchPopup("tempo"); else { const el = document.getElementById("than"); if (el) el.focus(); } } }
 
 function switchTab(tab) {
   document.getElementById("entryView").style.display = tab === "entry" ? "block" : "none";
@@ -691,12 +681,7 @@ function switchTab(tab) {
 
 window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstallPrompt = e; document.getElementById("hdrInstallBtn").style.display = "inline-block"; document.getElementById("installBanner").style.display = "flex"; });
 window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; document.getElementById("hdrInstallBtn").style.display = "none"; document.getElementById("installBanner").style.display = "none"; setStatus("App Home Screen par install ho gaya!", "#d4edda"); });
-
-async function triggerInstallApp() {
-  if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); const c = await deferredInstallPrompt.userChoice; if (c && c.outcome === "accepted") { deferredInstallPrompt = null; document.getElementById("hdrInstallBtn").style.display = "none"; document.getElementById("installBanner").style.display = "none"; } }
-  else alert("Chrome me upar 3 dots (⋮) dabayein aur 'Add to Home screen' chunein.");
-}
-
+async function triggerInstallApp() { if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); const c = await deferredInstallPrompt.userChoice; if (c && c.outcome === "accepted") { deferredInstallPrompt = null; document.getElementById("hdrInstallBtn").style.display = "none"; document.getElementById("installBanner").style.display = "none"; } } else alert("Chrome me upar 3 dots (⋮) dabayein aur 'Add to Home screen' chunein."); }
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
 function todayStr() { const d = new Date(); return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`; }
@@ -705,11 +690,7 @@ function daysPendingCount(dmy) { const dt = parseDmyDate(dmy); if (!dt) return 0
 function toggleSettings() { const b = document.getElementById("settingsBox"); b.style.display = b.style.display === "block" ? "none" : "block"; }
 function saveApiUrl() { localStorage.setItem(STORAGE_URL_KEY, document.getElementById("apiUrlInput").value.trim()); document.getElementById("settingsBox").style.display = "none"; setStatus("URL saved! Syncing...", "#d4edda"); pullFromCloud(false); }
 function setStatus(msg, color = "#fef9c3") { const el = document.getElementById("statusMsg"); el.style.color = color; el.textContent = msg; }
-
-function calcBales() {
-  const qty = parseInt(document.getElementById("bales").value, 10), startRaw = document.getElementById("start_no").value.trim(), start = parseInt(startRaw, 10), out = document.getElementById("bale_no");
-  if (!isNaN(qty) && qty > 0 && startRaw !== "" && !isNaN(start)) out.value = qty === 1 ? `${start}` : `${start} to ${start + qty - 1}`;
-}
+function calcBales() { const qty = parseInt(document.getElementById("bales").value, 10), startRaw = document.getElementById("start_no").value.trim(), start = parseInt(startRaw, 10), out = document.getElementById("bale_no"); if (!isNaN(qty) && qty > 0 && startRaw !== "" && !isNaN(start)) out.value = qty === 1 ? `${start}` : `${start} to ${start + qty - 1}`; }
 function handleEnter(e, nextId) { if (e.key === "Enter") { e.preventDefault(); const el = document.getElementById(nextId); if (el) el.focus(); } }
 function handleThanEnter(e) { if (e.key === "Enter") { e.preventDefault(); submitEntry(); } }
 function closeModal(id) { document.getElementById(id).style.display = "none"; }
@@ -717,7 +698,6 @@ function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
 
 function getPartyGroupMap() { try { const o = JSON.parse(localStorage.getItem(STORAGE_PARTY_GRP_KEY) || "{}"); return (o && typeof o === "object") ? o : {}; } catch (e) { return {}; } }
 function savePartyGroupName(partyName, groupName) { const p = String(partyName || "").trim(), g = String(groupName || "").trim(); if (!p) return; const m = getPartyGroupMap(); if (g) m[p] = g; else delete m[p]; localStorage.setItem(STORAGE_PARTY_GRP_KEY, JSON.stringify(m)); }
-
 function cleanStrList(arr) { if (!Array.isArray(arr)) return []; const out = []; for (const x of arr) { if (x == null) continue; const s = String(x).trim(); if (s && !out.includes(s)) out.push(s); } return out; }
 function getPressList() { try { return cleanStrList(JSON.parse(localStorage.getItem(STORAGE_PRESS_KEY) || "[]")); } catch (e) { return []; } }
 function rememberPressName(p) { const s = String(p || "").trim(); if (!s) return; const l = getPressList(); if (!l.includes(s)) { l.push(s); localStorage.setItem(STORAGE_PRESS_KEY, JSON.stringify(l)); } }
@@ -763,48 +743,21 @@ async function flushPendingQueue(apiUrl) {
   savePendingQueue(rem);
 }
 
-function recordKey(r) {
-  if (!r) return ""; if (r.sync_id) return String(r.sync_id).trim();
-  return `${String(r.entry_type || "PAVATI").toUpperCase()}|${String(r.p_no || "").trim()}|${String(r.v_date || "").trim()}|${String(r.party || "").trim()}|${String(r.bale_no || "").trim()}`;
-}
-
-function isSameRecord(a, b) {
-  if (!a || !b) return false;
-  if (a.sync_id && b.sync_id) return String(a.sync_id).trim() === String(b.sync_id).trim();
-  return String(a.entry_type || "PAVATI").toUpperCase() === String(b.entry_type || "PAVATI").toUpperCase() &&
-    String(a.p_no || "").trim() === String(b.p_no || "").trim() &&
-    String(a.v_date || "").trim() === String(b.v_date || "").trim() &&
-    String(a.party || "").trim() === String(b.party || "").trim() &&
-    String(a.bale_no || "").trim() === String(b.bale_no || "").trim();
-}
+function recordKey(r) { if (!r) return ""; if (r.sync_id) return String(r.sync_id).trim(); return `${String(r.entry_type || "PAVATI").toUpperCase()}|${String(r.p_no || "").trim()}|${String(r.v_date || "").trim()}|${String(r.party || "").trim()}|${String(r.bale_no || "").trim()}`; }
+function isSameRecord(a, b) { if (!a || !b) return false; if (a.sync_id && b.sync_id) return String(a.sync_id).trim() === String(b.sync_id).trim(); return String(a.entry_type || "PAVATI").toUpperCase() === String(b.entry_type || "PAVATI").toUpperCase() && String(a.p_no || "").trim() === String(b.p_no || "").trim() && String(a.v_date || "").trim() === String(b.v_date || "").trim() && String(a.party || "").trim() === String(b.party || "").trim() && String(a.bale_no || "").trim() === String(b.bale_no || "").trim(); }
 
 function mergeCloudWithLocal(cloudRecords) {
   const localRecs = getStoredRecords(), cloudArr = Array.isArray(cloudRecords) ? cloudRecords.slice().reverse() : [];
   if (!cloudArr.length && localRecs.length) return localRecs;
   const localByKey = new Map(localRecs.map(lr => [recordKey(lr), lr]).filter(([k]) => k));
   const merged = [], seenKeys = new Set();
-  for (const cr of cloudArr) {
-    if (!cr || (!String(cr.party || "").trim() && !String(cr.p_no || "").trim())) continue;
-    const k = recordKey(cr), item = Object.assign({}, (k && localByKey.get(k)) || {}, cr);
-    if (k) seenKeys.add(k); merged.push(item);
-  }
+  for (const cr of cloudArr) { if (!cr || (!String(cr.party || "").trim() && !String(cr.p_no || "").trim())) continue; const k = recordKey(cr), item = Object.assign({}, (k && localByKey.get(k)) || {}, cr); if (k) seenKeys.add(k); merged.push(item); }
   for (const lr of localRecs) { const k = recordKey(lr); if (!k || !seenKeys.has(k)) merged.push(lr); }
   return merged.slice(0, 300);
 }
 
-function isDuplicatePno(pnoVal, recordsArr) {
-  const target = String(pnoVal || "").trim().toLowerCase(); if (!target) return false;
-  return (Array.isArray(recordsArr) ? recordsArr : getStoredRecords()).some(r => r && String(r.p_no || "").trim().toLowerCase() === target && String(r.entry_type || "PAVATI").toUpperCase() === entryMode);
-}
-
-function applyNextSerialPno(recordsArr) {
-  let maxNo = 0;
-  for (const r of (Array.isArray(recordsArr) ? recordsArr : getStoredRecords())) {
-    if (!r || String(r.entry_type || "PAVATI").toUpperCase() !== entryMode) continue;
-    const raw = String(r.p_no || "").trim(); if (/^\d+$/.test(raw)) maxNo = Math.max(maxNo, parseInt(raw, 10));
-  }
-  document.getElementById("p_no").value = maxNo > 0 ? String(maxNo + 1) : "1";
-}
+function isDuplicatePno(pnoVal, recordsArr) { const target = String(pnoVal || "").trim().toLowerCase(); if (!target) return false; return (Array.isArray(recordsArr) ? recordsArr : getStoredRecords()).some(r => r && String(r.p_no || "").trim().toLowerCase() === target && String(r.entry_type || "PAVATI").toUpperCase() === entryMode); }
+function applyNextSerialPno(recordsArr) { let maxNo = 0; for (const r of (Array.isArray(recordsArr) ? recordsArr : getStoredRecords())) { if (!r || String(r.entry_type || "PAVATI").toUpperCase() !== entryMode) continue; const raw = String(r.p_no || "").trim(); if (/^\d+$/.test(raw)) maxNo = Math.max(maxNo, parseInt(raw, 10)); } document.getElementById("p_no").value = maxNo > 0 ? String(maxNo + 1) : "1"; }
 
 async function pullFromCloud(silent = true) {
   const apiUrl = (localStorage.getItem(STORAGE_URL_KEY) || "").trim();
@@ -826,82 +779,47 @@ async function pullFromCloud(silent = true) {
   } catch (err) { if (!silent) setStatus("Sync error: " + err.message, "#ffcccc"); }
 }
 
-/* EDIT & DELETE RECORD */
+/* EDIT & DELETE */
 function openEditModalByRecord(rec) {
-  if (!rec) return;
-  activeEditRecord = rec;
-  const isDo = isDoRecord(rec);
+  if (!rec) return; activeEditRecord = rec; const isDo = isDoRecord(rec);
   document.getElementById("editModalTitle").textContent = isDo ? `Edit DO-${rec.p_no || "-"}` : `Edit Pavati #${rec.p_no || "-"}`;
-  document.getElementById("ed_date").value = rec.v_date || todayStr();
-  document.getElementById("ed_party").value = rec.party || "";
-  document.getElementById("ed_pno").value = rec.p_no || "";
-  document.getElementById("ed_token").value = rec.token || "";
-  document.getElementById("ed_quality").value = rec.quality || "";
-  document.getElementById("ed_bales").value = rec.bales || 0;
-  document.getElementById("ed_bale_no").value = rec.bale_no || "";
-  document.getElementById("ed_than_lbl").textContent = isDo ? "Tempo No.:" : "Than:";
-  document.getElementById("ed_than").value = rec.than || "";
-  document.getElementById("ed_press_wrap").style.display = isDo ? "block" : "none";
-  document.getElementById("ed_press").value = rec.press_name || "";
-  document.getElementById("editRecordModal").style.display = "flex";
+  document.getElementById("ed_date").value = rec.v_date || todayStr(); document.getElementById("ed_party").value = rec.party || "";
+  document.getElementById("ed_pno").value = rec.p_no || ""; document.getElementById("ed_token").value = rec.token || "";
+  document.getElementById("ed_quality").value = rec.quality || ""; document.getElementById("ed_bales").value = rec.bales || 0;
+  document.getElementById("ed_bale_no").value = rec.bale_no || ""; document.getElementById("ed_than_lbl").textContent = isDo ? "Tempo No.:" : "Than:";
+  document.getElementById("ed_than").value = rec.than || ""; document.getElementById("ed_press_wrap").style.display = isDo ? "block" : "none";
+  document.getElementById("ed_press").value = rec.press_name || ""; document.getElementById("editRecordModal").style.display = "flex";
 }
-
 function openEditOpenRecord(idx) { openEditModalByRecord(recentOpenList[idx]); }
 function openEditDoRecord(idx) { openEditModalByRecord(visibleDoRecords[idx]); }
 
 async function saveEditedRecord() {
-  if (!activeEditRecord) return;
-  const isDo = isDoRecord(activeEditRecord);
-  const balesVal = Math.max(0, parseInt(document.getElementById("ed_bales").value, 10) || 0);
+  if (!activeEditRecord) return; const isDo = isDoRecord(activeEditRecord), balesVal = Math.max(0, parseInt(document.getElementById("ed_bales").value, 10) || 0);
   const updated = Object.assign({}, activeEditRecord, {
-    v_date: document.getElementById("ed_date").value.trim() || todayStr(),
-    party: document.getElementById("ed_party").value.trim(),
-    p_no: document.getElementById("ed_pno").value.trim(),
-    token: document.getElementById("ed_token").value.trim(),
-    quality: document.getElementById("ed_quality").value.trim(),
-    bales: balesVal,
-    bale_no: document.getElementById("ed_bale_no").value.trim(),
-    than: document.getElementById("ed_than").value.trim(),
-    press_name: isDo ? document.getElementById("ed_press").value.trim() : ""
+    v_date: document.getElementById("ed_date").value.trim() || todayStr(), party: document.getElementById("ed_party").value.trim(),
+    p_no: document.getElementById("ed_pno").value.trim(), token: document.getElementById("ed_token").value.trim(),
+    quality: document.getElementById("ed_quality").value.trim(), bales: balesVal, bale_no: document.getElementById("ed_bale_no").value.trim(),
+    than: document.getElementById("ed_than").value.trim(), press_name: isDo ? document.getElementById("ed_press").value.trim() : ""
   });
-  if (isDo) {
-    const sp = getDoSplit(updated);
-    updated.ok_bales = Math.min(balesVal, sp.ok);
-    updated.pending_bales = Math.max(0, balesVal - updated.ok_bales);
-    updated.report_status = balesVal > 0 && updated.ok_bales >= balesVal ? "OK" : (updated.ok_bales > 0 ? "PARTIAL" : "PENDING");
-  }
-  const all = getStoredRecords().map(r => isSameRecord(r, activeEditRecord) ? updated : r);
-  saveStoredRecords(all);
+  if (isDo) { const sp = getDoSplit(updated); updated.ok_bales = Math.min(balesVal, sp.ok); updated.pending_bales = Math.max(0, balesVal - updated.ok_bales); updated.report_status = balesVal > 0 && updated.ok_bales >= balesVal ? "OK" : (updated.ok_bales > 0 ? "PARTIAL" : "PENDING"); }
+  saveStoredRecords(getStoredRecords().map(r => isSameRecord(r, activeEditRecord) ? updated : r));
   rememberMaster(updated.party, updated.token, updated.quality, updated.press_name, isDo ? updated.than : "");
-  closeModal("editRecordModal");
-  renderRecent(); populateDashDropdowns(); renderDashboard(); populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab();
-
+  closeModal("editRecordModal"); renderRecent(); populateDashDropdowns(); renderDashboard(); populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab();
   const apiUrl = (localStorage.getItem(STORAGE_URL_KEY) || "").trim();
-  if (apiUrl && updated.sync_id) {
-    try { await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ action: "update_record" }, updated)) }); } catch (e) {}
-  }
+  if (apiUrl && updated.sync_id) { try { await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ action: "update_record" }, updated)) }); } catch (e) {} }
   setStatus(`Updated ${isDo ? "DO-" : "#"}${updated.p_no}`, "#d4edda");
 }
 
 async function deleteRecordByTarget(rec) {
-  if (!rec) return;
-  const tag = isDoRecord(rec) ? `DO-${rec.p_no || "-"}` : `Pavati #${rec.p_no || "-"}`;
+  if (!rec) return; const tag = isDoRecord(rec) ? `DO-${rec.p_no || "-"}` : `Pavati #${rec.p_no || "-"}`;
   if (!confirm(`${tag} (${rec.party || ""}) delete karein?`)) return;
-
-  const remaining = getStoredRecords().filter(r => !isSameRecord(r, rec));
-  saveStoredRecords(remaining);
-  const qRem = getPendingQueue().filter(q => !isSameRecord(q, rec));
-  savePendingQueue(qRem);
-  applyNextSerialPno(remaining);
+  const remaining = getStoredRecords().filter(r => !isSameRecord(r, rec)); saveStoredRecords(remaining);
+  savePendingQueue(getPendingQueue().filter(q => !isSameRecord(q, rec))); applyNextSerialPno(remaining);
   renderRecent(); populateDashDropdowns(); renderDashboard(); populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab();
-
   const apiUrl = (localStorage.getItem(STORAGE_URL_KEY) || "").trim();
-  if (apiUrl && rec.sync_id) {
-    try { await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "delete_record", sync_id: rec.sync_id }) }); } catch (e) {}
-  }
+  if (apiUrl && rec.sync_id) { try { await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "delete_record", sync_id: rec.sync_id }) }); } catch (e) {} }
   setStatus(`${tag} delete ho gaya.`, "#d4edda");
 }
-
 function deleteOpenRecord(idx) { deleteRecordByTarget(recentOpenList[idx]); }
 function deleteDoRecord(idx) { deleteRecordByTarget(visibleDoRecords[idx]); }
 
@@ -909,72 +827,43 @@ function deleteDoRecord(idx) { deleteRecordByTarget(visibleDoRecords[idx]); }
 function openDoStatusModalByRecord(target) {
   if (!target) return; activeDoEditItem = target; const split = getDoSplit(target);
   document.getElementById("doStatusModalTitle").textContent = `DO-${target.p_no || "-"}  |  ${target.v_date || "-"}`;
-  document.getElementById("doStatusDetailsBox").innerHTML =
-    `<b>Party Name :</b> ${escapeHtml(target.party || "-")}<br><b>Token No.  :</b> ${escapeHtml(target.token || "-")}<br><b>Press Name :</b> ${escapeHtml(target.press_name || "-")}<br><span style="color:#475569;">Tempo: ${escapeHtml(target.than || "-")} • Total: ${split.total} Bales • ${escapeHtml(target.bale_no || "-")}</span>`;
+  document.getElementById("doStatusDetailsBox").innerHTML = `<b>Party Name :</b> ${escapeHtml(target.party || "-")}<br><b>Token No.  :</b> ${escapeHtml(target.token || "-")}<br><b>Press Name :</b> ${escapeHtml(target.press_name || "-")}<br><span style="color:#475569;">Tempo: ${escapeHtml(target.than || "-")} • Total: ${split.total} Bales • ${escapeHtml(target.bale_no || "-")}</span>`;
   const inp = document.getElementById("doOkBalesInput"); inp.max = String(split.total); inp.value = String(split.ok);
   previewDoSplit(); document.getElementById("doStatusModal").style.display = "flex";
 }
 function openDoStatusModal(idx) { openDoStatusModalByRecord(visibleDoRecords[idx]); }
 function openRecentDoStatusModal(idx) { openDoStatusModalByRecord(recentDoList[idx]); }
-
-function previewDoSplit() {
-  if (!activeDoEditItem) return; const total = Math.max(0, parseInt(activeDoEditItem.bales, 10) || 0);
-  let ok = parseInt(document.getElementById("doOkBalesInput").value, 10);
-  if (isNaN(ok) || ok < 0) ok = 0; if (ok > total) { ok = total; document.getElementById("doOkBalesInput").value = String(total); }
-  const pending = total - ok, st = total > 0 && ok >= total ? "OK" : (ok > 0 ? "PARTIAL" : "PENDING");
-  document.getElementById("doSplitPreview").textContent = `Status: ${st}  →  OK Bales: ${ok}  |  Pending Bales: ${pending}`;
-}
+function previewDoSplit() { if (!activeDoEditItem) return; const total = Math.max(0, parseInt(activeDoEditItem.bales, 10) || 0); let ok = parseInt(document.getElementById("doOkBalesInput").value, 10); if (isNaN(ok) || ok < 0) ok = 0; if (ok > total) { ok = total; document.getElementById("doOkBalesInput").value = String(total); } const pending = total - ok, st = total > 0 && ok >= total ? "OK" : (ok > 0 ? "PARTIAL" : "PENDING"); document.getElementById("doSplitPreview").textContent = `Status: ${st}  →  OK Bales: ${ok}  |  Pending Bales: ${pending}`; }
 function setAllDoOk() { if (activeDoEditItem) { document.getElementById("doOkBalesInput").value = String(parseInt(activeDoEditItem.bales, 10) || 0); previewDoSplit(); } }
 function setAllDoPending() { if (activeDoEditItem) { document.getElementById("doOkBalesInput").value = "0"; previewDoSplit(); } }
-
 async function saveDoSplitStatus() {
-  if (!activeDoEditItem) return; const total = Math.max(0, parseInt(activeDoEditItem.bales, 10) || 0);
-  let ok = parseInt(document.getElementById("doOkBalesInput").value, 10);
-  if (isNaN(ok) || ok < 0) ok = 0; if (ok > total) ok = total;
-  const pending = total - ok, nextSt = total > 0 && ok >= total ? "OK" : (ok > 0 ? "PARTIAL" : "PENDING");
-  const all = getStoredRecords();
+  if (!activeDoEditItem) return; const total = Math.max(0, parseInt(activeDoEditItem.bales, 10) || 0); let ok = parseInt(document.getElementById("doOkBalesInput").value, 10); if (isNaN(ok) || ok < 0) ok = 0; if (ok > total) ok = total;
+  const pending = total - ok, nextSt = total > 0 && ok >= total ? "OK" : (ok > 0 ? "PARTIAL" : "PENDING"), all = getStoredRecords();
   for (const r of all) { if (isSameRecord(r, activeDoEditItem)) { r.ok_bales = ok; r.pending_bales = pending; r.report_status = nextSt; } }
-  saveStoredRecords(all); closeModal("doStatusModal");
-  renderRecent(); renderDashboard(); populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab();
+  saveStoredRecords(all); closeModal("doStatusModal"); renderRecent(); renderDashboard(); populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab();
   const apiUrl = (localStorage.getItem(STORAGE_URL_KEY) || "").trim();
   if (apiUrl && activeDoEditItem.sync_id) { try { await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "update_status", sync_id: activeDoEditItem.sync_id, ok_bales: ok, pending_bales: pending, report_status: nextSt }) }); } catch (e) {} }
 }
 
 /* DO FILTERS & REPORT */
 function getAllDoRows() { return getStoredRecords().filter(r => isDoRecord(r)); }
-function populateDoPressDropdown() {
-  const sel = document.getElementById("doPressFilter"); if (!sel) return; const cur = sel.value || "ALL";
-  const presses = Array.from(new Set(getAllDoRows().map(r => String(r.press_name || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
-  sel.innerHTML = `<option value="ALL">ALL PRESS (${presses.length})</option>` + presses.map(pr => `<option value="${escapeHtml(pr)}">${escapeHtml(pr)}</option>`).join("");
-  if (presses.includes(cur)) sel.value = cur;
-}
-function populateDoPartyDropdown() {
-  const sel = document.getElementById("doPartyFilter"); if (!sel) return; const cur = sel.value || "ALL";
-  const parties = Array.from(new Set(getAllDoRows().map(r => String(r.party || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
-  sel.innerHTML = `<option value="ALL">ALL PARTIES (${parties.length})</option>` + parties.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");
-  if (parties.includes(cur)) sel.value = cur;
-}
+function populateDoPressDropdown() { const sel = document.getElementById("doPressFilter"); if (!sel) return; const cur = sel.value || "ALL"; const presses = Array.from(new Set(getAllDoRows().map(r => String(r.press_name || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b)); sel.innerHTML = `<option value="ALL">ALL PRESS (${presses.length})</option>` + presses.map(pr => `<option value="${escapeHtml(pr)}">${escapeHtml(pr)}</option>`).join(""); if (presses.includes(cur)) sel.value = cur; }
+function populateDoPartyDropdown() { const sel = document.getElementById("doPartyFilter"); if (!sel) return; const cur = sel.value || "ALL"; const parties = Array.from(new Set(getAllDoRows().map(r => String(r.party || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b)); sel.innerHTML = `<option value="ALL">ALL PARTIES (${parties.length})</option>` + parties.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join(""); if (parties.includes(cur)) sel.value = cur; }
 function existsInSelect(sel, val) { return Boolean(sel && val && Array.from(sel.options).some(o => o.value === val)); }
 function clearDoDate() { document.getElementById("doDateFilter").value = ""; renderDoReportTab(); }
 function filterDoByParty(ptyName) { const sel = document.getElementById("doPartyFilter"); if (sel && ptyName) sel.value = existsInSelect(sel, ptyName) ? ptyName : "ALL"; document.getElementById("doSearchInp").value = existsInSelect(sel, ptyName) ? "" : (ptyName || ""); renderDoReportTab(); }
 function getPriorityScore(r) { const sp = getDoSplit(r); return sp.pending <= 0 ? -1000 : (daysPendingCount(r.v_date) * 100) + sp.pending; }
 function getBaseActiveDoRows() { const dtFilter = document.getElementById("doDateFilter").value.trim(), showOldOk = document.getElementById("doShowOldOk").checked; return getAllDoRows().filter(r => (!dtFilter || String(r.v_date || "").trim() === dtFilter) && !shouldHideOkDoNextDay(r, showOldOk)); }
 function getFilteredDoRows() {
-  const stFilter = document.getElementById("doStatusFilter").value, pressFilter = document.getElementById("doPressFilter").value;
-  const partyFilter = document.getElementById("doPartyFilter") ? document.getElementById("doPartyFilter").value : "ALL";
-  const q = document.getElementById("doSearchInp").value.trim().toLowerCase();
+  const stFilter = document.getElementById("doStatusFilter").value, pressFilter = document.getElementById("doPressFilter").value, partyFilter = document.getElementById("doPartyFilter") ? document.getElementById("doPartyFilter").value : "ALL", q = document.getElementById("doSearchInp").value.trim().toLowerCase();
   return getBaseActiveDoRows().filter(r => {
     const sp = getDoSplit(r), pr = String(r.press_name || "").trim(), pty = String(r.party || "").trim();
     if (stFilter === "PENDING" && sp.pending <= 0) return false; if (stFilter === "PARTIAL" && sp.status !== "PARTIAL") return false; if (stFilter === "OK" && sp.status !== "OK") return false;
     if (pressFilter !== "ALL" && pr !== pressFilter) return false; if (partyFilter !== "ALL" && pty !== partyFilter) return false;
-    if (q && !`${r.v_date} ${r.p_no} ${pty} ${r.token} ${r.quality} ${r.bale_no} ${r.than || ""} ${pr} ${sp.status}`.toLowerCase().includes(q)) return false;
-    return true;
+    if (q && !`${r.v_date} ${r.p_no} ${pty} ${r.token} ${r.quality} ${r.bale_no} ${r.than || ""} ${pr} ${sp.status}`.toLowerCase().includes(q)) return false; return true;
   }).sort((a, b) => getPriorityScore(b) - getPriorityScore(a));
 }
-function getDoSmartLabel() {
-  const parts = [`DO ${document.getElementById("doStatusFilter").value}`], dt = document.getElementById("doDateFilter").value.trim(), pr = document.getElementById("doPressFilter").value, pty = document.getElementById("doPartyFilter") ? document.getElementById("doPartyFilter").value : "ALL";
-  if (dt) parts.push(dt); if (pr !== "ALL") parts.push(pr); if (pty !== "ALL") parts.push(pty); return parts.join(" | ");
-}
+function getDoSmartLabel() { const parts = [`DO ${document.getElementById("doStatusFilter").value}`], dt = document.getElementById("doDateFilter").value.trim(), pr = document.getElementById("doPressFilter").value, pty = document.getElementById("doPartyFilter") ? document.getElementById("doPartyFilter").value : "ALL"; if (dt) parts.push(dt); if (pr !== "ALL") parts.push(pr); if (pty !== "ALL") parts.push(pty); return parts.join(" | "); }
 
 function renderDoReportTab() {
   const baseDo = getBaseActiveDoRows(); visibleDoRecords = getFilteredDoRows();
@@ -986,8 +875,7 @@ function renderDoReportTab() {
     partyStats[pty] = partyStats[pty] || { totalB: 0, okB: 0, pendB: 0 }; partyStats[pty].totalB += sp.total; partyStats[pty].okB += sp.ok; partyStats[pty].pendB += sp.pending;
   }
   document.getElementById("doKpiTotal").textContent = allTotalB; document.getElementById("doKpiPending").textContent = allPendB; document.getElementById("doKpiOk").textContent = allOkB; document.getElementById("doTabBadge").textContent = `${baseDo.length} DO`;
-  let visTotalB = 0, visOkB = 0, visPendB = 0;
-  for (const r of visibleDoRecords) { const sp = getDoSplit(r); visTotalB += sp.total; visOkB += sp.ok; visPendB += sp.pending; }
+  let visTotalB = 0, visOkB = 0, visPendB = 0; for (const r of visibleDoRecords) { const sp = getDoSplit(r); visTotalB += sp.total; visOkB += sp.ok; visPendB += sp.pending; }
   document.getElementById("doTabSummary").textContent = `Showing: ${visibleDoRecords.length} DO • Total: ${visTotalB} • OK: ${visOkB} • Pending: ${visPendB}`;
 
   document.getElementById("doPressSummaryList").innerHTML = Object.entries(pressStats).sort((a, b) => b[1].pendB - a[1].pendB).map(([prName, stObj]) => `<div class="item"><div><b>${escapeHtml(prName)}</b><br><small style="color:#64748b;">Total: ${stObj.totalB} Bales</small></div><div style="text-align:right;font-size:12px;font-weight:bold;"><span style="color:#b45309;">Pending: ${stObj.pendB}</span> • <span style="color:#15803d;">OK: ${stObj.okB}</span></div></div>`).join("") || `<div style="color:#64748b;font-size:13px;">Koi Press data nahi hai.</div>`;
@@ -997,23 +885,13 @@ function renderDoReportTab() {
     const sp = getDoSplit(r), btnCls = sp.status === "OK" ? "st-toggle-ok" : (sp.status === "PARTIAL" ? "st-toggle-part" : "st-toggle-pend"), ageDays = daysPendingCount(r.v_date);
     const prioTag = sp.pending > 0 ? (ageDays >= 3 || sp.pending >= 10 ? `<span class="prio-high">URGENT (${ageDays}d)</span>` : `<span class="prio-med">DUE (${ageDays}d)</span>`) : "";
     return `<div class="item">
-      <div>
-        <b>DO-${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})${prioTag}<br>
-        <small style="color:#64748b;">${escapeHtml(r.v_date)} • Token: <b>${escapeHtml(r.token || "-")}</b> • Total: <b>${sp.total}</b> • OK: <b style="color:#15803d;">${sp.ok}</b> • Pending: <b style="color:#b45309;">${sp.pending}</b></small><br>
-        <span class="do-tag">Press: ${escapeHtml(r.press_name || "-")}${r.than ? " • Tempo: " + escapeHtml(r.than) : ""}</span>
-      </div>
-      <div style="text-align:right;flex-shrink:0;">
-        <button type="button" class="${btnCls}" onclick="openDoStatusModal(${idx})">${sp.status} (${sp.ok}/${sp.total})</button>
-        <div class="do-row-btns">
-          <button type="button" class="btn-edit" onclick="openEditDoRecord(${idx})">EDIT</button>
-          <button type="button" class="btn-del" onclick="deleteDoRecord(${idx})">DEL</button>
-        </div>
-      </div>
+      <div><b>DO-${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})${prioTag}<br><small style="color:#64748b;">${escapeHtml(r.v_date)} • Token: <b>${escapeHtml(r.token || "-")}</b> • Total: <b>${sp.total}</b> • OK: <b style="color:#15803d;">${sp.ok}</b> • Pending: <b style="color:#b45309;">${sp.pending}</b></small><br><span class="do-tag">Press: ${escapeHtml(r.press_name || "-")}${r.than ? " • Tempo: " + escapeHtml(r.than) : ""}</span></div>
+      <div style="text-align:right;flex-shrink:0;"><button type="button" class="${btnCls}" onclick="openDoStatusModal(${idx})">${sp.status} (${sp.ok}/${sp.total})</button><div class="do-row-btns"><button type="button" class="btn-edit" onclick="openEditDoRecord(${idx})">EDIT</button><button type="button" class="btn-del" onclick="deleteDoRecord(${idx})">DEL</button></div></div>
     </div>`;
   }).join("") : `<div style="color:#64748b;font-size:13px;">Is filter ke liye koi DO entry nahi mili.</div>`;
 }
 
-/* DASHBOARD & REPORTS */
+/* DASHBOARD & REPORT PHOTO */
 function populateDashDropdowns() { const pSel = document.getElementById("dashPartyFilter"), curP = pSel.value || "ALL"; const parties = Array.from(new Set(getStoredRecords().map(r => String(r.party || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b)); pSel.innerHTML = `<option value="ALL">ALL PARTIES (${parties.length})</option>` + parties.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join(""); if (parties.includes(curP)) pSel.value = curP; }
 function clearDashDate() { document.getElementById("dashDateFilter").value = ""; renderDashboard(); }
 function resetDashFilters() { document.getElementById("dashTypeFilter").value = "ALL"; document.getElementById("dashStatusFilter").value = "ALL"; document.getElementById("dashPartyFilter").value = "ALL"; document.getElementById("dashDateFilter").value = ""; renderDashboard(); }
@@ -1137,30 +1015,44 @@ function renderRecent() {
   } else {
     box.innerHTML = recentOpenList.length ? recentOpenList.map((r, idx) => {
       const grp = grpMap[r.party] || "", grpBadge = grp ? `<span class="grp-tag">WA Group: ${escapeHtml(grp)}</span>` : `<span class="grp-tag" style="background:#f8fafc;color:#64748b;border-color:#cbd5e1;">Group: "Group / Slip"</span>`;
-      return `<div class="item">
-        <div><b>#${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})<br><small style="color:#64748b;">${escapeHtml(r.v_date)} • ${escapeHtml(String(r.bales))} Bales${r.quality ? " • " + escapeHtml(r.quality) : ""}</small><br>${grpBadge}</div>
-        <div class="item-actions">
-          <button type="button" class="btn-grp-send" onclick="openSlipModal(${idx})">Group / Slip</button>
-          <button type="button" class="btn-slip" onclick="manualPhotoOnly(${idx})">WA Slip</button>
-          <button type="button" class="btn-wa" onclick="manualTextOnly(${idx})">WA Text</button>
-          <button type="button" class="btn-edit" onclick="openEditOpenRecord(${idx})">EDIT</button>
-          <button type="button" class="btn-del" onclick="deleteOpenRecord(${idx})">DEL</button>
-        </div>
-      </div>`;
+      return `<div class="item"><div><b>#${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})<br><small style="color:#64748b;">${escapeHtml(r.v_date)} • ${escapeHtml(String(r.bales))} Bales${r.quality ? " • " + escapeHtml(r.quality) : ""}</small><br>${grpBadge}</div><div class="item-actions"><button type="button" class="btn-grp-send" onclick="openSlipModal(${idx})">Group / Slip</button><button type="button" class="btn-slip" onclick="manualPhotoOnly(${idx})">WA Slip</button><button type="button" class="btn-wa" onclick="manualTextOnly(${idx})">WA Text</button><button type="button" class="btn-edit" onclick="openEditOpenRecord(${idx})">EDIT</button><button type="button" class="btn-del" onclick="deleteOpenRecord(${idx})">DEL</button></div></div>`;
     }).join("") : `<div style="color:#64748b;font-size:13px;">Koi Open entry nahi mili. 🔄 SYNC dabayein.</div>`;
   }
 }
 
+function drawSlipLogo(ctx, x, y, w, h) {
+  const imgEl = document.getElementById("slipLogoSource");
+  if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+    try { const ratio = Math.min(w / imgEl.naturalWidth, h / imgEl.naturalHeight); const dw = imgEl.naturalWidth * ratio, dh = imgEl.naturalHeight * ratio; ctx.drawImage(imgEl, x, y + (h - dh) / 2, dw, dh); return dw; } catch (e) {}
+  }
+  ctx.save(); ctx.strokeStyle = "#1f497d"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x + 36, y + 40, 28, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(x + 4, y + 27, 64, 26); ctx.fillStyle = "#c0392b"; ctx.font = "bold 20px Arial"; ctx.textAlign = "center"; ctx.fillText("HT", x + 36, y + 47); ctx.restore(); return 78;
+}
+
 function buildSlipCanvas(r) {
   const W = 720, H = 900, canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H; const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = "#999999"; ctx.lineWidth = 2; ctx.strokeRect(15, 15, W - 30, H - 30);
-  ctx.fillStyle = "#222222"; ctx.font = "bold 33px Arial"; ctx.fillText("HANUMAN TRANSPORT", 150, 72); ctx.font = "bold 17px Arial"; ctx.fillText("150/3/2, Trupati Market, Motibag Naka, Malegaon - 423203", 40, 118); ctx.fillText("Dist. Nashik (Maharastra) Mob. : 93254 12149, 77269 70691", 40, 144);
-  ctx.strokeStyle = "#333333"; ctx.beginPath(); ctx.moveTo(30, 172); ctx.lineTo(W - 30, 172); ctx.stroke();
-  ctx.fillStyle = "#222222"; ctx.font = "bold 24px Arial"; ctx.fillText("No.", 35, 220); ctx.fillStyle = "#c0392b"; ctx.font = "bold 32px Arial"; ctx.fillText(String(r.p_no || ""), 95, 222);
-  ctx.fillStyle = "#222222"; ctx.font = "bold 24px Arial"; ctx.fillText("Date", 370, 220); ctx.beginPath(); ctx.moveTo(435, 228); ctx.lineTo(W - 35, 228); ctx.stroke(); ctx.fillStyle = "#1a237e"; ctx.font = "bold 26px Arial"; ctx.fillText(String(r.v_date || ""), 455, 220);
-  let y = 310; for (const [label, val, lineStartX] of [["M/s.", r.party || "", 110], ["Token", r.token || "", 125], ["Quality", r.quality || "", 140], ["Bales", r.bale_no || "", 120], ["Than", r.than || "", 115], ["Total Bale", String(r.bales ?? ""), 175]]) { ctx.fillStyle = "#222222"; ctx.font = "bold 24px Arial"; ctx.fillText(label, 35, y); ctx.beginPath(); ctx.moveTo(lineStartX, y + 8); ctx.lineTo(W - 35, y + 8); ctx.stroke(); ctx.fillStyle = "#1a237e"; ctx.font = "bold 26px Arial"; ctx.fillText(String(val), lineStartX + 25, y); y += 86; }
-  ctx.fillStyle = "#333333"; ctx.font = "bold 22px Arial"; ctx.fillText("Signature", W - 180, H - 65); return canvas;
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = "#8e99a8"; ctx.lineWidth = 2.5; ctx.strokeRect(16, 16, W - 32, H - 32);
+  const logoW = drawSlipLogo(ctx, 34, 26, 175, 82); ctx.fillStyle = "#1f2937"; ctx.font = "bold 34px Arial"; ctx.textAlign = "left"; ctx.fillText("HANUMAN TRANSPORT", 34 + logoW + 18, 76);
+  ctx.font = "bold 17.5px Arial"; ctx.fillText("150/3/2, Trupati Market, Motibag Naka, Malegaon - 423203", 38, 134); ctx.fillText("Dist. Nashik (Maharastra) Mob. : 93254 12149, 77269 70691", 38, 162);
+  ctx.strokeStyle = "#1f2937"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(28, 188); ctx.lineTo(W - 28, 188); ctx.stroke();
+  ctx.fillStyle = "#1f2937"; ctx.font = "bold 25px Arial"; ctx.fillText("No.", 36, 240); ctx.fillStyle = "#dc2626"; ctx.font = "bold 33px Arial"; ctx.fillText(String(r.p_no || ""), 112, 242);
+  ctx.fillStyle = "#1f2937"; ctx.font = "bold 25px Arial"; ctx.fillText("Date", 372, 240); ctx.beginPath(); ctx.moveTo(436, 250); ctx.lineTo(W - 34, 250); ctx.stroke(); ctx.fillStyle = "#1d4ed8"; ctx.font = "bold 26px Arial"; ctx.fillText(String(r.v_date || ""), 456, 240);
+  let y = 326;
+  for (const row of [
+    { label: "M/s.", value: r.party || "", lineStart: 112, valStart: 136 },
+    { label: "Token", value: r.token || "", lineStart: 128, valStart: 150 },
+    { label: "Quality", value: r.quality || "", lineStart: 142, valStart: 164 },
+    { label: "Bales", value: r.bale_no || "", lineStart: 122, valStart: 144 },
+    { label: "Than", value: r.than || "", lineStart: 116, valStart: 142 },
+    { label: "Total Bale", value: String(r.bales ?? ""), lineStart: 176, valStart: 198 },
+  ]) {
+    ctx.fillStyle = "#1f2937"; ctx.font = "bold 25px Arial"; ctx.fillText(row.label, 36, y);
+    ctx.strokeStyle = "#1f2937"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(row.lineStart, y + 12); ctx.lineTo(W - 34, y + 12); ctx.stroke();
+    ctx.fillStyle = "#1d4ed8"; ctx.font = "bold 26px Arial"; ctx.fillText(String(row.value), row.valStart, y); y += 84;
+  }
+  ctx.fillStyle = "#374151"; ctx.font = "bold 23px Arial"; ctx.textAlign = "right"; ctx.fillText("Signature", W - 78, H - 62); ctx.textAlign = "left"; return canvas;
 }
+
 function openSlipModal(idx) { const r = recentOpenList[idx]; if (!r) return; activeSlipItem = r; const canvas = buildSlipCanvas(r); activeSlipDataUrl = canvas.toDataURL("image/png"); document.getElementById("slipPreviewImg").src = activeSlipDataUrl; document.getElementById("slipModalTitle").textContent = `${r.party} • Pavati #${r.p_no || ""}`; document.getElementById("slipWaGroupName").value = getPartyGroupMap()[r.party] || ""; const cache = getMasterCache(); document.getElementById("slipWaPhone").value = (cache.phones && cache.phones[r.party]) || ""; canvas.toBlob(blob => { activeSlipBlob = blob; }, "image/png"); document.getElementById("slipModal").style.display = "flex"; }
 function formatSlipText(r) { return ["*HANUMAN TRANSPORT - MALEGAON*", `*No.:* ${r.p_no || "-"}  |  *Date:* ${r.v_date || ""}`, `*M/s.:* ${r.party || ""}`, `*Token:* ${r.token || "-"}`, `*Quality:* ${r.quality || "-"}`, `*Bales:* ${r.bale_no || ""}`, `*Than:* ${r.than || "-"}`, `*Total Bale:* *${r.bales}*`].join("\n"); }
 function copyTextSafe(txt) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {}); }
@@ -1192,7 +1084,7 @@ async function submitEntry() {
     const res = await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
     const json = await res.json();
     rememberMaster(payload.party, payload.token, payload.quality, payload.press_name, tempoVal); prependStoredRecord(payload);
-    if (json.status === "ok") setStatus(`Saved! ${docLabel} ${payload.p_no} sync ho gaya.`, "#d4edda");
+    if (json.status === "ok") { setStatus(`Saved! ${docLabel} ${payload.p_no} sync ho gaya.`, "#d4edda"); await pullFromCloud(true); }
     else { enqueuePendingPayload(payload); setStatus("Saved locally (Cloud retry queued)", "#fde68a"); }
     clearForm();
   } catch (err) {
