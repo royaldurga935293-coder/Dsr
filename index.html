@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#14365d">
+<meta name="theme-color" content="#0f294a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,177 +13,60 @@
 <link rel="apple-touch-icon" href="icon.svg">
 <title>Hanuman Transport - Smart App</title>
 <style>
-  :root {
-    --brand: #14365d;
-    --brand-2: #0f766e;
-    --bg: #edf2f7;
-    --card: #ffffff;
-    --ink: #0f172a;
-    --muted: #64748b;
-    --line: #cbd5e1;
-    --ok: #15803d;
-    --pend: #b45309;
-    --part: #0369a1;
-  }
+  :root { --brand: #0f294a; --brand-2: #1d4ed8; --bg: #f1f5f9; --card: #ffffff; --ink: #0f172a; --muted: #64748b; --line: #cbd5e1; --ok: #15803d; --pend: #b45309; --part: #0369a1; }
   * { box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-size: 14px; }
-
-  .header {
-    background: linear-gradient(135deg, #14365d, #0b1f38);
-    color: #fff;
-    padding: 12px 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    gap: 8px;
-    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22);
-  }
-  .header h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: 0.3px; }
-  .header small { display: block; color: #cbd5e1; font-size: 11px; font-weight: 600; margin-top: 1px; }
+  .header { background: linear-gradient(135deg, #0f294a, #1e3a8a); color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 30; gap: 8px; }
+  .header h1 { margin: 0; font-size: 15px; font-weight: 800; }
+  .header small { display: block; color: #dbeafe; font-size: 11px; font-weight: 600; }
   .hdr-btns { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
-  .gear-btn { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35); border-radius: 8px; padding: 7px 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .gear-btn { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.35); border-radius: 8px; padding: 7px 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
   .sync-btn { background: #16a34a; color: #fff; border: none; border-radius: 8px; padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
   .install-btn { display: none; background: #f59e0b; color: #0f172a; border: none; border-radius: 8px; padding: 7px 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
-
-  .nav-tabs {
-    max-width: 540px;
-    margin: 10px auto 0;
-    padding: 0 12px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-  }
-  .tab-btn {
-    padding: 10px 6px;
-    border: 1.5px solid var(--line);
-    border-radius: 10px;
-    background: var(--card);
-    color: var(--brand);
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-  .tab-btn.active {
-    background: var(--brand);
-    color: #fff;
-    border-color: var(--brand);
-    box-shadow: 0 3px 8px rgba(20, 54, 93, 0.25);
-  }
-
+  .nav-tabs { max-width: 540px; margin: 10px auto 0; padding: 0 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .tab-btn { padding: 10px 6px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--card); color: var(--brand); font-size: 12px; font-weight: 800; cursor: pointer; }
+  .tab-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
   .container { max-width: 540px; margin: 10px auto; padding: 0 12px 44px; }
-
-  .install-banner {
-    display: none;
-    background: #fffbeb;
-    border: 1.5px solid #f59e0b;
-    color: #78350f;
-    border-radius: 12px;
-    padding: 10px 12px;
-    margin-bottom: 12px;
-    font-size: 13px;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
+  .install-banner { display: none; background: #fffbeb; border: 1.5px solid #f59e0b; color: #78350f; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 13px; justify-content: space-between; align-items: center; gap: 8px; }
   .install-banner button { background: var(--brand); color: #fff; border: none; border-radius: 8px; padding: 7px 12px; font-weight: 700; font-size: 12px; cursor: pointer; }
-
-  .settings-box {
-    display: none;
-    background: var(--card);
-    border: 1.5px solid var(--line);
-    border-radius: 12px;
-    padding: 14px;
-    margin-bottom: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-  }
+  .settings-box { display: none; background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
   .settings-box input { width: 100%; padding: 10px; border: 1.5px solid #94a3b8; border-radius: 8px; font-size: 13px; margin: 6px 0 10px; }
   .btn-url { background: var(--brand); color: #fff; border: none; border-radius: 8px; padding: 9px 15px; font-weight: 700; cursor: pointer; }
-
-  .section-banner {
-    background: linear-gradient(135deg, #14365d, #0f766e);
-    color: #fff;
-    border-radius: 12px;
-    padding: 12px 14px;
-    margin-bottom: 10px;
-    box-shadow: 0 3px 10px rgba(15,23,42,0.14);
-  }
+  .section-banner { background: linear-gradient(135deg, #0f294a, #1d4ed8); color: #fff; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
   .section-banner h2 { margin: 0; font-size: 16px; font-weight: 800; }
-  .section-banner small { color: #d1fae5; font-size: 11px; font-weight: 700; }
-
-  .card {
-    background: linear-gradient(165deg, #0f766e, #115e59);
-    color: #fff;
-    border-radius: 14px;
-    padding: 15px;
-    box-shadow: 0 6px 18px rgba(15,23,42,0.16);
-  }
-  .card h2 { margin: 0 0 12px; font-size: 16px; font-weight: 800; text-align: center; letter-spacing: 0.4px; }
-
-  .mode-switch {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    background: rgba(0,0,0,0.22);
-    padding: 4px;
-    border-radius: 10px;
-    margin-bottom: 12px;
-  }
+  .section-banner small { color: #dbeafe; font-size: 11px; font-weight: 700; }
+  .card { background: linear-gradient(165deg, #0f294a, #1e3a8a); color: #fff; border-radius: 14px; padding: 15px; box-shadow: 0 6px 18px rgba(15,23,42,0.16); }
+  .card h2 { margin: 0 0 12px; font-size: 16px; font-weight: 800; text-align: center; }
+  .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: rgba(0,0,0,0.25); padding: 4px; border-radius: 10px; margin-bottom: 12px; }
   .mode-btn { padding: 9px 6px; border: none; border-radius: 7px; background: transparent; color: #e2e8f0; font-size: 12px; font-weight: 800; cursor: pointer; }
-  .mode-btn.active { background: #fff; color: var(--brand); box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
-
+  .mode-btn.active { background: #fff; color: var(--brand); }
   .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .field { margin-bottom: 10px; }
-  .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #f0fdfa; }
+  .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #eff6ff; }
   .input-group { display: flex; gap: 6px; }
-  .field input, .field select {
-    width: 100%;
-    padding: 11px;
-    border-radius: 8px;
-    border: none;
-    font-size: 15px;
-    font-weight: 700;
-    text-align: center;
-    background: #fff;
-    color: var(--ink);
-  }
+  .field input, .field select { width: 100%; padding: 11px; border-radius: 8px; border: none; font-size: 15px; font-weight: 700; text-align: center; background: #fff; color: var(--ink); }
   .picker-input { cursor: pointer; caret-color: transparent; }
-  .mini-btn { background: var(--brand); color: #fff; border: none; border-radius: 8px; padding: 0 12px; font-size: 14px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+  .mini-btn { background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0 12px; font-size: 14px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
   .preview-box { background: #dcfce7 !important; color: #991b1b !important; }
-
-  .btn-save { width: 100%; background: #22c55e; color: #052e16; border: none; border-radius: 10px; padding: 13px; font-size: 16px; font-weight: 900; cursor: pointer; margin-top: 6px; }
-  .btn-clear { width: 100%; background: #facc15; color: #0f172a; border: none; border-radius: 10px; padding: 10px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 8px; }
+  .btn-save { width: 100%; background: #16a34a; color: #fff; border: none; border-radius: 10px; padding: 13px; font-size: 16px; font-weight: 900; cursor: pointer; margin-top: 6px; }
+  .btn-clear { width: 100%; background: #f59e0b; color: #0f172a; border: none; border-radius: 10px; padding: 10px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 8px; }
   .status { margin-top: 10px; text-align: center; font-size: 13px; font-weight: 700; min-height: 20px; color: #fef08a; }
-
   .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
   .kpi-card { border-radius: 12px; padding: 13px 14px; color: #fff; box-shadow: 0 4px 12px rgba(15,23,42,0.12); }
   .kpi-card small { display: block; font-size: 11px; font-weight: 800; opacity: 0.92; text-transform: uppercase; }
-  .kpi-card .val { font-size: 25px; font-weight: 900; margin: 4px 0 2px; }
+  .kpi-card .val { font-size: 24px; font-weight: 900; margin: 4px 0 2px; }
   .kpi-card .sub { font-size: 11px; opacity: 0.92; }
-  .kpi-green { background: linear-gradient(135deg, #16a34a, #15803d); }
-  .kpi-blue { background: linear-gradient(135deg, #0284c7, #14365d); }
-  .kpi-teal { background: linear-gradient(135deg, #0d9488, #0f766e); }
-  .kpi-orange { background: linear-gradient(135deg, #ea580c, #c2410c); }
-
+  .kpi-navy { background: linear-gradient(135deg, #0f294a, #1e3a8a); }
+  .kpi-blue { background: linear-gradient(135deg, #1d4ed8, #0284c7); }
+  .kpi-orange { background: linear-gradient(135deg, #d97706, #b45309); }
+  .kpi-white { background: #ffffff; color: #0f294a; border: 1.5px solid var(--line); }
   .do-mini-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-  .do-mini-card { background: var(--card); border-radius: 10px; padding: 11px 8px; text-align: center; box-shadow: 0 2px 7px rgba(0,0,0,0.07); border-top: 4px solid #0284c7; }
+  .do-mini-card { background: var(--card); border-radius: 10px; padding: 11px 8px; text-align: center; border-top: 4px solid #0284c7; }
   .do-mini-card.pend { border-top-color: #d97706; }
   .do-mini-card.ok { border-top-color: #16a34a; }
   .do-mini-card b { display: block; font-size: 21px; font-weight: 900; }
   .do-mini-card span { font-size: 10px; font-weight: 800; color: var(--muted); }
-
-  .dash-box, .recent {
-    background: var(--card);
-    border-radius: 12px;
-    padding: 13px;
-    margin-bottom: 12px;
-    margin-top: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-    border: 1px solid #e2e8f0;
-  }
+  .dash-box, .recent { background: var(--card); border-radius: 12px; padding: 13px; margin-bottom: 12px; margin-top: 12px; border: 1px solid #e2e8f0; }
   .dash-box-head, .recent-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; }
   .dash-box-head h3, .recent-head h3 { margin: 0; font-size: 14px; font-weight: 800; color: var(--brand); }
   .dash-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
@@ -192,49 +75,41 @@
   .dash-cal-group input { flex: 1; min-width: 0; padding: 9px 6px; border: 1.5px solid var(--line); border-radius: 8px; font-size: 12px; font-weight: 700; text-align: center; background: #f8fafc; cursor: pointer; caret-color: transparent; }
   .dash-cal-btn { background: var(--brand); color: #fff; border: none; border-radius: 8px; padding: 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
   .dash-clr-btn { background: #e2e8f0; color: var(--ink); border: none; border-radius: 8px; padding: 9px 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
-
   .chk-row { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 7px 9px; cursor: pointer; }
   .chk-row input { width: auto; margin: 0; transform: scale(1.15); }
-
   .dash-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .dash-btn-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .btn-rep-photo { width: 100%; background: var(--brand); color: #fff; border: none; border-radius: 8px; padding: 10px 6px; font-size: 12px; font-weight: 800; cursor: pointer; }
   .btn-wa-sum { width: 100%; background: #16a34a; color: #fff; border: none; border-radius: 8px; padding: 10px 6px; font-size: 12px; font-weight: 800; cursor: pointer; }
-  .btn-party-wa { width: 100%; background: #0f766e; color: #fff; border: none; border-radius: 8px; padding: 10px 6px; font-size: 12px; font-weight: 800; cursor: pointer; }
-  .btn-pty-photo { width: 100%; background: #6d28d9; color: #fff; border: none; border-radius: 8px; padding: 11px 8px; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 7px; }
-
+  .btn-party-wa { width: 100%; background: #1e3a8a; color: #fff; border: none; border-radius: 8px; padding: 10px 6px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .btn-pty-photo { width: 100%; background: #0284c7; color: #fff; border: none; border-radius: 8px; padding: 11px 8px; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 7px; }
   .filter-inp { padding: 7px 9px; border: 1.5px solid var(--line); border-radius: 8px; font-size: 12px; width: 155px; }
   .item { border-bottom: 1px solid #e2e8f0; padding: 10px 4px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .item:last-child { border-bottom: none; }
   .item-click { cursor: pointer; border-radius: 8px; }
   .item-click:hover { background: #eff6ff; }
-
-  .grp-tag { display: inline-block; background: #e6fffa; color: #0f766e; border: 1px solid #99f6e4; border-radius: 5px; padding: 2px 6px; font-size: 10px; font-weight: 700; margin-top: 3px; margin-right: 4px; }
+  .grp-tag { display: inline-block; background: #eff6ff; color: var(--brand); border: 1px solid #bfdbfe; border-radius: 5px; padding: 2px 6px; font-size: 10px; font-weight: 700; margin-top: 3px; margin-right: 4px; }
   .do-tag { display: inline-block; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 5px; padding: 2px 6px; font-size: 10px; font-weight: 700; margin-top: 3px; }
   .prio-high { display: inline-block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; border-radius: 5px; padding: 1px 6px; font-size: 10px; font-weight: 800; margin-left: 4px; }
   .prio-med { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; border-radius: 5px; padding: 1px 6px; font-size: 10px; font-weight: 800; margin-left: 4px; }
-
   .st-toggle-ok { background: #dcfce7; color: #166534; border: 1.5px solid #86efac; border-radius: 6px; padding: 5px 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
   .st-toggle-part { background: #e0f2fe; color: #0369a1; border: 1.5px solid #7dd3fc; border-radius: 6px; padding: 5px 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
   .st-toggle-pend { background: #fef3c7; color: #92400e; border: 1.5px solid #fcd34d; border-radius: 6px; padding: 5px 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
-
   .item-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; flex-shrink: 0; width: 152px; }
-  .btn-grp-send { grid-column: 1 / -1; background: #0f766e; color: #fff; border: none; border-radius: 6px; padding: 6px 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
-  .btn-slip { background: #128C7E; color: #fff; border: none; border-radius: 6px; padding: 6px; font-size: 10px; font-weight: 800; cursor: pointer; }
+  .btn-grp-send { grid-column: 1 / -1; background: var(--brand); color: #fff; border: none; border-radius: 6px; padding: 6px 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
+  .btn-slip { background: #1d4ed8; color: #fff; border: none; border-radius: 6px; padding: 6px; font-size: 10px; font-weight: 800; cursor: pointer; }
   .btn-wa { background: #16a34a; color: #fff; border: none; border-radius: 6px; padding: 6px; font-size: 10px; font-weight: 800; cursor: pointer; }
   .btn-edit { background: #0284c7; color: #fff; border: none; border-radius: 6px; padding: 5px 8px; font-size: 10px; font-weight: 800; cursor: pointer; }
   .btn-del { background: #dc3545; color: #fff; border: none; border-radius: 6px; padding: 5px 8px; font-size: 10px; font-weight: 800; cursor: pointer; }
   .do-row-btns { display: flex; gap: 5px; justify-content: flex-end; margin-top: 5px; }
-
   .party-row { padding: 8px 0; border-bottom: 1px solid #f1f5f9; }
   .party-row:last-child { border-bottom: none; }
   .party-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
   .bar-bg { width: 100%; height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
-  .bar-fill { height: 100%; background: linear-gradient(90deg, #0d9488, #14365d); border-radius: 99px; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, #1d4ed8, #0f294a); border-radius: 99px; }
   .party-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 3px; }
-
   .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 60; justify-content: center; align-items: center; padding: 14px; }
-  .modal-card { background: #fff; color: var(--ink); width: 100%; max-width: 420px; border-radius: 14px; padding: 15px; box-shadow: 0 12px 30px rgba(0,0,0,0.3); max-height: 92vh; overflow-y: auto; }
+  .modal-card { background: #fff; color: var(--ink); width: 100%; max-width: 420px; border-radius: 14px; padding: 15px; max-height: 92vh; overflow-y: auto; }
   .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
   .modal-head h3 { margin: 0; font-size: 15px; font-weight: 800; color: var(--brand); }
   .close-x { background: #dc3545; color: #fff; border: none; border-radius: 7px; padding: 5px 10px; font-weight: 800; cursor: pointer; }
@@ -242,8 +117,6 @@
   .popup-list { max-height: 250px; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; }
   .popup-option { padding: 11px 13px; border-bottom: 1px solid #f1f5f9; font-size: 14px; font-weight: 700; cursor: pointer; }
   .popup-option:hover, .popup-option.active { background: var(--brand-2); color: #fff; }
-  .popup-option:last-child { border-bottom: none; }
-
   .cal-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
   .cal-nav button { background: var(--brand); color: #fff; border: none; border-radius: 7px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
   .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
@@ -251,7 +124,6 @@
   .cal-day { padding: 8px 0; border: none; border-radius: 7px; background: #f8fafc; font-weight: 700; font-size: 13px; cursor: pointer; }
   .cal-day:hover { background: var(--brand-2); color: #fff; }
   .cal-today { background: #16a34a; color: #fff; }
-
   .slip-img-wrap { text-align: center; max-height: 360px; overflow-y: auto; border: 1px solid var(--line); border-radius: 9px; padding: 6px; background: #f8fafc; margin-bottom: 10px; }
   .slip-img-wrap img { max-width: 100%; height: auto; border-radius: 4px; }
   .slip-cfg-box { background: #f1f5f9; border-radius: 9px; padding: 9px; margin-bottom: 8px; }
@@ -265,12 +137,10 @@
 </head>
 <body>
 <img id="slipLogoSource" src="./logo.png" alt="" style="display:none;" onload="this.dataset.ok='1'" onerror="if(!this.dataset.tryJpg){this.dataset.tryJpg='1';this.src='./logo.jpg';}">
+<img id="slipSigSource" src="./signature.png" alt="" style="display:none;" onload="this.dataset.ok='1'">
 
 <div class="header">
-  <div>
-    <h1>HANUMAN TRANSPORT</h1>
-    <small id="syncMeta">PAVATI & D.O. ENTRY • MALEGAON</small>
-  </div>
+  <div><h1>HANUMAN TRANSPORT</h1><small id="syncMeta">PAVATI & D.O. ENTRY • MALEGAON</small></div>
   <div class="hdr-btns">
     <button type="button" class="install-btn" id="hdrInstallBtn" onclick="triggerInstallApp()">📲 INSTALL</button>
     <button type="button" class="sync-btn" onclick="pullFromCloud(false)">🔄 SYNC</button>
@@ -285,850 +155,204 @@
 </div>
 
 <div class="container">
-  <div class="install-banner" id="installBanner">
-    <span><b>Hanuman Transport</b> apne mobile ki Home Screen par install karein!</span>
-    <button type="button" onclick="triggerInstallApp()">Install App</button>
-  </div>
-
-  <div class="settings-box" id="settingsBox">
-    <label style="font-size:13px;font-weight:800;">Google Apps Script Web App URL:</label>
-    <input type="text" id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
-    <button type="button" class="btn-url" onclick="saveApiUrl()">Save URL</button>
-  </div>
+  <div class="install-banner" id="installBanner"><span><b>Hanuman Transport</b> Home Screen par install karein!</span><button type="button" onclick="triggerInstallApp()">Install App</button></div>
+  <div class="settings-box" id="settingsBox"><label style="font-size:13px;font-weight:800;">Google Apps Script Web App URL:</label><input type="text" id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec"><button type="button" class="btn-url" onclick="saveApiUrl()">Save URL</button></div>
 
   <div id="entryView">
     <div class="card">
-      <div class="mode-switch">
-        <button type="button" class="mode-btn active" id="modePavatiBtn" onclick="setEntryMode('PAVATI')">OPEN BALE PAVATI</button>
-        <button type="button" class="mode-btn" id="modeDoBtn" onclick="setEntryMode('DO')">D.O. ENTRY</button>
-      </div>
+      <div class="mode-switch"><button type="button" class="mode-btn active" id="modePavatiBtn" onclick="setEntryMode('PAVATI')">OPEN BALE PAVATI</button><button type="button" class="mode-btn" id="modeDoBtn" onclick="setEntryMode('DO')">D.O. ENTRY</button></div>
       <h2 id="formHeading">OPEN BALE PAVATI ENTRY</h2>
-
       <div class="row-2">
-        <div class="field">
-          <label>Date (Calendar 📅)</label>
-          <div class="input-group">
-            <input type="text" id="v_date" readonly inputmode="none" tabindex="-1" onfocus="this.blur()" class="picker-input" onpointerdown="event.preventDefault(); openCalendarPopup('entry');" onclick="openCalendarPopup('entry')">
-            <button type="button" class="mini-btn" onclick="openCalendarPopup('entry')">📅</button>
-          </div>
-        </div>
-        <div class="field">
-          <label id="docNoLabel">Pavati No. (Unique Serial)</label>
-          <input type="text" id="p_no" placeholder="1" onkeydown="handleEnter(event, 'bales')">
-        </div>
+        <div class="field"><label>Date (Calendar 📅)</label><div class="input-group"><input type="text" id="v_date" readonly inputmode="none" tabindex="-1" onfocus="this.blur()" class="picker-input" onpointerdown="event.preventDefault(); openCalendarPopup('entry');" onclick="openCalendarPopup('entry')"><button type="button" class="mini-btn" onclick="openCalendarPopup('entry')">📅</button></div></div>
+        <div class="field"><label id="docNoLabel">Pavati No. (Unique Serial)</label><input type="text" id="p_no" placeholder="1" onkeydown="handleEnter(event, 'bales')"></div>
       </div>
-
-      <div class="field">
-        <label>Party Name (Tap for List)</label>
-        <div class="input-group">
-          <input type="text" id="party" readonly inputmode="none" tabindex="-1" onfocus="this.blur()" class="picker-input" placeholder="Tap for Party List" onpointerdown="event.preventDefault(); openSearchPopup('party');" onclick="openSearchPopup('party')">
-          <button type="button" class="mini-btn" onclick="openSearchPopup('party')">🔍</button>
-        </div>
-      </div>
-
+      <div class="field"><label>Party Name (Tap for List)</label><div class="input-group"><input type="text" id="party" readonly inputmode="none" tabindex="-1" onfocus="this.blur()" class="picker-input" placeholder="Tap for Party List" onpointerdown="event.preventDefault(); openSearchPopup('party');" onclick="openSearchPopup('party')"><button type="button" class="mini-btn" onclick="openSearchPopup('party')">🔍</button></div></div>
       <div class="row-2">
-        <div class="field">
-          <label>Token No (Tap for List)</label>
-          <div class="input-group">
-            <input type="text" id="token" readonly inputmode="none" tabindex="-1" onfocus="this.blur()" class="picker-input" placeholder="Tap for Token" onpointerdown="event.preventDefault(); openSearchPopup('token');" onclick="openSearchPopup('token')">
-            <button type="button" class="mini-btn" onclick="openSearchPopup('token')">🔍</button>
-          </div>
-        </div>
-        <div class="field">
-          <label>Quality (Tap for List)</label>
-          <div class="input-group">
-            <input type="text" id="quality" readonly inputmode="none" tabindex="-1" onfocus="this.blur()" class="picker-input" placeholder="Tap for Quality" onpointerdown="event.preventDefault(); openSearchPopup('quality');" onclick="openSearchPopup('quality')">
-            <button type="button" class="mini-btn" onclick="openSearchPopup('quality')">🔍</button>
-          </div>
-        </div>
+        <div class="field"><label>Token No</label><div class="input-group"><input type="text" id="token" readonly inputmode="none" tabindex="-1" onfocus="this.blur()" class="picker-input" placeholder="Tap for Token" onpointerdown="event.preventDefault(); openSearchPopup('token');" onclick="openSearchPopup('token')"><button type="button" class="mini-btn" onclick="openSearchPopup('token')">🔍</button></div></div>
+        <div class="field"><label>Quality</label><div class="input-group"><input type="text" id="quality" readonly inputmode="none" tabindex="-1" onfocus="this.blur()" class="picker-input" placeholder="Tap for Quality" onpointerdown="event.preventDefault(); openSearchPopup('quality');" onclick="openSearchPopup('quality')"><button type="button" class="mini-btn" onclick="openSearchPopup('quality')">🔍</button></div></div>
       </div>
-
       <div class="row-2">
-        <div class="field">
-          <label>Total Bales</label>
-          <input type="number" id="bales" inputmode="numeric" oninput="calcBales()" onkeydown="handleEnter(event, 'start_no')">
-        </div>
-        <div class="field">
-          <label>Start Bale No (Optional)</label>
-          <input type="number" id="start_no" inputmode="numeric" oninput="calcBales()" onkeydown="handleEnter(event, 'bale_no')">
-        </div>
+        <div class="field"><label>Total Bales</label><input type="number" id="bales" inputmode="numeric" oninput="calcBales()" onkeydown="handleEnter(event, 'start_no')"></div>
+        <div class="field"><label>Start Bale No</label><input type="number" id="start_no" inputmode="numeric" oninput="calcBales()" onkeydown="handleEnter(event, 'bale_no')"></div>
       </div>
-
       <div class="row-2">
-        <div class="field">
-          <label>Bale No (Auto / Manual)</label>
-          <input type="text" id="bale_no" class="preview-box" placeholder="e.g. 1 to 5" onkeydown="handleThanOrTempoNext(event)">
-        </div>
-        <div class="field">
-          <label id="thanOrTempoLabel">Than</label>
-          <div class="input-group">
-            <input type="text" id="than" placeholder="e.g. 80" onkeydown="handleThanEnter(event)">
-            <button type="button" class="mini-btn" id="tempoPopBtn" style="display:none;" onpointerdown="event.preventDefault(); openSearchPopup('tempo');" onclick="openSearchPopup('tempo')">🔍</button>
-          </div>
-        </div>
+        <div class="field"><label>Bale No</label><input type="text" id="bale_no" class="preview-box" placeholder="e.g. 1 to 5" onkeydown="handleThanOrTempoNext(event)"></div>
+        <div class="field"><label id="thanOrTempoLabel">Than</label><div class="input-group"><input type="text" id="than" placeholder="e.g. 80" onkeydown="handleThanEnter(event)"><button type="button" class="mini-btn" id="tempoPopBtn" style="display:none;" onpointerdown="event.preventDefault(); openSearchPopup('tempo');" onclick="openSearchPopup('tempo')">🔍</button></div></div>
       </div>
-
-      <div id="doExtraFields" style="display:none;">
-        <div class="field">
-          <label>Press Name (Tap for List)</label>
-          <div class="input-group">
-            <input type="text" id="press_name" readonly inputmode="none" tabindex="-1" onfocus="this.blur()" class="picker-input" placeholder="Tap for Press" onpointerdown="event.preventDefault(); openSearchPopup('press');" onclick="openSearchPopup('press')">
-            <button type="button" class="mini-btn" onclick="openSearchPopup('press')">🔍</button>
-          </div>
-        </div>
-      </div>
-
+      <div id="doExtraFields" style="display:none;"><div class="field"><label>Press Name</label><div class="input-group"><input type="text" id="press_name" readonly inputmode="none" tabindex="-1" onfocus="this.blur()" class="picker-input" placeholder="Tap for Press" onpointerdown="event.preventDefault(); openSearchPopup('press');" onclick="openSearchPopup('press')"><button type="button" class="mini-btn" onclick="openSearchPopup('press')">🔍</button></div></div></div>
       <button type="button" class="btn-save" id="saveBtn" onclick="submitEntry()">SAVE PAVATI & SYNC</button>
       <button type="button" class="btn-clear" onclick="clearForm()">CLEAR</button>
       <div class="status" id="statusMsg"></div>
     </div>
-
-    <div class="recent">
-      <div class="recent-head">
-        <h3 id="recentHeading">Recent Open Entries</h3>
-        <input type="text" id="dataFilterInp" class="filter-inp" placeholder="Search Party / Token / No..." oninput="renderRecent()">
-      </div>
-      <div id="recentList"><div style="color:#64748b;font-size:13px;">Data load ho raha hai...</div></div>
-    </div>
+    <div class="recent"><div class="recent-head"><h3 id="recentHeading">Recent Open Entries</h3><input type="text" id="dataFilterInp" class="filter-inp" placeholder="Search..." oninput="renderRecent()"></div><div id="recentList"></div></div>
   </div>
 
   <div id="dashView" style="display:none;">
-    <div class="section-banner">
-      <h2>HANUMAN TRANSPORT — DASHBOARD</h2>
-      <small>MALEGAON • LIVE BALES & REGISTER REPORT</small>
-    </div>
-
+    <div class="section-banner"><h2>HANUMAN TRANSPORT — DASHBOARD</h2><small>MALEGAON • NAVY BLUE & WHITE SUMMARY</small></div>
     <div class="kpi-grid">
-      <div class="kpi-card kpi-green"><small>Today Bales</small><div class="val" id="kpiTodayBales">0</div><div class="sub" id="kpiTodayCount">0</div></div>
-      <div class="kpi-card kpi-blue"><small>This Month Bales</small><div class="val" id="kpiMonthBales">0</div><div class="sub" id="kpiMonthCount">0</div></div>
-      <div class="kpi-card kpi-teal"><small>Total Bales (All)</small><div class="val" id="kpiTotalBales">0</div><div class="sub" id="kpiTotalCount">0</div></div>
-      <div class="kpi-card kpi-orange"><small>DO OK / Pending Bales</small><div class="val" id="kpiReportStatus">0 / 0</div><div class="sub" id="kpiTopParty">Top: -</div></div>
+      <div class="kpi-card kpi-navy"><small>Today Bales</small><div class="val" id="kpiTodayBales">0</div><div class="sub" id="kpiTodayCount">0</div></div>
+      <div class="kpi-card kpi-blue"><small>Monthly Bales</small><div class="val" id="kpiMonthBales">0</div><div class="sub" id="kpiMonthCount">0</div></div>
+      <div class="kpi-card kpi-navy"><small>Total Bales</small><div class="val" id="kpiTotalBales">0</div><div class="sub" id="kpiTotalCount">0</div></div>
+      <div class="kpi-card kpi-orange"><small>DO Pending</small><div class="val" id="kpiReportStatus">0</div><div class="sub" id="kpiTopParty">Top: -</div></div>
+      <div class="kpi-card kpi-white"><small>Total Entries</small><div class="val" id="kpiEntriesVal">0</div><div class="sub">Pavati + DO</div></div>
+      <div class="kpi-card kpi-white"><small>Active Parties</small><div class="val" id="kpiPartiesVal">0</div><div class="sub">Unique Parties</div></div>
     </div>
-
     <div class="dash-box">
-      <div class="dash-box-head">
-        <h3>Register Report Photo & Filter</h3>
-        <button type="button" class="mini-btn" style="padding:6px 10px;font-size:12px;" onclick="resetDashFilters()">ALL</button>
-      </div>
+      <div class="dash-box-head"><h3>Register Report Photo & Filter</h3><button type="button" class="mini-btn" style="padding:6px 10px;font-size:12px;" onclick="resetDashFilters()">ALL</button></div>
       <div class="dash-filters">
-        <select id="dashTypeFilter" onchange="renderDashboard()">
-          <option value="ALL">ALL TYPES (PAVATI + D.O.)</option>
-          <option value="PAVATI">OPEN BALE PAVATI ONLY</option>
-          <option value="DO">D.O. ENTRY ONLY</option>
-        </select>
-        <select id="dashStatusFilter" onchange="renderDashboard()">
-          <option value="ALL">ALL STATUS</option>
-          <option value="OK">OK ONLY</option>
-          <option value="PARTIAL">PARTIAL ONLY</option>
-          <option value="PENDING">PENDING ONLY</option>
-        </select>
+        <select id="dashTypeFilter" onchange="renderDashboard()"><option value="ALL">ALL TYPES</option><option value="PAVATI">PAVATI ONLY</option><option value="DO">D.O. ONLY</option></select>
+        <select id="dashStatusFilter" onchange="renderDashboard()"><option value="ALL">ALL STATUS</option><option value="OK">OK</option><option value="PARTIAL">PARTIAL</option><option value="PENDING">PENDING</option></select>
       </div>
       <div class="dash-filters">
         <select id="dashPartyFilter" onchange="renderDashboard()"><option value="ALL">ALL PARTIES</option></select>
-        <div class="dash-cal-group">
-          <input type="text" id="dashDateFilter" readonly inputmode="none" tabindex="-1" onfocus="this.blur()" placeholder="ALL DATES" onpointerdown="event.preventDefault(); openCalendarPopup('dash');" onclick="openCalendarPopup('dash')">
-          <button type="button" class="dash-cal-btn" onclick="openCalendarPopup('dash')">📅</button>
-          <button type="button" class="dash-clr-btn" onclick="clearDashDate()">✕</button>
-        </div>
+        <div class="dash-cal-group"><input type="text" id="dashDateFilter" readonly inputmode="none" tabindex="-1" onfocus="this.blur()" placeholder="ALL DATES" onpointerdown="event.preventDefault(); openCalendarPopup('dash');" onclick="openCalendarPopup('dash')"><button type="button" class="dash-cal-btn" onclick="openCalendarPopup('dash')">📅</button><button type="button" class="dash-clr-btn" onclick="clearDashDate()">✕</button></div>
       </div>
       <div id="dashFilteredSummary" style="font-size:13px;font-weight:800;color:var(--brand);margin-bottom:8px;">Filtered: 0 • 0 Bales</div>
-      <div class="dash-btn-row">
-        <button type="button" class="btn-rep-photo" onclick="openRegisterReportModal()">🖼️ REPORT PHOTO</button>
-        <button type="button" class="btn-wa-sum" onclick="sendDashboardWhatsApp()">💬 WA TEXT REPORT</button>
-      </div>
+      <div class="dash-btn-row"><button type="button" class="btn-rep-photo" onclick="openRegisterReportModal()">🖼️ REPORT PHOTO</button><button type="button" class="btn-wa-sum" onclick="sendDashboardWhatsApp()">💬 WA TEXT REPORT</button></div>
     </div>
-
-    <div class="dash-box">
-      <div class="dash-box-head"><h3>Party-Wise Bales Summary</h3><small style="color:var(--muted);font-weight:700;">Highest First</small></div>
-      <div id="dashPartyList"><div style="color:var(--muted);font-size:13px;">Data nahi hai.</div></div>
-    </div>
-
-    <div class="dash-box">
-      <div class="dash-box-head"><h3>Date-Wise Bales Summary</h3><small style="color:var(--muted);font-weight:700;">Latest First</small></div>
-      <div id="dashDateList"><div style="color:var(--muted);font-size:13px;">Data nahi hai.</div></div>
-    </div>
+    <div class="dash-box"><div class="dash-box-head"><h3>Party Performance Dashboard</h3><small style="color:var(--muted);font-weight:700;">Highest First</small></div><div id="dashPartyList"></div></div>
+    <div class="dash-box"><div class="dash-box-head"><h3>Date-Wise Bales Summary</h3><small style="color:var(--muted);font-weight:700;">Latest First</small></div><div id="dashDateList"></div></div>
   </div>
 
   <div id="doReportView" style="display:none;">
-    <div class="section-banner">
-      <h2>HANUMAN TRANSPORT — DO REPORT</h2>
-      <small>PARTY-WISE & ALL DO • NEXT-DAY OK AUTO-HIDE</small>
-    </div>
-
+    <div class="section-banner"><h2>HANUMAN TRANSPORT — DO REPORT</h2><small>PARTY-WISE & ALL DO • NEXT-DAY OK AUTO-HIDE</small></div>
     <div class="do-mini-kpis">
       <div class="do-mini-card"><b id="doKpiTotal">0</b><span>TOTAL DO BALES</span></div>
       <div class="do-mini-card pend"><b id="doKpiPending">0</b><span>PENDING BALES</span></div>
       <div class="do-mini-card ok"><b id="doKpiOk">0</b><span>OK BALES</span></div>
     </div>
-
     <div class="dash-box">
-      <div class="dash-box-head"><h3>Filters & Smart DO Actions</h3><span style="font-size:12px;font-weight:800;color:var(--part);" id="doTabBadge">0 DO</span></div>
-      <div class="dash-filters">
-        <select id="doStatusFilter" onchange="renderDoReportTab()">
-          <option value="ALL">ALL DO</option>
-          <option value="PENDING">PENDING BALES ONLY</option>
-          <option value="PARTIAL">PARTIAL (OK + PENDING)</option>
-          <option value="OK">FULL OK ONLY</option>
-        </select>
-        <select id="doPressFilter" onchange="renderDoReportTab()"><option value="ALL">ALL PRESS</option></select>
-      </div>
-      <div class="dash-filters">
-        <select id="doPartyFilter" onchange="renderDoReportTab()" style="grid-column:1 / -1;"><option value="ALL">ALL PARTIES</option></select>
-      </div>
-      <div class="dash-filters">
-        <div class="dash-cal-group">
-          <input type="text" id="doDateFilter" readonly inputmode="none" tabindex="-1" onfocus="this.blur()" placeholder="ALL DATES" onpointerdown="event.preventDefault(); openCalendarPopup('do');" onclick="openCalendarPopup('do')">
-          <button type="button" class="dash-cal-btn" onclick="openCalendarPopup('do')">📅</button>
-          <button type="button" class="dash-clr-btn" onclick="clearDoDate()">✕</button>
-        </div>
-        <label class="chk-row"><input type="checkbox" id="doShowOldOk" onchange="renderDoReportTab()"><span>Show Old OK</span></label>
-      </div>
-      <div class="dash-filters">
-        <input type="text" id="doSearchInp" placeholder="Search DO / Party / Token / Press..." oninput="renderDoReportTab()" style="grid-column:1 / -1;">
-      </div>
-      <div id="doTabSummary" style="font-size:13px;font-weight:800;color:var(--brand);margin-bottom:8px;">Showing: 0 DO • Total: 0 • OK: 0 • Pending: 0</div>
-      <div class="dash-btn-row-3">
-        <button type="button" class="btn-rep-photo" style="background:var(--part);" onclick="openDoReportPhoto()">🖼️ ALL DO PHOTO</button>
-        <button type="button" class="btn-wa-sum" onclick="sendDoReportWhatsApp()">💬 DO WA TEXT</button>
-        <button type="button" class="btn-party-wa" onclick="sendPartyWiseDoWhatsApp()">👥 PARTY WA</button>
-      </div>
+      <div class="dash-box-head"><h3>Filters & Smart DO Actions</h3><span style="font-size:12px;font-weight:800;color:var(--brand-2);" id="doTabBadge">0 DO</span></div>
+      <div class="dash-filters"><select id="doStatusFilter" onchange="renderDoReportTab()"><option value="ALL">ALL DO</option><option value="PENDING">PENDING</option><option value="PARTIAL">PARTIAL</option><option value="OK">OK</option></select><select id="doPressFilter" onchange="renderDoReportTab()"><option value="ALL">ALL PRESS</option></select></div>
+      <div class="dash-filters"><select id="doPartyFilter" onchange="renderDoReportTab()" style="grid-column:1 / -1;"><option value="ALL">ALL PARTIES</option></select></div>
+      <div class="dash-filters"><div class="dash-cal-group"><input type="text" id="doDateFilter" readonly inputmode="none" tabindex="-1" onfocus="this.blur()" placeholder="ALL DATES" onpointerdown="event.preventDefault(); openCalendarPopup('do');" onclick="openCalendarPopup('do')"><button type="button" class="dash-cal-btn" onclick="openCalendarPopup('do')">📅</button><button type="button" class="dash-clr-btn" onclick="clearDoDate()">✕</button></div><label class="chk-row"><input type="checkbox" id="doShowOldOk" onchange="renderDoReportTab()"><span>Show Old OK</span></label></div>
+      <div class="dash-filters"><input type="text" id="doSearchInp" placeholder="Search DO / Party / Token / Press..." oninput="renderDoReportTab()" style="grid-column:1 / -1;"></div>
+      <div id="doTabSummary" style="font-size:13px;font-weight:800;color:var(--brand);margin-bottom:8px;">Showing: 0 DO</div>
+      <div class="dash-btn-row-3"><button type="button" class="btn-rep-photo" onclick="openDoReportPhoto()">🖼️ ALL DO PHOTO</button><button type="button" class="btn-wa-sum" onclick="sendDoReportWhatsApp()">💬 DO WA TEXT</button><button type="button" class="btn-party-wa" onclick="sendPartyWiseDoWhatsApp()">👥 PARTY WA</button></div>
       <button type="button" class="btn-pty-photo" onclick="openPartyWiseDoPhoto()">📸 PARTY-WISE DO PHOTO</button>
     </div>
-
-    <div class="dash-box">
-      <div class="dash-box-head"><h3>Press-Wise DO Bales</h3><small style="color:var(--muted);font-weight:700;">OK vs Pending</small></div>
-      <div id="doPressSummaryList"><div style="color:var(--muted);font-size:13px;">Koi Press data nahi hai.</div></div>
-    </div>
-
-    <div class="dash-box">
-      <div class="dash-box-head"><h3>Party-Wise DO Report (Tap to Filter)</h3><small style="color:var(--muted);font-weight:700;">Pending First</small></div>
-      <div id="doPartySummaryList"><div style="color:var(--muted);font-size:13px;">Koi Party data nahi hai.</div></div>
-    </div>
-
-    <div class="dash-box">
-      <div class="dash-box-head"><h3>DO Entries (Tap Status for Token & Update)</h3><small style="color:var(--muted);font-weight:700;">Partial Allowed</small></div>
-      <div id="doReportList"><div style="color:var(--muted);font-size:13px;">Koi DO entry nahi hai.</div></div>
-    </div>
+    <div class="dash-box"><div class="dash-box-head"><h3>Press-Wise DO Bales</h3></div><div id="doPressSummaryList"></div></div>
+    <div class="dash-box"><div class="dash-box-head"><h3>Party-Wise DO Report</h3></div><div id="doPartySummaryList"></div></div>
+    <div class="dash-box"><div class="dash-box-head"><h3>DO Entries</h3></div><div id="doReportList"></div></div>
   </div>
 </div>
 
-<div class="modal-backdrop" id="editRecordModal" onclick="backdropClose(event, 'editRecordModal')">
-  <div class="modal-card">
-    <div class="modal-head"><h3 id="editModalTitle">Edit Entry</h3><button type="button" class="close-x" onclick="closeModal('editRecordModal')">✕</button></div>
-    <div class="slip-cfg-box">
-      <label>Date (DD/MM/YYYY):</label><input type="text" id="ed_date">
-      <label>Party Name:</label><input type="text" id="ed_party">
-      <label>Serial No. (Pavati / DO No.):</label><input type="text" id="ed_pno">
-      <label>Token No.:</label><input type="text" id="ed_token">
-      <label>Quality:</label><input type="text" id="ed_quality">
-      <label>Total Bales:</label><input type="number" id="ed_bales" min="1">
-      <label>Bale No:</label><input type="text" id="ed_bale_no">
-      <label id="ed_than_lbl">Than / Tempo:</label><input type="text" id="ed_than">
-      <div id="ed_press_wrap"><label>Press Name:</label><input type="text" id="ed_press"></div>
-    </div>
-    <button type="button" class="btn-save" style="margin-top:0;padding:12px;font-size:15px;" onclick="saveEditedRecord()">UPDATE ENTRY</button>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="doStatusModal" onclick="backdropClose(event, 'doStatusModal')">
-  <div class="modal-card">
-    <div class="modal-head"><h3 id="doStatusModalTitle">DO Report Status</h3><button type="button" class="close-x" onclick="closeModal('doStatusModal')">✕</button></div>
-    <div class="do-detail-box" id="doStatusDetailsBox"></div>
-    <div class="slip-cfg-box">
-      <label>Kitni Bales OK ho gayi hain? (0 se Total Bales ke beech):</label>
-      <input type="number" id="doOkBalesInput" min="0" inputmode="numeric" oninput="previewDoSplit()">
-      <div id="doSplitPreview" style="font-size:13px;font-weight:800;margin-top:4px;"></div>
-    </div>
-    <div class="slip-btns" style="margin-bottom:8px;">
-      <button type="button" style="background:#16a34a;" onclick="setAllDoOk()">ALL OK</button>
-      <button type="button" style="background:#d97706;" onclick="setAllDoPending()">ALL PENDING</button>
-    </div>
-    <button type="button" class="btn-save" style="margin-top:0;padding:12px;font-size:15px;" onclick="saveDoSplitStatus()">SAVE REPORT STATUS</button>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="searchModal" onclick="backdropClose(event, 'searchModal')">
-  <div class="modal-card">
-    <div class="modal-head"><h3 id="searchModalTitle">Search</h3><button type="button" class="close-x" onclick="closeModal('searchModal')">✕</button></div>
-    <input type="text" id="searchModalInput" class="search-box" placeholder="Tap here to type or search..." oninput="filterPopupList()" onkeydown="onPopupSearchKey(event)">
-    <div class="popup-list" id="searchPopupList"></div>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="calendarModal" onclick="backdropClose(event, 'calendarModal')">
-  <div class="modal-card">
-    <div class="modal-head"><h3>Select Date</h3><button type="button" class="close-x" onclick="closeModal('calendarModal')">✕</button></div>
-    <div class="cal-nav"><button type="button" onclick="changeCalMonth(-1)">&lt;</button><b id="calMonthTitle">Month Year</b><button type="button" onclick="changeCalMonth(1)">&gt;</button></div>
-    <div class="cal-grid" id="calGrid"></div>
-    <div style="margin-top:10px;text-align:center;"><button type="button" class="btn-url" style="background:#16a34a;width:100%;" onclick="pickTodayDate()">Today</button></div>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="slipModal" onclick="backdropClose(event, 'slipModal')">
-  <div class="modal-card">
-    <div class="modal-head"><h3 id="slipModalTitle">Open Pavati Slip & Group</h3><button type="button" class="close-x" onclick="closeModal('slipModal')">✕</button></div>
-    <div class="slip-img-wrap"><img id="slipPreviewImg" alt="Slip Preview"></div>
-    <div class="slip-cfg-box">
-      <label>Party WhatsApp Group Name:</label><input type="text" id="slipWaGroupName" placeholder="e.g. MTT Malegaon Group">
-      <label>WhatsApp No (Optional):</label><input type="tel" id="slipWaPhone" placeholder="10-digit WhatsApp No">
-    </div>
-    <div class="slip-btns">
-      <button type="button" style="background:#128C7E;" onclick="shareSlipPhotoOnly()">🖼️ SLIP PHOTO ONLY</button>
-      <button type="button" style="background:#16a34a;" onclick="sendSlipTextOnly()">💬 TEXT ONLY</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="reportPhotoModal" onclick="backdropClose(event, 'reportPhotoModal')">
-  <div class="modal-card">
-    <div class="modal-head"><h3 id="reportPhotoTitle">Register Ledger Report Photo</h3><button type="button" class="close-x" onclick="closeModal('reportPhotoModal')">✕</button></div>
-    <div class="slip-img-wrap" style="max-height:420px;"><img id="reportPreviewImg" alt="Register Report Preview"></div>
-    <div class="slip-btns">
-      <button type="button" style="background:#128C7E;" onclick="shareRegisterReportPhoto()">📤 SHARE PHOTO</button>
-      <button type="button" style="background:#14365d;" onclick="downloadRegisterReportPhoto()">⬇️ DOWNLOAD PNG</button>
-    </div>
-  </div>
-</div>
+<!-- MODALS -->
+<div class="modal-backdrop" id="editRecordModal" onclick="backdropClose(event, 'editRecordModal')"><div class="modal-card"><div class="modal-head"><h3 id="editModalTitle">Edit Entry</h3><button type="button" class="close-x" onclick="closeModal('editRecordModal')">✕</button></div><div class="slip-cfg-box"><label>Date:</label><input type="text" id="ed_date"><label>Party:</label><input type="text" id="ed_party"><label>Serial No.:</label><input type="text" id="ed_pno"><label>Token:</label><input type="text" id="ed_token"><label>Quality:</label><input type="text" id="ed_quality"><label>Total Bales:</label><input type="number" id="ed_bales" min="1"><label>Bale No:</label><input type="text" id="ed_bale_no"><label id="ed_than_lbl">Than / Tempo:</label><input type="text" id="ed_than"><div id="ed_press_wrap"><label>Press:</label><input type="text" id="ed_press"></div></div><button type="button" class="btn-save" onclick="saveEditedRecord()">UPDATE ENTRY</button></div></div>
+<div class="modal-backdrop" id="doStatusModal" onclick="backdropClose(event, 'doStatusModal')"><div class="modal-card"><div class="modal-head"><h3 id="doStatusModalTitle">DO Status</h3><button type="button" class="close-x" onclick="closeModal('doStatusModal')">✕</button></div><div class="do-detail-box" id="doStatusDetailsBox"></div><div class="slip-cfg-box"><label>OK Bales:</label><input type="number" id="doOkBalesInput" min="0" inputmode="numeric" oninput="previewDoSplit()"><div id="doSplitPreview" style="font-size:13px;font-weight:800;"></div></div><div class="slip-btns" style="margin-bottom:8px;"><button type="button" style="background:#16a34a;" onclick="setAllDoOk()">ALL OK</button><button type="button" style="background:#d97706;" onclick="setAllDoPending()">ALL PENDING</button></div><button type="button" class="btn-save" onclick="saveDoSplitStatus()">SAVE REPORT STATUS</button></div></div>
+<div class="modal-backdrop" id="searchModal" onclick="backdropClose(event, 'searchModal')"><div class="modal-card"><div class="modal-head"><h3 id="searchModalTitle">Search</h3><button type="button" class="close-x" onclick="closeModal('searchModal')">✕</button></div><input type="text" id="searchModalInput" class="search-box" placeholder="Tap here to type or search..." oninput="filterPopupList()" onkeydown="onPopupSearchKey(event)"><div class="popup-list" id="searchPopupList"></div></div></div>
+<div class="modal-backdrop" id="calendarModal" onclick="backdropClose(event, 'calendarModal')"><div class="modal-card"><div class="modal-head"><h3>Select Date</h3><button type="button" class="close-x" onclick="closeModal('calendarModal')">✕</button></div><div class="cal-nav"><button type="button" onclick="changeCalMonth(-1)">&lt;</button><b id="calMonthTitle"></b><button type="button" onclick="changeCalMonth(1)">&gt;</button></div><div class="cal-grid" id="calGrid"></div><div style="margin-top:10px;"><button type="button" class="btn-url" style="background:#16a34a;width:100%;" onclick="pickTodayDate()">Today</button></div></div></div>
+<div class="modal-backdrop" id="slipModal" onclick="backdropClose(event, 'slipModal')"><div class="modal-card"><div class="modal-head"><h3 id="slipModalTitle">Slip</h3><button type="button" class="close-x" onclick="closeModal('slipModal')">✕</button></div><div class="slip-img-wrap"><img id="slipPreviewImg" alt="Slip"></div><div class="slip-cfg-box"><label>WA Group:</label><input type="text" id="slipWaGroupName"><label>WA Phone:</label><input type="tel" id="slipWaPhone"></div><div class="slip-btns"><button type="button" style="background:#1d4ed8;" onclick="shareSlipPhotoOnly()">🖼️ SLIP PHOTO</button><button type="button" style="background:#16a34a;" onclick="sendSlipTextOnly()">💬 TEXT ONLY</button></div></div></div>
+<div class="modal-backdrop" id="reportPhotoModal" onclick="backdropClose(event, 'reportPhotoModal')"><div class="modal-card"><div class="modal-head"><h3 id="reportPhotoTitle">Report Photo</h3><button type="button" class="close-x" onclick="closeModal('reportPhotoModal')">✕</button></div><div class="slip-img-wrap" style="max-height:420px;"><img id="reportPreviewImg" alt="Report"></div><div class="slip-btns"><button type="button" style="background:#16a34a;" onclick="shareRegisterReportPhoto()">📤 SHARE</button><button type="button" style="background:#0f294a;" onclick="downloadRegisterReportPhoto()">⬇️ PNG</button></div></div></div>
 
 <script>
-const STORAGE_URL_KEY = "ht_sync_url";
-const STORAGE_MASTER_KEY = "ht_master_cache";
-const STORAGE_DATA_KEY = "ht_cloud_records";
-const STORAGE_PARTY_GRP_KEY = "ht_party_wa_groups";
-const STORAGE_PRESS_KEY = "ht_press_master";
-const STORAGE_TEMPO_KEY = "ht_tempo_master";
-const STORAGE_PENDING_KEY = "ht_pending_queue";
-const ACTION_PASSWORD = "1234";
-
-let entryMode = "PAVATI", calendarTarget = "entry", popupType = "", popupNextField = "", popupFiltered = [], popupActiveIdx = 0;
-let calYear = new Date().getFullYear(), calMonth = new Date().getMonth();
-let activeSlipItem = null, activeSlipDataUrl = "", activeSlipBlob = null, activeDoEditItem = null, activeEditRecord = null;
-let activeReportDataUrl = "", activeReportBlob = null, activeReportLabel = "Report";
-let recentOpenList = [], recentDoList = [], visibleDoRecords = [], dashFilteredRows = [], deferredInstallPrompt = null;
-
-function verifyActionPassword(label) {
-  const entered = prompt(`${label} ke liye Password daalein:`);
-  if (entered === null) return false;
-  if (String(entered).trim() !== ACTION_PASSWORD) {
-    alert("Galat Password! Action cancel kar diya gaya.");
-    return false;
-  }
-  return true;
-}
-
-function isDoRecord(r) { return Boolean(r) && String(r.entry_type || "PAVATI").toUpperCase() === "DO"; }
-
-function getDoSplit(r) {
-  const total = Math.max(0, parseInt(r && r.bales, 10) || 0);
-  const rawOk = r && r.ok_bales !== undefined && r.ok_bales !== null && r.ok_bales !== ""
-    ? parseInt(r.ok_bales, 10)
-    : (String(r && r.report_status || "").toUpperCase() === "OK" ? total : 0);
-  const ok = Math.max(0, Math.min(total, isNaN(rawOk) ? 0 : rawOk));
-  const pending = Math.max(0, total - ok);
-  let status = "PENDING";
-  if (total > 0 && ok >= total) status = "OK";
-  else if (ok > 0 && pending > 0) status = "PARTIAL";
-  return { total, ok, pending, status };
-}
-
-function formatDoPhotoStatusLabel(sp) {
-  if (!sp || sp.total <= 0) return "PENDING";
-  if (sp.ok >= sp.total) return "OK";
-  if (sp.ok <= 0) return "PENDING";
-  return `${sp.ok} OK / ${sp.pending} P`;
-}
-
-function shouldHideOkDoNextDay(r, showOldOk) {
-  if (showOldOk) return false;
-  const sp = getDoSplit(r);
-  if (sp.pending > 0 || sp.total <= 0) return false;
-  return String(r.v_date || "").trim() !== todayStr();
-}
-
-function setEntryMode(mode) {
-  entryMode = mode === "DO" ? "DO" : "PAVATI";
-  const isDo = entryMode === "DO";
-  const thanInp = document.getElementById("than");
-  const tempoBtn = document.getElementById("tempoPopBtn");
-  document.getElementById("modePavatiBtn").classList.toggle("active", !isDo);
-  document.getElementById("modeDoBtn").classList.toggle("active", isDo);
-  document.getElementById("formHeading").textContent = isDo ? "D.O. ENTRY" : "OPEN BALE PAVATI ENTRY";
-  document.getElementById("docNoLabel").textContent = isDo ? "DO NO. (Unique Serial)" : "Pavati No. (Unique Serial)";
-  document.getElementById("thanOrTempoLabel").textContent = isDo ? "Tempo No. (Tap for List)" : "Than";
-  if (isDo) {
-    thanInp.readOnly = true; thanInp.setAttribute("inputmode", "none"); thanInp.setAttribute("tabindex", "-1");
-    thanInp.onfocus = function () { this.blur(); }; thanInp.classList.add("picker-input"); thanInp.placeholder = "Tap for Tempo List";
-    thanInp.onpointerdown = function (e) { e.preventDefault(); openSearchPopup("tempo"); };
-    thanInp.onclick = function (e) { e.preventDefault(); openSearchPopup("tempo"); };
-    thanInp.onkeydown = function (e) { e.preventDefault(); };
-    tempoBtn.style.display = "inline-block";
-  } else {
-    thanInp.readOnly = false; thanInp.removeAttribute("inputmode"); thanInp.removeAttribute("tabindex");
-    thanInp.onfocus = null; thanInp.classList.remove("picker-input"); thanInp.placeholder = "e.g. 80";
-    thanInp.onpointerdown = null; thanInp.onclick = null; thanInp.onkeydown = function (e) { handleThanEnter(e); };
-    tempoBtn.style.display = "none";
-  }
-  document.getElementById("doExtraFields").style.display = isDo ? "block" : "none";
-  document.getElementById("saveBtn").textContent = isDo ? "SAVE D.O. & SYNC" : "SAVE PAVATI & SYNC";
-  document.getElementById("recentHeading").textContent = isDo ? "Recent DO Entries" : "Recent Open Entries";
-  applyNextSerialPno(); renderRecent();
-}
-
-function handleThanOrTempoNext(e) {
-  if (e.key === "Enter") {
-    e.preventDefault();
-    if (entryMode === "DO") openSearchPopup("tempo");
-    else { const el = document.getElementById("than"); if (el) el.focus(); }
-  }
-}
-
-function switchTab(tab) {
-  document.getElementById("entryView").style.display = tab === "entry" ? "block" : "none";
-  document.getElementById("dashView").style.display = tab === "dash" ? "block" : "none";
-  document.getElementById("doReportView").style.display = tab === "doreport" ? "block" : "none";
-  document.getElementById("tabEntryBtn").classList.toggle("active", tab === "entry");
-  document.getElementById("tabDashBtn").classList.toggle("active", tab === "dash");
-  document.getElementById("tabDoBtn").classList.toggle("active", tab === "doreport");
-  if (tab === "dash") { populateDashDropdowns(); renderDashboard(); }
-  else if (tab === "doreport") { populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab(); }
-}
-
-window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstallPrompt = e; document.getElementById("hdrInstallBtn").style.display = "inline-block"; document.getElementById("installBanner").style.display = "flex"; });
-window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; document.getElementById("hdrInstallBtn").style.display = "none"; document.getElementById("installBanner").style.display = "none"; setStatus("App Home Screen par install ho gaya!", "#d4edda"); });
-async function triggerInstallApp() {
-  if (deferredInstallPrompt) {
-    deferredInstallPrompt.prompt();
-    const c = await deferredInstallPrompt.userChoice;
-    if (c && c.outcome === "accepted") { deferredInstallPrompt = null; document.getElementById("hdrInstallBtn").style.display = "none"; document.getElementById("installBanner").style.display = "none"; }
-  } else alert("Chrome me 3 dots (⋮) se 'Add to Home screen' chunein.");
-}
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(() => {});
-
-function todayStr() { const d = new Date(); return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`; }
-function parseDmyDate(dmy) { const p = String(dmy || "").trim().split("/"); if (p.length !== 3) return null; const dd = +p[0], mm = +p[1] - 1, yy = +p[2]; return (isNaN(dd) || isNaN(mm) || isNaN(yy)) ? null : new Date(yy, mm, dd); }
-function daysPendingCount(dmy) { const dt = parseDmyDate(dmy); if (!dt) return 0; const now = new Date(); const diff = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - dt) / 86400000); return diff > 0 ? diff : 0; }
-function toggleSettings() { const b = document.getElementById("settingsBox"); b.style.display = b.style.display === "block" ? "none" : "block"; }
-function saveApiUrl() { localStorage.setItem(STORAGE_URL_KEY, document.getElementById("apiUrlInput").value.trim()); document.getElementById("settingsBox").style.display = "none"; setStatus("URL saved! Syncing...", "#d4edda"); pullFromCloud(false); }
-function setStatus(msg, color = "#fef08a") { const el = document.getElementById("statusMsg"); el.style.color = color; el.textContent = msg; }
-function calcBales() { const qty = parseInt(document.getElementById("bales").value, 10), startRaw = document.getElementById("start_no").value.trim(), start = parseInt(startRaw, 10), out = document.getElementById("bale_no"); if (!isNaN(qty) && qty > 0 && startRaw !== "" && !isNaN(start)) out.value = qty === 1 ? `${start}` : `${start} to ${start + qty - 1}`; }
-function handleEnter(e, nextId) { if (e.key === "Enter") { e.preventDefault(); const el = document.getElementById(nextId); if (el) el.focus(); } }
-function handleThanEnter(e) { if (e.key === "Enter") { e.preventDefault(); submitEntry(); } }
-function closeModal(id) { document.getElementById(id).style.display = "none"; }
-function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
-
-function getPartyGroupMap() { try { const o = JSON.parse(localStorage.getItem(STORAGE_PARTY_GRP_KEY) || "{}"); return (o && typeof o === "object") ? o : {}; } catch (e) { return {}; } }
-function savePartyGroupName(partyName, groupName) { const p = String(partyName || "").trim(), g = String(groupName || "").trim(); if (!p) return; const m = getPartyGroupMap(); if (g) m[p] = g; else delete m[p]; localStorage.setItem(STORAGE_PARTY_GRP_KEY, JSON.stringify(m)); }
-function cleanStrList(arr) { if (!Array.isArray(arr)) return []; const out = []; for (const x of arr) { if (x == null) continue; const s = String(x).trim(); if (s && !out.includes(s)) out.push(s); } return out; }
-function getPressList() { try { return cleanStrList(JSON.parse(localStorage.getItem(STORAGE_PRESS_KEY) || "[]")); } catch (e) { return []; } }
-function rememberPressName(p) { const s = String(p || "").trim(); if (!s) return; const l = getPressList(); if (!l.includes(s)) { l.push(s); localStorage.setItem(STORAGE_PRESS_KEY, JSON.stringify(l)); } }
-function getTempoList() { try { return cleanStrList(JSON.parse(localStorage.getItem(STORAGE_TEMPO_KEY) || "[]")); } catch (e) { return []; } }
-function rememberTempoName(t) { const s = String(t || "").trim(); if (!s) return; const l = getTempoList(); if (!l.includes(s)) { l.push(s); localStorage.setItem(STORAGE_TEMPO_KEY, JSON.stringify(l)); } }
-
-function getMasterCache() {
-  let raw = {}; try { raw = JSON.parse(localStorage.getItem(STORAGE_MASTER_KEY) || "{}"); } catch (e) { raw = {}; }
-  const phonesObj = (raw && raw.phones && typeof raw.phones === "object") ? raw.phones : {}, cleanPhones = {};
-  for (const [k, v] of Object.entries(phonesObj)) { const ks = String(k || "").trim(); if (ks && v != null) cleanPhones[ks] = String(v).trim(); }
-  return { parties: cleanStrList(raw.parties), tokens: cleanStrList(raw.tokens), qualities: cleanStrList(raw.qualities), phones: cleanPhones };
-}
-
-function mergeMasterToCache(masterObj) {
-  const cache = getMasterCache(), src = (masterObj && typeof masterObj === "object") ? masterObj : {};
-  cleanStrList(src.parties).forEach(p => { if (!cache.parties.includes(p)) cache.parties.push(p); });
-  cleanStrList(src.tokens).forEach(t => { if (!cache.tokens.includes(t)) cache.tokens.push(t); });
-  cleanStrList(src.qualities).forEach(q => { if (!cache.qualities.includes(q)) cache.qualities.push(q); });
-  cleanStrList(src.presses).forEach(pr => rememberPressName(pr));
-  cleanStrList(src.tempos).forEach(tm => rememberTempoName(tm));
-  if (src.phones && typeof src.phones === "object") { for (const [k, v] of Object.entries(src.phones)) { const ks = String(k || "").trim(); if (ks && v != null) cache.phones[ks] = String(v).trim(); } }
-  localStorage.setItem(STORAGE_MASTER_KEY, JSON.stringify(cache));
-}
-
-function rememberMaster(party, token, quality, pressName, tempoName) {
-  const cache = getMasterCache(), p = String(party || "").trim(), t = String(token || "").trim(), q = String(quality || "").trim();
-  if (p && !cache.parties.includes(p)) cache.parties.push(p); if (t && !cache.tokens.includes(t)) cache.tokens.push(t); if (q && !cache.qualities.includes(q)) cache.qualities.push(q);
-  localStorage.setItem(STORAGE_MASTER_KEY, JSON.stringify(cache)); if (pressName) rememberPressName(pressName); if (tempoName) rememberTempoName(tempoName);
-}
-
-function getStoredRecords() { try { const a = JSON.parse(localStorage.getItem(STORAGE_DATA_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-function saveStoredRecords(recs) { const list = Array.isArray(recs) ? recs : []; list.forEach(r => { if (!r) return; if (r.press_name) rememberPressName(r.press_name); if (isDoRecord(r) && r.than) rememberTempoName(r.than); }); localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(list)); }
-function getPendingQueue() { try { const a = JSON.parse(localStorage.getItem(STORAGE_PENDING_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-function savePendingQueue(q) { localStorage.setItem(STORAGE_PENDING_KEY, JSON.stringify(Array.isArray(q) ? q : [])); }
-function enqueuePendingPayload(payload) { const q = getPendingQueue(); if (!q.some(i => i.sync_id === payload.sync_id)) { q.push(payload); savePendingQueue(q); } }
-
-async function flushPendingQueue(apiUrl) {
-  const q = getPendingQueue(); if (!q.length || !apiUrl) return; const rem = [];
-  for (const item of q) { try { const r = await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(item) }); const j = await r.json(); if (!j || j.status !== "ok") rem.push(item); } catch (e) { rem.push(item); } }
-  savePendingQueue(rem);
-}
-
-function recordKey(r) { if (!r) return ""; if (r.sync_id) return String(r.sync_id).trim(); return `${String(r.entry_type || "PAVATI").toUpperCase()}|${String(r.p_no || "").trim()}|${String(r.v_date || "").trim()}|${String(r.party || "").trim()}|${String(r.bale_no || "").trim()}`; }
-function isSameRecord(a, b) { if (!a || !b) return false; if (a.sync_id && b.sync_id) return String(a.sync_id).trim() === String(b.sync_id).trim(); return String(a.entry_type || "PAVATI").toUpperCase() === String(b.entry_type || "PAVATI").toUpperCase() && String(a.p_no || "").trim() === String(b.p_no || "").trim() && String(a.v_date || "").trim() === String(b.v_date || "").trim() && String(a.party || "").trim() === String(b.party || "").trim() && String(a.bale_no || "").trim() === String(b.bale_no || "").trim(); }
-
-function mergeCloudWithLocal(cloudRecords) {
-  const localRecs = getStoredRecords(), cloudArr = Array.isArray(cloudRecords) ? cloudRecords.slice().reverse() : [];
-  if (!cloudArr.length && localRecs.length) return localRecs;
-  const localByKey = new Map(localRecs.map(lr => [recordKey(lr), lr]).filter(([k]) => k));
-  const merged = [], seenKeys = new Set();
-  for (const cr of cloudArr) { if (!cr || (!String(cr.party || "").trim() && !String(cr.p_no || "").trim())) continue; const k = recordKey(cr), item = Object.assign({}, (k && localByKey.get(k)) || {}, cr); if (k) seenKeys.add(k); merged.push(item); }
-  for (const lr of localRecs) { const k = recordKey(lr); if (!k || !seenKeys.has(k)) merged.push(lr); }
-  return merged.slice(0, 300);
-}
-
-function isDuplicatePno(pnoVal, recordsArr) { const target = String(pnoVal || "").trim().toLowerCase(); if (!target) return false; return (Array.isArray(recordsArr) ? recordsArr : getStoredRecords()).some(r => r && String(r.p_no || "").trim().toLowerCase() === target && String(r.entry_type || "PAVATI").toUpperCase() === entryMode); }
-function applyNextSerialPno(recordsArr) { let maxNo = 0; for (const r of (Array.isArray(recordsArr) ? recordsArr : getStoredRecords())) { if (!r || String(r.entry_type || "PAVATI").toUpperCase() !== entryMode) continue; const raw = String(r.p_no || "").trim(); if (/^\d+$/.test(raw)) maxNo = Math.max(maxNo, parseInt(raw, 10)); } document.getElementById("p_no").value = maxNo > 0 ? String(maxNo + 1) : "1"; }
-
-async function pullFromCloud(silent = true) {
-  const apiUrl = (localStorage.getItem(STORAGE_URL_KEY) || "").trim();
-  if (!apiUrl) { if (!silent) { toggleSettings(); setStatus("Pehle ⚙️ URL me Google Apps Script URL dalein!", "#ffcccc"); } return; }
-  try {
-    if (!silent) setStatus("Master List aur Data sync ho raha hai...", "#fef08a");
-    await flushPendingQueue(apiUrl);
-    const res = await fetch(`${apiUrl}${apiUrl.includes("?") ? "&" : "?"}t=${Date.now()}`, { method: "GET", cache: "no-store" });
-    const data = JSON.parse(await res.text());
-    if (data && data.status === "ok") {
-      if (data.master) mergeMasterToCache(data.master);
-      const mergedRecs = mergeCloudWithLocal(Array.isArray(data.records) ? data.records : []);
-      saveStoredRecords(mergedRecs); applyNextSerialPno(mergedRecs);
-      renderRecent(); populateDashDropdowns(); renderDashboard(); populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab();
-      const mCache = getMasterCache(), tCount = getTempoList().length, qCount = getPendingQueue().length;
-      document.getElementById("syncMeta").textContent = `P:${mCache.parties.length} • T:${mCache.tokens.length} • Q:${mCache.qualities.length} • Tempo:${tCount} • ${mergedRecs.length} Rows` + (qCount ? ` • ${qCount} Pending` : "");
-      if (!silent) setStatus(`Synced! Data: ${mergedRecs.length} rows`, "#d4edda");
-    }
-  } catch (err) { if (!silent) setStatus("Sync error: " + err.message, "#ffcccc"); }
-}
-
-function openEditModalByRecord(rec) {
-  if (!rec || !verifyActionPassword("Edit")) return;
-  activeEditRecord = rec; const isDo = isDoRecord(rec);
-  document.getElementById("editModalTitle").textContent = isDo ? `Edit DO-${rec.p_no || "-"}` : `Edit Pavati #${rec.p_no || "-"}`;
-  document.getElementById("ed_date").value = rec.v_date || todayStr(); document.getElementById("ed_party").value = rec.party || "";
-  document.getElementById("ed_pno").value = rec.p_no || ""; document.getElementById("ed_token").value = rec.token || "";
-  document.getElementById("ed_quality").value = rec.quality || ""; document.getElementById("ed_bales").value = rec.bales || 0;
-  document.getElementById("ed_bale_no").value = rec.bale_no || ""; document.getElementById("ed_than_lbl").textContent = isDo ? "Tempo No.:" : "Than:";
-  document.getElementById("ed_than").value = rec.than || ""; document.getElementById("ed_press_wrap").style.display = isDo ? "block" : "none";
-  document.getElementById("ed_press").value = rec.press_name || ""; document.getElementById("editRecordModal").style.display = "flex";
-}
-function openEditOpenRecord(idx) { openEditModalByRecord(recentOpenList[idx]); }
-function openEditDoRecord(idx) { openEditModalByRecord(visibleDoRecords[idx]); }
-
-function saveEditedRecord() {
-  if (!activeEditRecord) return;
-  const isDo = isDoRecord(activeEditRecord), balesVal = Math.max(0, parseInt(document.getElementById("ed_bales").value, 10) || 0);
-  const updated = Object.assign({}, activeEditRecord, {
-    v_date: document.getElementById("ed_date").value.trim() || todayStr(), party: document.getElementById("ed_party").value.trim(),
-    p_no: document.getElementById("ed_pno").value.trim(), token: document.getElementById("ed_token").value.trim(),
-    quality: document.getElementById("ed_quality").value.trim(), bales: balesVal, bale_no: document.getElementById("ed_bale_no").value.trim(),
-    than: document.getElementById("ed_than").value.trim(), press_name: isDo ? document.getElementById("ed_press").value.trim() : ""
-  });
-  if (isDo) { const sp = getDoSplit(updated); updated.ok_bales = Math.min(balesVal, sp.ok); updated.pending_bales = Math.max(0, balesVal - updated.ok_bales); updated.report_status = balesVal > 0 && updated.ok_bales >= balesVal ? "OK" : (updated.ok_bales > 0 ? "PARTIAL" : "PENDING"); }
-  saveStoredRecords(getStoredRecords().map(r => isSameRecord(r, activeEditRecord) ? updated : r));
-  rememberMaster(updated.party, updated.token, updated.quality, updated.press_name, isDo ? updated.than : "");
-  closeModal("editRecordModal"); renderRecent(); populateDashDropdowns(); renderDashboard(); populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab();
-  const apiUrl = (localStorage.getItem(STORAGE_URL_KEY) || "").trim();
-  if (apiUrl && updated.sync_id) {
-    fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ action: "update_record" }, updated)) }).catch(() => {});
-  }
-  setStatus(`Updated ${isDo ? "DO-" : "#"}${updated.p_no}`, "#d4edda");
-}
-
-function deleteRecordByTarget(rec) {
-  if (!rec || !verifyActionPassword("Delete")) return;
-  const tag = isDoRecord(rec) ? `DO-${rec.p_no || "-"}` : `Pavati #${rec.p_no || "-"}`;
-  if (!confirm(`${tag} (${rec.party || ""}) delete karein?`)) return;
-  const remaining = getStoredRecords().filter(r => !isSameRecord(r, rec)); saveStoredRecords(remaining);
-  savePendingQueue(getPendingQueue().filter(q => !isSameRecord(q, rec))); applyNextSerialPno(remaining);
-  renderRecent(); populateDashDropdowns(); renderDashboard(); populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab();
-  const apiUrl = (localStorage.getItem(STORAGE_URL_KEY) || "").trim();
-  if (apiUrl && rec.sync_id) {
-    fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "delete_record", sync_id: rec.sync_id }) }).catch(() => {});
-  }
-  setStatus(`${tag} delete ho gaya.`, "#d4edda");
-}
-function deleteOpenRecord(idx) { deleteRecordByTarget(recentOpenList[idx]); }
-function deleteDoRecord(idx) { deleteRecordByTarget(visibleDoRecords[idx]); }
-
-function openDoStatusModalByRecord(target) {
-  if (!target) return; activeDoEditItem = target; const split = getDoSplit(target);
-  document.getElementById("doStatusModalTitle").textContent = `DO-${target.p_no || "-"}  |  ${target.v_date || "-"}`;
-  document.getElementById("doStatusDetailsBox").innerHTML = `<b>Party Name :</b> ${escapeHtml(target.party || "-")}<br><b>Token No.  :</b> ${escapeHtml(target.token || "-")}<br><b>Press Name :</b> ${escapeHtml(target.press_name || "-")}<br><span style="color:var(--muted);">Tempo: ${escapeHtml(target.than || "-")} • Total: ${split.total} Bales • ${escapeHtml(target.bale_no || "-")}</span>`;
-  const inp = document.getElementById("doOkBalesInput"); inp.max = String(split.total); inp.value = String(split.ok);
-  previewDoSplit(); document.getElementById("doStatusModal").style.display = "flex";
-}
-function openDoStatusModal(idx) { openDoStatusModalByRecord(visibleDoRecords[idx]); }
-function openRecentDoStatusModal(idx) { openDoStatusModalByRecord(recentDoList[idx]); }
-function previewDoSplit() { if (!activeDoEditItem) return; const total = Math.max(0, parseInt(activeDoEditItem.bales, 10) || 0); let ok = parseInt(document.getElementById("doOkBalesInput").value, 10); if (isNaN(ok) || ok < 0) ok = 0; if (ok > total) { ok = total; document.getElementById("doOkBalesInput").value = String(total); } const pending = total - ok, st = total > 0 && ok >= total ? "OK" : (ok > 0 ? "PARTIAL" : "PENDING"); document.getElementById("doSplitPreview").textContent = `Status: ${st}  →  OK Bales: ${ok}  |  Pending Bales: ${pending}`; }
-function setAllDoOk() { if (activeDoEditItem) { document.getElementById("doOkBalesInput").value = String(parseInt(activeDoEditItem.bales, 10) || 0); previewDoSplit(); } }
-function setAllDoPending() { if (activeDoEditItem) { document.getElementById("doOkBalesInput").value = "0"; previewDoSplit(); } }
-function saveDoSplitStatus() {
-  if (!activeDoEditItem) return; const total = Math.max(0, parseInt(activeDoEditItem.bales, 10) || 0); let ok = parseInt(document.getElementById("doOkBalesInput").value, 10); if (isNaN(ok) || ok < 0) ok = 0; if (ok > total) ok = total;
-  const pending = total - ok, nextSt = total > 0 && ok >= total ? "OK" : (ok > 0 ? "PARTIAL" : "PENDING"), all = getStoredRecords();
-  for (const r of all) { if (isSameRecord(r, activeDoEditItem)) { r.ok_bales = ok; r.pending_bales = pending; r.report_status = nextSt; } }
-  saveStoredRecords(all); closeModal("doStatusModal"); renderRecent(); renderDashboard(); populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab();
-  const apiUrl = (localStorage.getItem(STORAGE_URL_KEY) || "").trim();
-  if (apiUrl && activeDoEditItem.sync_id) {
-    fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "update_status", sync_id: activeDoEditItem.sync_id, ok_bales: ok, pending_bales: pending, report_status: nextSt }) }).catch(() => {});
-  }
-}
-
-function getAllDoRows() { return getStoredRecords().filter(r => isDoRecord(r)); }
-function populateDoPressDropdown() { const sel = document.getElementById("doPressFilter"); if (!sel) return; const cur = sel.value || "ALL"; const presses = Array.from(new Set(getAllDoRows().map(r => String(r.press_name || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b)); sel.innerHTML = `<option value="ALL">ALL PRESS (${presses.length})</option>` + presses.map(pr => `<option value="${escapeHtml(pr)}">${escapeHtml(pr)}</option>`).join(""); if (presses.includes(cur)) sel.value = cur; }
-function populateDoPartyDropdown() { const sel = document.getElementById("doPartyFilter"); if (!sel) return; const cur = sel.value || "ALL"; const parties = Array.from(new Set(getAllDoRows().map(r => String(r.party || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b)); sel.innerHTML = `<option value="ALL">ALL PARTIES (${parties.length})</option>` + parties.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join(""); if (parties.includes(cur)) sel.value = cur; }
-function existsInSelect(sel, val) { return Boolean(sel && val && Array.from(sel.options).some(o => o.value === val)); }
-function clearDoDate() { document.getElementById("doDateFilter").value = ""; renderDoReportTab(); }
-function filterDoByParty(ptyName) { const sel = document.getElementById("doPartyFilter"); if (sel && ptyName) sel.value = existsInSelect(sel, ptyName) ? ptyName : "ALL"; document.getElementById("doSearchInp").value = existsInSelect(sel, ptyName) ? "" : (ptyName || ""); renderDoReportTab(); }
-function getPriorityScore(r) { const sp = getDoSplit(r); return sp.pending <= 0 ? -1000 : (daysPendingCount(r.v_date) * 100) + sp.pending; }
-function getBaseActiveDoRows() { const dtFilter = document.getElementById("doDateFilter").value.trim(), showOldOk = document.getElementById("doShowOldOk").checked; return getAllDoRows().filter(r => (!dtFilter || String(r.v_date || "").trim() === dtFilter) && !shouldHideOkDoNextDay(r, showOldOk)); }
-function getFilteredDoRows() {
-  const stFilter = document.getElementById("doStatusFilter").value, pressFilter = document.getElementById("doPressFilter").value, partyFilter = document.getElementById("doPartyFilter") ? document.getElementById("doPartyFilter").value : "ALL", q = document.getElementById("doSearchInp").value.trim().toLowerCase();
-  return getBaseActiveDoRows().filter(r => {
-    const sp = getDoSplit(r), pr = String(r.press_name || "").trim(), pty = String(r.party || "").trim();
-    if (stFilter === "PENDING" && sp.pending <= 0) return false; if (stFilter === "PARTIAL" && sp.status !== "PARTIAL") return false; if (stFilter === "OK" && sp.status !== "OK") return false;
-    if (pressFilter !== "ALL" && pr !== pressFilter) return false; if (partyFilter !== "ALL" && pty !== partyFilter) return false;
-    if (q && !`${r.v_date} ${r.p_no} ${pty} ${r.token} ${r.quality} ${r.bale_no} ${r.than || ""} ${pr} ${sp.status}`.toLowerCase().includes(q)) return false; return true;
-  }).sort((a, b) => getPriorityScore(b) - getPriorityScore(a));
-}
-function getDoSmartLabel() { const parts = [`DO ${document.getElementById("doStatusFilter").value}`], dt = document.getElementById("doDateFilter").value.trim(), pr = document.getElementById("doPressFilter").value, pty = document.getElementById("doPartyFilter") ? document.getElementById("doPartyFilter").value : "ALL"; if (dt) parts.push(dt); if (pr !== "ALL") parts.push(pr); if (pty !== "ALL") parts.push(pty); return parts.join(" | "); }
-
-function renderDoReportTab() {
-  const baseDo = getBaseActiveDoRows(); visibleDoRecords = getFilteredDoRows();
-  let allTotalB = 0, allOkB = 0, allPendB = 0; const pressStats = {}, partyStats = {};
-  for (const r of baseDo) {
-    const sp = getDoSplit(r); allTotalB += sp.total; allOkB += sp.ok; allPendB += sp.pending;
-    const pr = String(r.press_name || "No Press").trim(), pty = String(r.party || "No Party").trim();
-    pressStats[pr] = pressStats[pr] || { totalB: 0, okB: 0, pendB: 0 }; pressStats[pr].totalB += sp.total; pressStats[pr].okB += sp.ok; pressStats[pr].pendB += sp.pending;
-    partyStats[pty] = partyStats[pty] || { totalB: 0, okB: 0, pendB: 0 }; partyStats[pty].totalB += sp.total; partyStats[pty].okB += sp.ok; partyStats[pty].pendB += sp.pending;
-  }
-  document.getElementById("doKpiTotal").textContent = allTotalB; document.getElementById("doKpiPending").textContent = allPendB; document.getElementById("doKpiOk").textContent = allOkB; document.getElementById("doTabBadge").textContent = `${baseDo.length} DO`;
-  let visTotalB = 0, visOkB = 0, visPendB = 0; for (const r of visibleDoRecords) { const sp = getDoSplit(r); visTotalB += sp.total; visOkB += sp.ok; visPendB += sp.pending; }
-  document.getElementById("doTabSummary").textContent = `Showing: ${visibleDoRecords.length} DO • Total: ${visTotalB} • OK: ${visOkB} • Pending: ${visPendB}`;
-
-  document.getElementById("doPressSummaryList").innerHTML = Object.entries(pressStats).sort((a, b) => b[1].pendB - a[1].pendB).map(([prName, stObj]) => `<div class="item"><div><b>${escapeHtml(prName)}</b><br><small style="color:var(--muted);">Total: ${stObj.totalB} Bales</small></div><div style="text-align:right;font-size:12px;font-weight:700;"><span style="color:var(--pend);">Pending: ${stObj.pendB}</span> • <span style="color:var(--ok);">OK: ${stObj.okB}</span></div></div>`).join("") || `<div style="color:var(--muted);font-size:13px;">Koi Press data nahi hai.</div>`;
-  document.getElementById("doPartySummaryList").innerHTML = Object.entries(partyStats).sort((a, b) => b[1].pendB - a[1].pendB).map(([ptyName, stObj]) => `<div class="item item-click" onclick="filterDoByParty('${escapeHtml(ptyName)}')"><div><b>${escapeHtml(ptyName)}</b><br><small style="color:var(--muted);">Total: ${stObj.totalB} Bales</small></div><div style="text-align:right;font-size:12px;font-weight:700;"><span style="color:var(--pend);">Pending: ${stObj.pendB}</span> • <span style="color:var(--ok);">OK: ${stObj.okB}</span></div></div>`).join("") || `<div style="color:var(--muted);font-size:13px;">Koi Party data nahi hai.</div>`;
-
-  document.getElementById("doReportList").innerHTML = visibleDoRecords.length ? visibleDoRecords.map((r, idx) => {
-    const sp = getDoSplit(r), btnCls = sp.status === "OK" ? "st-toggle-ok" : (sp.status === "PARTIAL" ? "st-toggle-part" : "st-toggle-pend"), ageDays = daysPendingCount(r.v_date);
-    const prioTag = sp.pending > 0 ? (ageDays >= 3 || sp.pending >= 10 ? `<span class="prio-high">URGENT (${ageDays}d)</span>` : `<span class="prio-med">DUE (${ageDays}d)</span>`) : "";
-    return `<div class="item">
-      <div><b>DO-${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})${prioTag}<br><small style="color:var(--muted);">${escapeHtml(r.v_date)} • Token: <b>${escapeHtml(r.token || "-")}</b> • Total: <b>${sp.total}</b> • OK: <b style="color:var(--ok);">${sp.ok}</b> • Pending: <b style="color:var(--pend);">${sp.pending}</b></small><br><span class="do-tag">Press: ${escapeHtml(r.press_name || "-")}${r.than ? " • Tempo: " + escapeHtml(r.than) : ""}</span></div>
-      <div style="text-align:right;flex-shrink:0;"><button type="button" class="${btnCls}" onclick="openDoStatusModal(${idx})">${sp.status} (${sp.ok}/${sp.total})</button><div class="do-row-btns"><button type="button" class="btn-edit" onclick="openEditDoRecord(${idx})">EDIT</button><button type="button" class="btn-del" onclick="deleteDoRecord(${idx})">DEL</button></div></div>
-    </div>`;
-  }).join("") : `<div style="color:var(--muted);font-size:13px;">Is filter ke liye koi DO entry nahi mili.</div>`;
-}
-
-function populateDashDropdowns() { const pSel = document.getElementById("dashPartyFilter"), curP = pSel.value || "ALL"; const parties = Array.from(new Set(getStoredRecords().map(r => String(r.party || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b)); pSel.innerHTML = `<option value="ALL">ALL PARTIES (${parties.length})</option>` + parties.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join(""); if (parties.includes(curP)) pSel.value = curP; }
-function clearDashDate() { document.getElementById("dashDateFilter").value = ""; renderDashboard(); }
-function resetDashFilters() { document.getElementById("dashTypeFilter").value = "ALL"; document.getElementById("dashStatusFilter").value = "ALL"; document.getElementById("dashPartyFilter").value = "ALL"; document.getElementById("dashDateFilter").value = ""; renderDashboard(); }
-
-function renderDashboard() {
-  const all = getStoredRecords(), today = todayStr(), partsToday = today.split("/"), curMonthYear = partsToday.length === 3 ? `/${partsToday[1]}/${partsToday[2]}` : "";
-  let todayBales = 0, todayCnt = 0, monthBales = 0, monthCnt = 0, totalBales = 0, doOkBales = 0, doPendBales = 0; const partyTotals = {}, dateTotals = {};
-  for (const r of all) {
-    if (!r) continue; const b = parseInt(r.bales, 10) || 0, dt = String(r.v_date || "").trim(), p = String(r.party || "Unknown").trim();
-    if (isDoRecord(r)) { const sp = getDoSplit(r); doOkBales += sp.ok; doPendBales += sp.pending; }
-    totalBales += b; if (dt === today) { todayBales += b; todayCnt += 1; } if (curMonthYear && dt.endsWith(curMonthYear)) { monthBales += b; monthCnt += 1; }
-    partyTotals[p] = partyTotals[p] || { bales: 0, count: 0, lastDate: dt }; partyTotals[p].bales += b; partyTotals[p].count += 1;
-    if (dt) { dateTotals[dt] = dateTotals[dt] || { bales: 0, count: 0 }; dateTotals[dt].bales += b; dateTotals[dt].count += 1; }
-  }
-  const partyEntries = Object.entries(partyTotals).sort((a, b) => b[1].bales - a[1].bales);
-  document.getElementById("kpiTodayBales").textContent = todayBales; document.getElementById("kpiTodayCount").textContent = `${todayCnt} (${today})`;
-  document.getElementById("kpiMonthBales").textContent = monthBales; document.getElementById("kpiMonthCount").textContent = `${monthCnt}`;
-  document.getElementById("kpiTotalBales").textContent = totalBales; document.getElementById("kpiTotalCount").textContent = `${all.length}`;
-  document.getElementById("kpiReportStatus").textContent = `${doOkBales} / ${doPendBales}`;
-  document.getElementById("kpiTopParty").textContent = partyEntries.length ? `Top: ${partyEntries[0][0]} (${partyEntries[0][1].bales})` : "Top: -";
-
-  const selType = document.getElementById("dashTypeFilter").value, selSt = document.getElementById("dashStatusFilter").value, selP = document.getElementById("dashPartyFilter").value, selD = document.getElementById("dashDateFilter").value.trim();
-  dashFilteredRows = all.filter(r => {
-    if (!r) return false; const isDo = isDoRecord(r);
-    if (selType === "PAVATI" && isDo) return false; if (selType === "DO" && !isDo) return false;
-    if (selSt !== "ALL" && isDo) { const sp = getDoSplit(r); if (selSt === "OK" && sp.status !== "OK") return false; if (selSt === "PARTIAL" && sp.status !== "PARTIAL") return false; if (selSt === "PENDING" && sp.pending <= 0) return false; }
-    if (selP !== "ALL" && String(r.party || "").trim() !== selP) return false; if (selD && String(r.v_date || "").trim() !== selD) return false; return true;
-  });
-  document.getElementById("dashFilteredSummary").textContent = `Filtered Result: ${dashFilteredRows.length} • ${dashFilteredRows.reduce((s, r) => s + (parseInt(r.bales, 10) || 0), 0)} Total Bales${selD ? " • " + selD : ""}`;
-  const maxBales = (partyEntries[0] && partyEntries[0][1].bales) || 1;
-  document.getElementById("dashPartyList").innerHTML = partyEntries.map(([name, info]) => `<div class="party-row"><div class="party-top"><span>${escapeHtml(name)}</span><span style="color:var(--brand);">${info.bales} Bales</span></div><div class="bar-bg"><div class="bar-fill" style="width:${Math.max(6, Math.round((info.bales / maxBales) * 100))}%"></div></div><div class="party-meta"><span>${info.count}</span><span>Last: ${escapeHtml(info.lastDate || "-")}</span></div></div>`).join("") || `<div style="color:var(--muted);font-size:13px;">Koi data nahi hai.</div>`;
-  document.getElementById("dashDateList").innerHTML = Object.entries(dateTotals).slice(0, 15).map(([dt, info]) => `<div class="item"><div><b>${escapeHtml(dt)}</b><br><small style="color:var(--muted);">${info.count}</small></div><div style="font-weight:800;color:var(--ok);font-size:14px;">${info.bales} Bales</div></div>`).join("") || `<div style="color:var(--muted);font-size:13px;">Koi date record nahi hai.</div>`;
-}
-
-function getMonthLabelFromRows(rows) { const mNames = ["January","February","March","April","May","June","July","August","September","October","November","December"]; for (const r of rows) { const p = String(r.v_date || "").split("/"); if (p.length === 3) { const m = +p[1]; if (m >= 1 && m <= 12) return `${mNames[m - 1]} ${p[2]}`; } } const now = new Date(); return `${mNames[now.getMonth()]} ${now.getFullYear()}`; }
-
-function buildRegisterReportCanvas(rows, options = {}) {
-  const isDoReport = Boolean(options.isDoReport), orderedRows = isDoReport ? rows.slice() : rows.slice().reverse(), totalSlots = Math.max(1, orderedRows.length), rowH = 46, W = 960, headerBottomY = 205, tableHeaderH = 48, totalRowH = 50, bottomMargin = 28;
-  const H = headerBottomY + tableHeaderH + (totalSlots * rowH) + totalRowH + bottomMargin, canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
-  const ctx = canvas.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = "#14365d"; ctx.lineWidth = 3; ctx.strokeRect(24, 24, W - 48, H - 48);
-  ctx.fillStyle = "#14365d"; ctx.fillRect(24, 24, W - 48, 72); ctx.fillStyle = "#ffffff"; ctx.font = "bold 30px Arial"; ctx.fillText("HANUMAN TRANSPORT — REPORT", 46, 70);
-  const selP = document.getElementById("dashPartyFilter").value, partyVal = options.partyLabel || (selP === "ALL" ? "ALL PARTIES" : selP), monthVal = getMonthLabelFromRows(orderedRows);
-  ctx.font = "bold 19px Arial"; ctx.fillStyle = "#0f172a"; ctx.fillText(`Report : ${partyVal}`, 42, 148); ctx.fillText(`Month  : ${monthVal}`, 42, 184);
-  const c0 = 24, c1 = 152, c2 = 262, c3 = isDoReport ? 580 : 690, c4 = isDoReport ? 665 : 795, c4b = 805, c5 = W - 24;
-  ctx.fillStyle = "#0f172a"; ctx.fillRect(c0, headerBottomY, c5 - c0, tableHeaderH); ctx.fillStyle = "#ffffff"; ctx.font = "bold 17px Arial"; ctx.textAlign = "center";
-  ctx.fillText("Date", (c0 + c1) / 2, headerBottomY + 31); ctx.fillText("Token", (c1 + c2) / 2, headerBottomY + 31); ctx.fillText(isDoReport ? "DO & Bale No." : "Bale No.", (c2 + c3) / 2, headerBottomY + 31); ctx.fillText("Qty.", (c3 + c4) / 2, headerBottomY + 31);
-  if (isDoReport) { ctx.fillText("Press Name", (c4 + c4b) / 2, headerBottomY + 31); ctx.fillText("Status", (c4b + c5) / 2, headerBottomY + 31); } else ctx.fillText("Pavati No.", (c4 + c5) / 2, headerBottomY + 31);
-  const rowsStartY = headerBottomY + tableHeaderH; let sumQty = 0, sumOk = 0, sumPend = 0;
-  for (let i = 0; i < totalSlots; i++) {
-    const yTop = rowsStartY + (i * rowH), yBot = yTop + rowH, yText = yTop + 31; ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(c0, yBot); ctx.lineTo(c5, yBot); ctx.stroke();
-    const r = orderedRows[i]; if (!r) continue; const sp = getDoSplit(r); sumQty += sp.total; sumOk += sp.ok; sumPend += sp.pending;
-    ctx.fillStyle = "#0f172a"; ctx.font = "bold 16px Arial"; ctx.textAlign = "center"; ctx.fillText(String(r.v_date || ""), (c0 + c1) / 2, yText); ctx.fillText(String(r.token || "-").slice(0, 11), (c1 + c2) / 2, yText);
-    ctx.textAlign = "left"; ctx.fillText(`${isDoReport ? "DO-" + (r.p_no || "-") + " • " : ""}${r.party || ""} • ${r.bale_no || ""}`.slice(0, 36), c2 + 10, yText);
-    ctx.textAlign = "center"; ctx.fillStyle = "#1a237e"; ctx.fillText(String(sp.total), (c3 + c4) / 2, yText);
-    if (isDoReport) { ctx.fillStyle = "#0f172a"; ctx.fillText(String(r.press_name || "-").slice(0, 15), (c4 + c4b) / 2, yText); const stLabel = formatDoPhotoStatusLabel(sp); ctx.fillStyle = stLabel === "OK" ? "#15803d" : (stLabel === "PENDING" ? "#b45309" : "#0369a1"); ctx.fillText(stLabel, (c4b + c5) / 2, yText); }
-    else { ctx.fillStyle = "#b91c1c"; ctx.fillText(`#${String(r.p_no || "")}`, (c4 + c5) / 2, yText); }
-  }
-  const totalRowTop = rowsStartY + (totalSlots * rowH); ctx.fillStyle = "#e2e8f0"; ctx.fillRect(c0, totalRowTop, c5 - c0, totalRowH);
-  ctx.fillStyle = "#0f172a"; ctx.font = "bold 18px Arial"; ctx.textAlign = "right"; ctx.fillText(`TOTAL (${orderedRows.length}) :`, c3 - 10, totalRowTop + 32);
-  ctx.textAlign = "center"; ctx.fillStyle = "#b91c1c"; ctx.fillText(String(sumQty), (c3 + c4) / 2, totalRowTop + 32);
-  if (isDoReport) { ctx.fillStyle = sumPend === 0 && sumQty > 0 ? "#15803d" : (sumOk === 0 ? "#b45309" : "#0369a1"); ctx.fillText(sumPend === 0 && sumQty > 0 ? "OK" : (sumOk === 0 ? "PENDING" : `${sumOk} OK / ${sumPend} P`), (c4b + c5) / 2, totalRowTop + 32); }
-  ctx.textAlign = "left"; return canvas;
-}
-
-function showReportCanvasInModal(canvas, modalTitle, fileLabel) { activeReportLabel = fileLabel; activeReportDataUrl = canvas.toDataURL("image/png"); document.getElementById("reportPhotoTitle").textContent = modalTitle; document.getElementById("reportPreviewImg").src = activeReportDataUrl; canvas.toBlob(blob => { activeReportBlob = blob; }, "image/png"); document.getElementById("reportPhotoModal").style.display = "flex"; }
-function openDoReportPhoto() { const doRows = getFilteredDoRows(); if (!doRows.length) { alert("Is date/filter ke liye koi DO entry nahi mili!"); return; } showReportCanvasInModal(buildRegisterReportCanvas(doRows, { isDoReport: true, partyLabel: getDoSmartLabel() }), "ALL DO REPORT PHOTO", "DO_Report_All"); }
-function openPartyWiseDoPhoto() {
-  const doRows = getFilteredDoRows(); if (!doRows.length) { alert("Is filter ke liye koi DO entry nahi mili!"); return; }
-  const selParty = document.getElementById("doPartyFilter") ? document.getElementById("doPartyFilter").value : "ALL";
-  if (selParty && selParty !== "ALL") { showReportCanvasInModal(buildRegisterReportCanvas(doRows, { isDoReport: true, partyLabel: `${selParty} | ${getDoSmartLabel()}` }), `PARTY DO PHOTO — ${selParty}`, `DO_${selParty}`); return; }
-  const grouped = {}; for (const r of doRows) { const p = String(r.party || "No Party").trim(); grouped[p] = grouped[p] || []; grouped[p].push(r); }
-  const entries = Object.entries(grouped); showReportCanvasInModal(buildRegisterReportCanvas(entries[0][1], { isDoReport: true, partyLabel: `${entries[0][0]} | ${getDoSmartLabel()}` }), `PARTY DO PHOTO — ${entries[0][0]}`, `DO_${entries[0][0]}`);
-}
-function openRegisterReportModal() { if (!dashFilteredRows.length) { alert("Report photo banane ke liye pehle koi data hona zaroori hai!"); return; } const selP = document.getElementById("dashPartyFilter").value, selType = document.getElementById("dashTypeFilter").value; showReportCanvasInModal(buildRegisterReportCanvas(dashFilteredRows, { isDoReport: selType === "DO" }), "Register Ledger Report Photo", `Hanuman_Report_${selP}`); }
-async function shareRegisterReportPhoto() { const safeName = String(activeReportLabel || "Report").replace(/[^a-zA-Z0-9_-]/g, "_"); if (navigator.share && activeReportBlob) { try { const file = new File([activeReportBlob], `${safeName}.png`, { type: "image/png" }); if (!navigator.canShare || navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: safeName }); return; } } catch (e) {} } downloadRegisterReportPhoto(); }
-function downloadRegisterReportPhoto() { const a = document.createElement("a"); a.href = activeReportDataUrl; a.download = `${String(activeReportLabel || "Report").replace(/[^a-zA-Z0-9_-]/g, "_")}.png`; a.click(); }
-
-function sendDoReportWhatsApp() {
-  const doRows = getFilteredDoRows(); if (!doRows.length) { alert("Is date/filter ke liye koi DO entry nahi mili!"); return; }
-  const grouped = {}; let grandTotal = 0, grandOk = 0, grandPend = 0;
-  for (const r of doRows) { const p = String(r.party || "No Party").trim(), sp = getDoSplit(r); grandTotal += sp.total; grandOk += sp.ok; grandPend += sp.pending; grouped[p] = grouped[p] || { total: 0, ok: 0, pend: 0, rows: [] }; grouped[p].total += sp.total; grouped[p].ok += sp.ok; grouped[p].pend += sp.pending; grouped[p].rows.push({ r, sp }); }
-  const lines = ["🚛 *HANUMAN TRANSPORT — DO REPORT*", `📌 *Filter:* ${getDoSmartLabel()}`, "━━━━━━━━━━━━━━━━━━━━"];
-  Object.entries(grouped).sort((a, b) => b[1].pend - a[1].pend || b[1].total - a[1].total).forEach(([party, info], idx) => {
-    const pStatus = info.pend === 0 && info.total > 0 ? "✅ OK" : (info.ok === 0 ? "⏳ PENDING" : `🔵 ${info.ok} OK / ${info.pend} P`);
-    lines.push(`\n*${idx + 1}. ${party}*  (${pStatus})`);
-    info.rows.forEach(({ r, sp }) => { const stTag = sp.pending === 0 && sp.total > 0 ? "OK" : (sp.ok === 0 ? "PENDING" : `${sp.ok} OK / ${sp.pending} P`); lines.push(`  • *DO-${r.p_no || "-"}* (${r.v_date}) | Bales: *${r.bale_no || "-"}* | Qty: *${sp.total}*`, `    Token: ${r.token || "-"} | Press: ${r.press_name || "-"}${r.than ? " | Tempo: " + r.than : ""} | *${stTag}*`); });
-    lines.push(`  _Party Total: ${info.total} | OK: ${info.ok} | Pending: ${info.pend}_`);
-  });
-  lines.push("\n━━━━━━━━━━━━━━━━━━━━", `📊 *GRAND TOTAL (${doRows.length} DO)*`, `• Total Bales: *${grandTotal}*`, `• OK Bales: *${grandOk}*`, `• Pending Bales: *${grandPend}*`);
-  const msg = lines.join("\n"); copyTextSafe(msg); window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
-}
-
-function sendPartyWiseDoWhatsApp() { const doRows = getFilteredDoRows(); if (!doRows.length) { alert("Party-Wise DO report ke liye koi entry nahi hai!"); return; } const ptyMap = {}; for (const r of doRows) { const pty = String(r.party || "No Party").trim(), sp = getDoSplit(r); ptyMap[pty] = ptyMap[pty] || { t: 0, ok: 0, p: 0 }; ptyMap[pty].t += sp.total; ptyMap[pty].ok += sp.ok; ptyMap[pty].p += sp.pending; } const lines = [`*HANUMAN TRANSPORT - PARTY-WISE (${getDoSmartLabel()})*`, "--------------------------------"]; Object.entries(ptyMap).sort((a, b) => b[1].p - a[1].p).forEach(([pty, d]) => lines.push(`*${pty}* | Total:${d.t} | OK:${d.ok} | Pending:*${d.p}*`)); const msg = lines.join("\n"); copyTextSafe(msg); window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank"); }
-function sendDashboardWhatsApp() { if (!dashFilteredRows.length) { alert("Is filter ke liye koi entry nahi mili!"); return; } const selP = document.getElementById("dashPartyFilter").value, selD = document.getElementById("dashDateFilter").value.trim() || "ALL DATES", totalB = dashFilteredRows.reduce((s, r) => s + (parseInt(r.bales, 10) || 0), 0); const lines = ["*HANUMAN TRANSPORT - MALEGAON*", `*PARTY:* ${selP}`, `*DATE:* ${selD}`, "--------------------------------"]; for (const r of dashFilteredRows) { if (isDoRecord(r)) { const sp = getDoSplit(r); lines.push(`${r.v_date} | DO-${r.p_no || "-"} | ${r.party} | Token:${r.token || "-"} | ${r.bale_no} | Press:${r.press_name || "-"} | *${formatDoPhotoStatusLabel(sp)}* | *${sp.total} Bales*`); } else lines.push(`${r.v_date} | #${r.p_no || "-"} | ${r.party} | ${r.bale_no}${r.quality ? " | Q:" + r.quality : ""} | *${r.bales} Bales*`); } lines.push("--------------------------------", `*TOTAL (${dashFilteredRows.length}):* *${totalB} Bales*`); const msg = lines.join("\n"); copyTextSafe(msg); window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank"); }
-
-function openSearchPopup(type) { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); popupType = type; const nextMap = { party: "token", token: "quality", quality: "bales", tempo: "press_name", press: "bales" }, titleMap = { party: "Select Party Name", token: "Select Token No", quality: "Select Quality", tempo: "Select Tempo No.", press: "Select Press Name" }; popupNextField = nextMap[type] || "bales"; document.getElementById("searchModalTitle").textContent = titleMap[type] || "Select"; document.getElementById("searchModalInput").value = ""; document.getElementById("searchModal").style.display = "flex"; filterPopupList(); }
-function filterPopupList() { let all = []; if (popupType === "press") all = getPressList().slice().sort((a, b) => a.localeCompare(b)); else if (popupType === "tempo") all = getTempoList().slice().sort((a, b) => a.localeCompare(b)); else { const cache = getMasterCache(); all = (cache[{ party: "parties", token: "tokens", quality: "qualities" }[popupType]] || []).slice().sort((a, b) => a.localeCompare(b)); } const q = document.getElementById("searchModalInput").value.trim().toLowerCase(); popupFiltered = q ? all.filter(x => x.toLowerCase().includes(q)) : all; popupActiveIdx = 0; renderPopupOptions(); }
-function renderPopupOptions() { const box = document.getElementById("searchPopupList"), typed = document.getElementById("searchModalInput").value.trim(); if (!popupFiltered.length) { box.innerHTML = typed ? `<div class="popup-option active" onclick="pickPopupValue('${escapeHtml(typed)}')">+ Use New: "${escapeHtml(typed)}"</div>` : `<div style="padding:12px;color:var(--muted);font-size:13px;">List khali hai. 🔄 SYNC dabayein ya upar naya naam type karein.</div>`; return; } box.innerHTML = popupFiltered.map((item, idx) => `<div class="popup-option ${idx === popupActiveIdx ? "active" : ""}" onclick="pickPopupValue('${escapeHtml(item)}')">${escapeHtml(item)}</div>`).join(""); }
-function onPopupSearchKey(e) { if (e.key === "ArrowDown") { e.preventDefault(); if (popupFiltered.length) { popupActiveIdx = (popupActiveIdx + 1) % popupFiltered.length; renderPopupOptions(); } } else if (e.key === "ArrowUp") { e.preventDefault(); if (popupFiltered.length) { popupActiveIdx = (popupActiveIdx - 1 + popupFiltered.length) % popupFiltered.length; renderPopupOptions(); } } else if (e.key === "Enter") { e.preventDefault(); const typed = document.getElementById("searchModalInput").value.trim(), chosen = popupFiltered.length ? popupFiltered[popupActiveIdx] : typed; if (chosen) pickPopupValue(chosen); } }
-function pickPopupValue(val) { if (popupType === "press") { document.getElementById("press_name").value = val; rememberPressName(val); } else if (popupType === "tempo") { document.getElementById("than").value = val; rememberTempoName(val); } else document.getElementById(popupType).value = val; closeModal("searchModal"); if (popupNextField === "press_name") openSearchPopup("press"); else if (popupNextField === "bales") { const el = document.getElementById("bales"); if (el) el.focus(); } }
-
-function openCalendarPopup(target = "entry") { calendarTarget = target; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); const srcId = target === "dash" ? "dashDateFilter" : (target === "do" ? "doDateFilter" : "v_date"); const parts = (document.getElementById(srcId).value.trim() || todayStr()).split("/"); if (parts.length === 3) { const m = +parts[1] - 1, y = +parts[2]; if (!isNaN(m) && !isNaN(y) && m >= 0 && m <= 11) { calMonth = m; calYear = y; } } document.getElementById("calendarModal").style.display = "flex"; renderCalendar(); }
-function changeCalMonth(delta) { calMonth += delta; if (calMonth < 0) { calMonth = 11; calYear -= 1; } if (calMonth > 11) { calMonth = 0; calYear += 1; } renderCalendar(); }
-function renderCalendar() { const mNames = ["January","February","March","April","May","June","July","August","September","October","November","December"]; document.getElementById("calMonthTitle").textContent = `${mNames[calMonth]} ${calYear}`; let html = ["Mo","Tu","We","Th","Fr","Sa","Su"].map(d => `<div class="cal-dow">${d}</div>`).join(""); const startOffset = (new Date(calYear, calMonth, 1).getDay() + 6) % 7, daysInMonth = new Date(calYear, calMonth + 1, 0).getDate(), now = new Date(); for (let i = 0; i < startOffset; i++) html += `<div></div>`; for (let day = 1; day <= daysInMonth; day++) { const isToday = day === now.getDate() && calMonth === now.getMonth() && calYear === now.getFullYear(); const formatted = `${String(day).padStart(2, "0")}/${String(calMonth + 1).padStart(2, "0")}/${calYear}`; html += `<button type="button" class="cal-day ${isToday ? "cal-today" : ""}" onclick="selectCalDate('${formatted}')">${day}</button>`; } document.getElementById("calGrid").innerHTML = html; }
-function selectCalDate(val) { closeModal("calendarModal"); if (calendarTarget === "dash") { document.getElementById("dashDateFilter").value = val; renderDashboard(); } else if (calendarTarget === "do") { document.getElementById("doDateFilter").value = val; renderDoReportTab(); } else document.getElementById("v_date").value = val; }
-function pickTodayDate() { selectCalDate(todayStr()); }
-
-function prependStoredRecord(item) { const list = getStoredRecords(); list.unshift(item); saveStoredRecords(list.slice(0, 300)); renderRecent(); populateDashDropdowns(); renderDashboard(); populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab(); }
-
-function renderRecent() {
-  const all = getStoredRecords(), grpMap = getPartyGroupMap(), q = (document.getElementById("dataFilterInp").value || "").trim().toLowerCase(), isDoMode = entryMode === "DO";
-  const matchesFilter = (r) => !q || `${r.v_date} ${r.party} ${r.p_no} ${r.token} ${r.quality} ${r.bale_no} ${r.press_name || ""} ${r.report_status || ""}`.toLowerCase().includes(q);
-  recentOpenList = all.filter(r => !isDoRecord(r) && matchesFilter(r)).slice(0, 25); recentDoList = all.filter(r => isDoRecord(r) && matchesFilter(r)).slice(0, 25);
-  const box = document.getElementById("recentList");
-  if (isDoMode) {
-    box.innerHTML = recentDoList.length ? recentDoList.map((r, idx) => {
-      const sp = getDoSplit(r), btnCls = sp.status === "OK" ? "st-toggle-ok" : (sp.status === "PARTIAL" ? "st-toggle-part" : "st-toggle-pend");
-      return `<div class="item"><div><b>DO-${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})<br><small style="color:var(--muted);">${escapeHtml(r.v_date)} • Token: <b>${escapeHtml(r.token || "-")}</b> • Total: <b>${sp.total}</b> • OK: <b style="color:var(--ok);">${sp.ok}</b> • Pending: <b style="color:var(--pend);">${sp.pending}</b></small><br><span class="do-tag">Press: ${escapeHtml(r.press_name || "-")}${r.than ? " • Tempo: " + escapeHtml(r.than) : ""}</span></div><div style="text-align:right;flex-shrink:0;"><button type="button" class="${btnCls}" onclick="openRecentDoStatusModal(${idx})">${escapeHtml(formatDoPhotoStatusLabel(sp))}</button></div></div>`;
-    }).join("") : `<div style="color:var(--muted);font-size:13px;">Koi DO entry nahi mili. 🔄 SYNC dabayein.</div>`;
-  } else {
-    box.innerHTML = recentOpenList.length ? recentOpenList.map((r, idx) => {
-      const grp = grpMap[r.party] || "", grpBadge = grp ? `<span class="grp-tag">WA Group: ${escapeHtml(grp)}</span>` : `<span class="grp-tag" style="background:#f8fafc;color:var(--muted);border-color:var(--line);">Group: "Group / Slip"</span>`;
-      return `<div class="item"><div><b>#${escapeHtml(r.p_no || "-")}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})<br><small style="color:var(--muted);">${escapeHtml(r.v_date)} • ${escapeHtml(String(r.bales))} Bales${r.quality ? " • " + escapeHtml(r.quality) : ""}</small><br>${grpBadge}</div><div class="item-actions"><button type="button" class="btn-grp-send" onclick="openSlipModal(${idx})">Group / Slip</button><button type="button" class="btn-slip" onclick="manualPhotoOnly(${idx})">WA Slip</button><button type="button" class="btn-wa" onclick="manualTextOnly(${idx})">WA Text</button><button type="button" class="btn-edit" onclick="openEditOpenRecord(${idx})">EDIT</button><button type="button" class="btn-del" onclick="deleteOpenRecord(${idx})">DEL</button></div></div>`;
-    }).join("") : `<div style="color:var(--muted);font-size:13px;">Koi Open entry nahi mili. 🔄 SYNC dabayein.</div>`;
-  }
-}
-
-function drawSlipLogo(ctx, x, y, w, h) {
-  const imgEl = document.getElementById("slipLogoSource");
-  if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
-    try { const ratio = Math.min(w / imgEl.naturalWidth, h / imgEl.naturalHeight); const dw = imgEl.naturalWidth * ratio, dh = imgEl.naturalHeight * ratio; ctx.drawImage(imgEl, x, y + (h - dh) / 2, dw, dh); return dw; } catch (e) {}
-  }
-  ctx.save(); ctx.strokeStyle = "#14365d"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x + 36, y + 40, 28, 0, Math.PI * 2); ctx.stroke();
-  ctx.fillStyle = "#ffffff"; ctx.fillRect(x + 4, y + 27, 64, 26); ctx.fillStyle = "#dc2626"; ctx.font = "bold 20px Arial"; ctx.textAlign = "center"; ctx.fillText("HT", x + 36, y + 47); ctx.restore(); return 78;
-}
-
-function buildSlipCanvas(r) {
-  const W = 720, H = 900, canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H; const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = "#8e99a8"; ctx.lineWidth = 2.5; ctx.strokeRect(16, 16, W - 32, H - 32);
-  const logoW = drawSlipLogo(ctx, 34, 26, 175, 82); ctx.fillStyle = "#1f2937"; ctx.font = "bold 34px Arial"; ctx.textAlign = "left"; ctx.fillText("HANUMAN TRANSPORT", 34 + logoW + 18, 76);
-  ctx.font = "bold 17.5px Arial"; ctx.fillText("150/3/2, Trupati Market, Motibag Naka, Malegaon - 423203", 38, 134); ctx.fillText("Dist. Nashik (Maharastra) Mob. : 93254 12149, 77269 70691", 38, 162);
-  ctx.strokeStyle = "#1f2937"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(28, 188); ctx.lineTo(W - 28, 188); ctx.stroke();
-  ctx.fillStyle = "#1f2937"; ctx.font = "bold 25px Arial"; ctx.fillText("No.", 36, 240); ctx.fillStyle = "#dc2626"; ctx.font = "bold 33px Arial"; ctx.fillText(String(r.p_no || ""), 112, 242);
-  ctx.fillStyle = "#1f2937"; ctx.font = "bold 25px Arial"; ctx.fillText("Date", 372, 240); ctx.beginPath(); ctx.moveTo(436, 250); ctx.lineTo(W - 34, 250); ctx.stroke(); ctx.fillStyle = "#1d4ed8"; ctx.font = "bold 26px Arial"; ctx.fillText(String(r.v_date || ""), 456, 240);
-  let y = 326;
-  for (const row of [
-    { label: "M/s.", value: r.party || "", lineStart: 112, valStart: 136 },
-    { label: "Token", value: r.token || "", lineStart: 128, valStart: 150 },
-    { label: "Quality", value: r.quality || "", lineStart: 142, valStart: 164 },
-    { label: "Bales", value: r.bale_no || "", lineStart: 122, valStart: 144 },
-    { label: "Than", value: r.than || "", lineStart: 116, valStart: 142 },
-    { label: "Total Bale", value: String(r.bales ?? ""), lineStart: 176, valStart: 198 },
-  ]) {
-    ctx.fillStyle = "#1f2937"; ctx.font = "bold 25px Arial"; ctx.fillText(row.label, 36, y); ctx.strokeStyle = "#1f2937"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(row.lineStart, y + 12); ctx.lineTo(W - 34, y + 12); ctx.stroke();
-    ctx.fillStyle = "#1d4ed8"; ctx.font = "bold 26px Arial"; ctx.fillText(String(row.value), row.valStart, y); y += 84;
-  }
-  ctx.fillStyle = "#374151"; ctx.font = "bold 23px Arial"; ctx.textAlign = "right"; ctx.fillText("Signature", W - 78, H - 62); ctx.textAlign = "left"; return canvas;
-}
-
-function openSlipModal(idx) { const r = recentOpenList[idx]; if (!r) return; activeSlipItem = r; const canvas = buildSlipCanvas(r); activeSlipDataUrl = canvas.toDataURL("image/png"); document.getElementById("slipPreviewImg").src = activeSlipDataUrl; document.getElementById("slipModalTitle").textContent = `${r.party} • Pavati #${r.p_no || ""}`; document.getElementById("slipWaGroupName").value = getPartyGroupMap()[r.party] || ""; const cache = getMasterCache(); document.getElementById("slipWaPhone").value = (cache.phones && cache.phones[r.party]) || ""; canvas.toBlob(blob => { activeSlipBlob = blob; }, "image/png"); document.getElementById("slipModal").style.display = "flex"; }
-function formatSlipText(r) { return ["*HANUMAN TRANSPORT - MALEGAON*", `*No.:* ${r.p_no || "-"}  |  *Date:* ${r.v_date || ""}`, `*M/s.:* ${r.party || ""}`, `*Token:* ${r.token || "-"}`, `*Quality:* ${r.quality || "-"}`, `*Bales:* ${r.bale_no || ""}`, `*Than:* ${r.than || "-"}`, `*Total Bale:* *${r.bales}*`].join("\n"); }
-function copyTextSafe(txt) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {}); }
-async function manualPhotoOnly(idx) { const r = recentOpenList[idx]; if (!r) return; const canvas = buildSlipCanvas(r), fileName = `Pavati_${r.p_no || "hanuman"}.png`; if (navigator.share) { try { const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png")); if (blob) { const file = new File([blob], fileName, { type: "image/png" }); if (!navigator.canShare || navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: `Pavati #${r.p_no || ""}` }); return; } } } catch (e) {} } const a = document.createElement("a"); a.href = canvas.toDataURL("image/png"); a.download = fileName; a.click(); window.open("https://web.whatsapp.com/", "_blank"); }
-function manualTextOnly(idx) { const r = recentOpenList[idx]; if (!r) return; const txt = formatSlipText(r); copyTextSafe(txt); window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank"); }
-function sendSlipTextOnly() { if (!activeSlipItem) return; savePartyGroupName(activeSlipItem.party, document.getElementById("slipWaGroupName").value.trim()); renderRecent(); let phone = document.getElementById("slipWaPhone").value.replace(/\D/g, ""); if (phone.length === 10) phone = "91" + phone; const text = formatSlipText(activeSlipItem); copyTextSafe(text); window.open(phone ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}` : `https://wa.me/?text=${encodeURIComponent(text)}`, "_blank"); }
-async function shareSlipPhotoOnly() { if (!activeSlipItem) return; savePartyGroupName(activeSlipItem.party, document.getElementById("slipWaGroupName").value.trim()); renderRecent(); const fileName = `Pavati_${activeSlipItem.p_no || "hanuman"}.png`; if (navigator.share && activeSlipBlob) { try { const file = new File([activeSlipBlob], fileName, { type: "image/png" }); if (!navigator.canShare || navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: `Pavati #${activeSlipItem.p_no || ""}` }); return; } } catch (e) {} } const a = document.createElement("a"); a.href = activeSlipDataUrl; a.download = fileName; a.click(); let phone = document.getElementById("slipWaPhone").value.replace(/\D/g, ""); if (phone.length === 10) phone = "91" + phone; window.open(phone ? `https://wa.me/${phone}` : "https://web.whatsapp.com/", "_blank"); }
-function escapeHtml(str) { return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
-function clearForm() { ["party", "token", "quality", "bales", "start_no", "bale_no", "than", "press_name"].forEach(id => { document.getElementById(id).value = ""; }); applyNextSerialPno(); }
-
-function submitEntry() {
-  const apiUrl = (localStorage.getItem(STORAGE_URL_KEY) || "").trim(), isDo = entryMode === "DO", docLabel = isDo ? "DO NO." : "Pavati No.", pnoVal = document.getElementById("p_no").value.trim();
-  if (!pnoVal) { setStatus(`${docLabel} khali nahi reh sakta!`, "#ffcccc"); document.getElementById("p_no").focus(); return; }
-  if (isDuplicatePno(pnoVal)) { setStatus(`Duplicate ${docLabel} (${pnoVal})!`, "#ffcccc"); alert(`Duplicate ${docLabel}!\n${docLabel} "${pnoVal}" pehle se darj hai.`); return; }
-  const totalBalesVal = parseInt(document.getElementById("bales").value, 10) || 0, tempoVal = isDo ? document.getElementById("than").value.trim() : "";
-  const payload = {
-    sync_id: "MOB-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6), entry_type: entryMode,
-    v_date: document.getElementById("v_date").value.trim() || todayStr(), party: document.getElementById("party").value.trim(),
-    p_no: pnoVal, token: document.getElementById("token").value.trim(), quality: document.getElementById("quality").value.trim(),
-    bales: totalBalesVal, bale_no: document.getElementById("bale_no").value.trim(), than: document.getElementById("than").value.trim(),
-    press_name: isDo ? document.getElementById("press_name").value.trim() : "", ok_bales: isDo ? 0 : totalBalesVal,
-    pending_bales: isDo ? totalBalesVal : 0, report_status: isDo ? "PENDING" : "OK"
-  };
-  if (!payload.party || !payload.bales || !payload.bale_no) { setStatus("Party, Total Bales aur Bale No zaroori hai!", "#ffcccc"); return; }
-
-  rememberMaster(payload.party, payload.token, payload.quality, payload.press_name, tempoVal);
-  prependStoredRecord(payload);
-  enqueuePendingPayload(payload);
-  clearForm();
-  setStatus(`Saved! ${docLabel} ${payload.p_no} (Background sync...)`, "#d4edda");
-
-  if (!apiUrl) return;
-  fetch(apiUrl, {
-    method: "POST",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify(payload)
-  })
-    .then(r => r.json())
-    .then(json => {
-      if (json && json.status === "ok") {
-        savePendingQueue(getPendingQueue().filter(q => q.sync_id !== payload.sync_id));
-        setStatus(`Saved & Synced! ${docLabel} ${payload.p_no}`, "#d4edda");
-      } else {
-        setStatus(`Saved offline queue (${docLabel} ${payload.p_no})`, "#fde68a");
-      }
-    })
-    .catch(() => {
-      setStatus(`Saved offline queue (${docLabel} ${payload.p_no})`, "#fde68a");
-    });
-}
-
-document.getElementById("v_date").value = todayStr();
-document.getElementById("apiUrlInput").value = localStorage.getItem(STORAGE_URL_KEY) || "";
-setEntryMode("PAVATI");
-renderRecent(); populateDashDropdowns(); renderDashboard(); populateDoPressDropdown(); populateDoPartyDropdown(); renderDoReportTab();
-pullFromCloud(true);
+const STORAGE_URL_KEY="ht_sync_url",STORAGE_MASTER_KEY="ht_master_cache",STORAGE_DATA_KEY="ht_cloud_records",STORAGE_PARTY_GRP_KEY="ht_party_wa_groups",STORAGE_PRESS_KEY="ht_press_master",STORAGE_TEMPO_KEY="ht_tempo_master",STORAGE_PENDING_KEY="ht_pending_queue",ACTION_PASSWORD="1234";
+let entryMode="PAVATI",calendarTarget="entry",popupType="",popupNextField="",popupFiltered=[],popupActiveIdx=0,calYear=new Date().getFullYear(),calMonth=new Date().getMonth(),activeSlipItem=null,activeSlipDataUrl="",activeSlipBlob=null,activeDoEditItem=null,activeEditRecord=null,activeReportDataUrl="",activeReportBlob=null,activeReportLabel="Report",recentOpenList=[],recentDoList=[],visibleDoRecords=[],dashFilteredRows=[],deferredInstallPrompt=null;
+function verifyActionPassword(label){const e=prompt(`${label} ke liye Password daalein:`);if(e===null)return false;if(String(e).trim()!==ACTION_PASSWORD){alert("Galat Password!");return false;}return true;}
+function isDoRecord(r){return Boolean(r)&&String(r.entry_type||"PAVATI").toUpperCase()==="DO";}
+function getDoSplit(r){const total=Math.max(0,parseInt(r&&r.bales,10)||0),rawOk=r&&r.ok_bales!==undefined&&r.ok_bales!==null&&r.ok_bales!==""?parseInt(r.ok_bales,10):(String(r&&r.report_status||"").toUpperCase()==="OK"?total:0),ok=Math.max(0,Math.min(total,isNaN(rawOk)?0:rawOk)),pending=Math.max(0,total-ok);return{total,ok,pending,status:total>0&&ok>=total?"OK":(ok>0?"PARTIAL":"PENDING")};}
+function formatDoPhotoStatusLabel(sp){return(!sp||sp.total<=0)?"PENDING":(sp.ok>=sp.total?"OK":(sp.ok<=0?"PENDING":`${sp.ok} OK / ${sp.pending} P`));}
+function shouldHideOkDoNextDay(r,showOldOk){if(showOldOk)return false;const sp=getDoSplit(r);return!(sp.pending>0||sp.total<=0)&&String(r.v_date||"").trim()!==todayStr();}
+function setEntryMode(mode){entryMode=mode==="DO"?"DO":"PAVATI";const isDo=entryMode==="DO",thanInp=document.getElementById("than"),tempoBtn=document.getElementById("tempoPopBtn");document.getElementById("modePavatiBtn").classList.toggle("active",!isDo);document.getElementById("modeDoBtn").classList.toggle("active",isDo);document.getElementById("formHeading").textContent=isDo?"D.O. ENTRY":"OPEN BALE PAVATI ENTRY";document.getElementById("docNoLabel").textContent=isDo?"DO NO. (Unique Serial)":"Pavati No. (Unique Serial)";document.getElementById("thanOrTempoLabel").textContent=isDo?"Tempo No. (Tap for List)":"Than";if(isDo){thanInp.readOnly=true;thanInp.setAttribute("inputmode","none");thanInp.setAttribute("tabindex","-1");thanInp.onfocus=function(){this.blur();};thanInp.classList.add("picker-input");thanInp.placeholder="Tap for Tempo List";thanInp.onpointerdown=function(e){e.preventDefault();openSearchPopup("tempo");};thanInp.onclick=function(e){e.preventDefault();openSearchPopup("tempo");};thanInp.onkeydown=function(e){e.preventDefault();};tempoBtn.style.display="inline-block";}else{thanInp.readOnly=false;thanInp.removeAttribute("inputmode");thanInp.removeAttribute("tabindex");thanInp.onfocus=null;thanInp.classList.remove("picker-input");thanInp.placeholder="e.g. 80";thanInp.onpointerdown=null;thanInp.onclick=null;thanInp.onkeydown=function(e){handleThanEnter(e);};tempoBtn.style.display="none";}document.getElementById("doExtraFields").style.display=isDo?"block":"none";document.getElementById("saveBtn").textContent=isDo?"SAVE D.O. & SYNC":"SAVE PAVATI & SYNC";document.getElementById("recentHeading").textContent=isDo?"Recent DO Entries":"Recent Open Entries";applyNextSerialPno();renderRecent();}
+function handleThanOrTempoNext(e){if(e.key==="Enter"){e.preventDefault();if(entryMode==="DO")openSearchPopup("tempo");else document.getElementById("than").focus();}}
+function switchTab(tab){document.getElementById("entryView").style.display=tab==="entry"?"block":"none";document.getElementById("dashView").style.display=tab==="dash"?"block":"none";document.getElementById("doReportView").style.display=tab==="doreport"?"block":"none";document.getElementById("tabEntryBtn").classList.toggle("active",tab==="entry");document.getElementById("tabDashBtn").classList.toggle("active",tab==="dash");document.getElementById("tabDoBtn").classList.toggle("active",tab==="doreport");if(tab==="dash"){populateDashDropdowns();renderDashboard();}else if(tab==="doreport"){populateDoPressDropdown();populateDoPartyDropdown();renderDoReportTab();}}
+window.addEventListener("beforeinstallprompt",(e)=>{e.preventDefault();deferredInstallPrompt=e;document.getElementById("hdrInstallBtn").style.display="inline-block";document.getElementById("installBanner").style.display="flex";});
+async function triggerInstallApp(){if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;}}
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+function todayStr(){const d=new Date();return`${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`;}
+function parseDmyDate(dmy){const p=String(dmy||"").trim().split("/");if(p.length!==3)return null;const dd=+p[0],mm=+p[1]-1,yy=+p[2];return(isNaN(dd)||isNaN(mm)||isNaN(yy))?null:new Date(yy,mm,dd);}
+function daysPendingCount(dmy){const dt=parseDmyDate(dmy);if(!dt)return 0;const now=new Date(),diff=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-dt)/86400000);return diff>0?diff:0;}
+function toggleSettings(){const b=document.getElementById("settingsBox");b.style.display=b.style.display==="block"?"none":"block";}
+function saveApiUrl(){localStorage.setItem(STORAGE_URL_KEY,document.getElementById("apiUrlInput").value.trim());document.getElementById("settingsBox").style.display="none";pullFromCloud(false);}
+function setStatus(msg,color="#fef08a"){const el=document.getElementById("statusMsg");el.style.color=color;el.textContent=msg;}
+function calcBales(){const qty=parseInt(document.getElementById("bales").value,10),sRaw=document.getElementById("start_no").value.trim(),start=parseInt(sRaw,10),out=document.getElementById("bale_no");if(!isNaN(qty)&&qty>0&&sRaw!==""&&!isNaN(start))out.value=qty===1?`${start}`:`${start} to ${start+qty-1}`;}
+function handleEnter(e,nextId){if(e.key==="Enter"){e.preventDefault();document.getElementById(nextId).focus();}}
+function handleThanEnter(e){if(e.key==="Enter"){e.preventDefault();submitEntry();}}
+function closeModal(id){document.getElementById(id).style.display="none";}
+function backdropClose(e,id){if(e.target.id===id)closeModal(id);}
+function getPartyGroupMap(){try{return JSON.parse(localStorage.getItem(STORAGE_PARTY_GRP_KEY)||"{}")||{};}catch(e){return{};}}
+function savePartyGroupName(p,g){const m=getPartyGroupMap();if(g)m[p]=g;else delete m[p];localStorage.setItem(STORAGE_PARTY_GRP_KEY,JSON.stringify(m));}
+function cleanStrList(arr){return Array.isArray(arr)?Array.from(new Set(arr.map(x=>String(x||"").trim()).filter(Boolean))):[];}
+function getPressList(){try{return cleanStrList(JSON.parse(localStorage.getItem(STORAGE_PRESS_KEY)||"[]"));}catch(e){return[];}}
+function rememberPressName(p){const s=String(p||"").trim();if(!s)return;const l=getPressList();if(!l.includes(s)){l.push(s);localStorage.setItem(STORAGE_PRESS_KEY,JSON.stringify(l));}}
+function getTempoList(){try{return cleanStrList(JSON.parse(localStorage.getItem(STORAGE_TEMPO_KEY)||"[]"));}catch(e){return[];}}
+function rememberTempoName(t){const s=String(t||"").trim();if(!s)return;const l=getTempoList();if(!l.includes(s)){l.push(s);localStorage.setItem(STORAGE_TEMPO_KEY,JSON.stringify(l));}}
+function getMasterCache(){let raw={};try{raw=JSON.parse(localStorage.getItem(STORAGE_MASTER_KEY)||"{}")||{};}catch(e){}return{parties:cleanStrList(raw.parties),tokens:cleanStrList(raw.tokens),qualities:cleanStrList(raw.qualities),phones:raw.phones||{}};}
+function mergeMasterToCache(src){const c=getMasterCache();src=src||{};cleanStrList(src.parties).forEach(p=>!c.parties.includes(p)&&c.parties.push(p));cleanStrList(src.tokens).forEach(t=>!c.tokens.includes(t)&&c.tokens.push(t));cleanStrList(src.qualities).forEach(q=>!c.qualities.includes(q)&&c.qualities.push(q));cleanStrList(src.presses).forEach(rememberPressName);cleanStrList(src.tempos).forEach(rememberTempoName);Object.assign(c.phones,src.phones||{});localStorage.setItem(STORAGE_MASTER_KEY,JSON.stringify(c));}
+function rememberMaster(p,t,q,pr,tm){const c=getMasterCache();if(p&&!c.parties.includes(p))c.parties.push(p);if(t&&!c.tokens.includes(t))c.tokens.push(t);if(q&&!c.qualities.includes(q))c.qualities.push(q);localStorage.setItem(STORAGE_MASTER_KEY,JSON.stringify(c));pr&&rememberPressName(pr);tm&&rememberTempoName(tm);}
+function getStoredRecords(){try{const a=JSON.parse(localStorage.getItem(STORAGE_DATA_KEY)||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}}
+function saveStoredRecords(r){localStorage.setItem(STORAGE_DATA_KEY,JSON.stringify(Array.isArray(r)?r:[]));}
+function getPendingQueue(){try{const a=JSON.parse(localStorage.getItem(STORAGE_PENDING_KEY)||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}}
+function savePendingQueue(q){localStorage.setItem(STORAGE_PENDING_KEY,JSON.stringify(Array.isArray(q)?q:[]));}
+function enqueuePendingPayload(p){const q=getPendingQueue();if(!q.some(i=>i.sync_id===p.sync_id)){q.push(p);savePendingQueue(q);}}
+async function flushPendingQueue(apiUrl){const q=getPendingQueue();if(!q.length||!apiUrl)return;const rem=[];for(const it of q){try{const r=await fetch(apiUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(it)});const j=await r.json();if(!j||j.status!=="ok")rem.push(it);}catch(e){rem.push(it);}}savePendingQueue(rem);}
+function recordKey(r){return r&&r.sync_id?String(r.sync_id).trim():`${String(r&&r.entry_type||"PAVATI").toUpperCase()}|${String(r&&r.p_no||"").trim()}|${String(r&&r.v_date||"").trim()}|${String(r&&r.party||"").trim()}`;}
+function isSameRecord(a,b){return Boolean(a&&b)&&((a.sync_id&&b.sync_id)?String(a.sync_id).trim()===String(b.sync_id).trim():recordKey(a)===recordKey(b));}
+function mergeCloudWithLocal(cloudRecords){const local=getStoredRecords(),cloud=Array.isArray(cloudRecords)?cloudRecords.slice().reverse():[];if(!cloud.length&&local.length)return local;const map=new Map(local.map(x=>[recordKey(x),x])),out=[],seen=new Set();for(const cr of cloud){const k=recordKey(cr);out.push(Object.assign({},map.get(k)||{},cr));if(k)seen.add(k);}for(const lr of local){const k=recordKey(lr);if(!k||!seen.has(k))out.push(lr);}return out.slice(0,300);}
+function isDuplicatePno(pnoVal,arr){const t=String(pnoVal||"").trim().toLowerCase();return Boolean(t)&&(arr||getStoredRecords()).some(r=>r&&String(r.p_no||"").trim().toLowerCase()===t&&String(r.entry_type||"PAVATI").toUpperCase()===entryMode);}
+function applyNextSerialPno(arr){let m=0;for(const r of(arr||getStoredRecords())){if(r&&String(r.entry_type||"PAVATI").toUpperCase()===entryMode&&/^\d+$/.test(String(r.p_no||"").trim()))m=Math.max(m,parseInt(r.p_no,10));}document.getElementById("p_no").value=String(m+1);}
+async function pullFromCloud(silent=true){const apiUrl=(localStorage.getItem(STORAGE_URL_KEY)||"").trim();if(!apiUrl){if(!silent)toggleSettings();return;}try{await flushPendingQueue(apiUrl);const res=await fetch(`${apiUrl}${apiUrl.includes("?")?"&":"?"}t=${Date.now()}`,{cache:"no-store"});const data=await res.json();if(data&&data.status==="ok"){data.master&&mergeMasterToCache(data.master);const merged=mergeCloudWithLocal(data.records||[]);saveStoredRecords(merged);applyNextSerialPno(merged);renderRecent();populateDashDropdowns();renderDashboard();populateDoPressDropdown();populateDoPartyDropdown();renderDoReportTab();const mc=getMasterCache();document.getElementById("syncMeta").textContent=`P:${mc.parties.length} • T:${mc.tokens.length} • Q:${mc.qualities.length} • Tempo:${getTempoList().length} • ${merged.length} Rows`;}}catch(e){}}
+function openEditModalByRecord(rec){if(!rec||!verifyActionPassword("Edit"))return;activeEditRecord=rec;const isDo=isDoRecord(rec);document.getElementById("editModalTitle").textContent=isDo?`Edit DO-${rec.p_no}`:`Edit Pavati #${rec.p_no}`;document.getElementById("ed_date").value=rec.v_date||todayStr();document.getElementById("ed_party").value=rec.party||"";document.getElementById("ed_pno").value=rec.p_no||"";document.getElementById("ed_token").value=rec.token||"";document.getElementById("ed_quality").value=rec.quality||"";document.getElementById("ed_bales").value=rec.bales||0;document.getElementById("ed_bale_no").value=rec.bale_no||"";document.getElementById("ed_than_lbl").textContent=isDo?"Tempo No.:":"Than:";document.getElementById("ed_than").value=rec.than||"";document.getElementById("ed_press_wrap").style.display=isDo?"block":"none";document.getElementById("ed_press").value=rec.press_name||"";document.getElementById("editRecordModal").style.display="flex";}
+function openEditOpenRecord(i){openEditModalByRecord(recentOpenList[i]);}
+function openEditDoRecord(i){openEditModalByRecord(visibleDoRecords[i]);}
+function saveEditedRecord(){if(!activeEditRecord)return;const isDo=isDoRecord(activeEditRecord),balesVal=Math.max(0,parseInt(document.getElementById("ed_bales").value,10)||0),updated=Object.assign({},activeEditRecord,{v_date:document.getElementById("ed_date").value.trim()||todayStr(),party:document.getElementById("ed_party").value.trim(),p_no:document.getElementById("ed_pno").value.trim(),token:document.getElementById("ed_token").value.trim(),quality:document.getElementById("ed_quality").value.trim(),bales:balesVal,bale_no:document.getElementById("ed_bale_no").value.trim(),than:document.getElementById("ed_than").value.trim(),press_name:isDo?document.getElementById("ed_press").value.trim():""});saveStoredRecords(getStoredRecords().map(r=>isSameRecord(r,activeEditRecord)?updated:r));closeModal("editRecordModal");renderRecent();populateDashDropdowns();renderDashboard();populateDoPressDropdown();populateDoPartyDropdown();renderDoReportTab();const apiUrl=(localStorage.getItem(STORAGE_URL_KEY)||"").trim();if(apiUrl&&updated.sync_id)fetch(apiUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({action:"update_record"},updated))}).catch(()=>{});}
+function deleteRecordByTarget(rec){if(!rec||!verifyActionPassword("Delete"))return;if(!confirm(`${isDoRecord(rec)?"DO-":"#"}${rec.p_no} (${rec.party}) delete karein?`))return;const rem=getStoredRecords().filter(r=>!isSameRecord(r,rec));saveStoredRecords(rem);savePendingQueue(getPendingQueue().filter(q=>!isSameRecord(q,rec)));applyNextSerialPno(rem);renderRecent();populateDashDropdowns();renderDashboard();populateDoPressDropdown();populateDoPartyDropdown();renderDoReportTab();const apiUrl=(localStorage.getItem(STORAGE_URL_KEY)||"").trim();if(apiUrl&&rec.sync_id)fetch(apiUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"delete_record",sync_id:rec.sync_id})}).catch(()=>{});}
+function deleteOpenRecord(i){deleteRecordByTarget(recentOpenList[i]);}
+function deleteDoRecord(i){deleteRecordByTarget(visibleDoRecords[i]);}
+function openDoStatusModalByRecord(t){if(!t)return;activeDoEditItem=t;const sp=getDoSplit(t);document.getElementById("doStatusModalTitle").textContent=`DO-${t.p_no} | ${t.v_date}`;document.getElementById("doStatusDetailsBox").innerHTML=`<b>Party Name :</b> ${escapeHtml(t.party)}<br><b>Token No.  :</b> ${escapeHtml(t.token)}<br><b>Press Name :</b> ${escapeHtml(t.press_name||"-")}`;const inp=document.getElementById("doOkBalesInput");inp.max=String(sp.total);inp.value=String(sp.ok);previewDoSplit();document.getElementById("doStatusModal").style.display="flex";}
+function openDoStatusModal(i){openDoStatusModalByRecord(visibleDoRecords[i]);}
+function openRecentDoStatusModal(i){openDoStatusModalByRecord(recentDoList[i]);}
+function previewDoSplit(){if(!activeDoEditItem)return;const total=Math.max(0,parseInt(activeDoEditItem.bales,10)||0);let ok=parseInt(document.getElementById("doOkBalesInput").value,10)||0;ok=Math.max(0,Math.min(total,ok));document.getElementById("doOkBalesInput").value=String(ok);document.getElementById("doSplitPreview").textContent=`OK: ${ok} | Pending: ${total-ok}`;}
+function setAllDoOk(){if(activeDoEditItem){document.getElementById("doOkBalesInput").value=String(activeDoEditItem.bales||0);previewDoSplit();}}
+function setAllDoPending(){if(activeDoEditItem){document.getElementById("doOkBalesInput").value="0";previewDoSplit();}}
+function saveDoSplitStatus(){if(!activeDoEditItem)return;const total=Math.max(0,parseInt(activeDoEditItem.bales,10)||0),ok=Math.max(0,Math.min(total,parseInt(document.getElementById("doOkBalesInput").value,10)||0)),pending=total-ok,nextSt=total>0&&ok>=total?"OK":(ok>0?"PARTIAL":"PENDING"),all=getStoredRecords();for(const r of all)if(isSameRecord(r,activeDoEditItem)){r.ok_bales=ok;r.pending_bales=pending;r.report_status=nextSt;}saveStoredRecords(all);closeModal("doStatusModal");renderRecent();renderDashboard();populateDoPressDropdown();populateDoPartyDropdown();renderDoReportTab();const apiUrl=(localStorage.getItem(STORAGE_URL_KEY)||"").trim();if(apiUrl&&activeDoEditItem.sync_id)fetch(apiUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"update_status",sync_id:activeDoEditItem.sync_id,ok_bales:ok,pending_bales:pending,report_status:nextSt})}).catch(()=>{});}
+function getAllDoRows(){return getStoredRecords().filter(isDoRecord);}
+function populateDoPressDropdown(){const s=document.getElementById("doPressFilter");if(!s)return;const cur=s.value||"ALL",ps=Array.from(new Set(getAllDoRows().map(r=>String(r.press_name||"").trim()).filter(Boolean))).sort();s.innerHTML=`<option value="ALL">ALL PRESS (${ps.length})</option>`+ps.map(p=>`<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");if(ps.includes(cur))s.value=cur;}
+function populateDoPartyDropdown(){const s=document.getElementById("doPartyFilter");if(!s)return;const cur=s.value||"ALL",ps=Array.from(new Set(getAllDoRows().map(r=>String(r.party||"").trim()).filter(Boolean))).sort();s.innerHTML=`<option value="ALL">ALL PARTIES (${ps.length})</option>`+ps.map(p=>`<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");if(ps.includes(cur))s.value=cur;}
+function existsInSelect(s,v){return Boolean(s&&v&&Array.from(s.options).some(o=>o.value===v));}
+function clearDoDate(){document.getElementById("doDateFilter").value="";renderDoReportTab();}
+function filterDoByParty(p){const s=document.getElementById("doPartyFilter");if(s&&p)s.value=existsInSelect(s,p)?p:"ALL";document.getElementById("doSearchInp").value=existsInSelect(s,p)?"":(p||"");renderDoReportTab();}
+function getPriorityScore(r){const sp=getDoSplit(r);return sp.pending<=0?-1000:(daysPendingCount(r.v_date)*100)+sp.pending;}
+function getBaseActiveDoRows(){const dt=document.getElementById("doDateFilter").value.trim(),old=document.getElementById("doShowOldOk").checked;return getAllDoRows().filter(r=>(!dt||r.v_date===dt)&&!shouldHideOkDoNextDay(r,old));}
+function getFilteredDoRows(){const st=document.getElementById("doStatusFilter").value,pr=document.getElementById("doPressFilter").value,pty=document.getElementById("doPartyFilter").value,q=document.getElementById("doSearchInp").value.trim().toLowerCase();return getBaseActiveDoRows().filter(r=>{const sp=getDoSplit(r);if(st==="PENDING"&&sp.pending<=0)return false;if(st==="PARTIAL"&&sp.status!=="PARTIAL")return false;if(st==="OK"&&sp.status!=="OK")return false;if(pr!=="ALL"&&r.press_name!==pr)return false;if(pty!=="ALL"&&r.party!==pty)return false;if(q&&!`${r.v_date} ${r.p_no} ${r.party} ${r.token} ${r.bale_no} ${r.press_name}`.toLowerCase().includes(q))return false;return true;}).sort((a,b)=>getPriorityScore(b)-getPriorityScore(a));}
+function getDoSmartLabel(){const parts=[`DO ${document.getElementById("doStatusFilter").value}`],dt=document.getElementById("doDateFilter").value.trim(),pr=document.getElementById("doPressFilter").value,pty=document.getElementById("doPartyFilter").value;dt&&parts.push(dt);pr!=="ALL"&&parts.push(pr);pty!=="ALL"&&parts.push(pty);return parts.join(" | ");}
+function renderDoReportTab(){const base=getBaseActiveDoRows();visibleDoRecords=getFilteredDoRows();let t=0,ok=0,p=0;const ps={},pt={};for(const r of base){const sp=getDoSplit(r);t+=sp.total;ok+=sp.ok;p+=sp.pending;const pr=r.press_name||"No Press",py=r.party||"No Party";ps[pr]=ps[pr]||{t:0,ok:0,p:0};ps[pr].t+=sp.total;ps[pr].ok+=sp.ok;ps[pr].p+=sp.pending;pt[py]=pt[py]||{t:0,ok:0,p:0};pt[py].t+=sp.total;pt[py].ok+=sp.ok;pt[py].p+=sp.pending;}document.getElementById("doKpiTotal").textContent=t;document.getElementById("doKpiPending").textContent=p;document.getElementById("doKpiOk").textContent=ok;document.getElementById("doTabBadge").textContent=`${base.length} DO`;document.getElementById("doTabSummary").textContent=`Showing: ${visibleDoRecords.length} DO`;document.getElementById("doPressSummaryList").innerHTML=Object.entries(ps).map(([k,v])=>`<div class="item"><b>${escapeHtml(k)}</b><span>P:${v.p} • OK:${v.ok}</span></div>`).join("");document.getElementById("doPartySummaryList").innerHTML=Object.entries(pt).map(([k,v])=>`<div class="item item-click" onclick="filterDoByParty('${escapeHtml(k)}')"><b>${escapeHtml(k)}</b><span>P:${v.p} • OK:${v.ok}</span></div>`).join("");document.getElementById("doReportList").innerHTML=visibleDoRecords.map((r,i)=>{const sp=getDoSplit(r),cls=sp.status==="OK"?"st-toggle-ok":(sp.status==="PARTIAL"?"st-toggle-part":"st-toggle-pend");return`<div class="item"><div><b>DO-${escapeHtml(r.p_no)}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})<br><small style="color:var(--muted);">${escapeHtml(r.v_date)} • Token: <b>${escapeHtml(r.token)}</b> • OK:${sp.ok}/P:${sp.pending}</small><br><span class="do-tag">Press: ${escapeHtml(r.press_name||"-")}</span></div><div><button type="button" class="${cls}" onclick="openDoStatusModal(${i})">${sp.status}</button><div class="do-row-btns"><button type="button" class="btn-edit" onclick="openEditDoRecord(${i})">EDIT</button><button type="button" class="btn-del" onclick="deleteDoRecord(${i})">DEL</button></div></div></div>`;}).join("");}
+function populateDashDropdowns(){const s=document.getElementById("dashPartyFilter"),cur=s.value||"ALL",ps=Array.from(new Set(getStoredRecords().map(r=>String(r.party||"").trim()).filter(Boolean))).sort();s.innerHTML=`<option value="ALL">ALL PARTIES (${ps.length})</option>`+ps.map(p=>`<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");if(ps.includes(cur))s.value=cur;}
+function clearDashDate(){document.getElementById("dashDateFilter").value="";renderDashboard();}
+function resetDashFilters(){document.getElementById("dashTypeFilter").value="ALL";document.getElementById("dashStatusFilter").value="ALL";document.getElementById("dashPartyFilter").value="ALL";document.getElementById("dashDateFilter").value="";renderDashboard();}
+function renderDashboard(){const all=getStoredRecords(),today=todayStr(),my=today.split("/").slice(1).join("/");let tb=0,tc=0,mb=0,mc=0,tot=0,pend=0;const pt={},dt={};for(const r of all){const b=parseInt(r.bales,10)||0,d=r.v_date||"",p=r.party||"Unknown";tot+=b;if(d===today){tb+=b;tc++;}if(d.endsWith("/"+my)){mb+=b;mc++;}if(isDoRecord(r))pend+=getDoSplit(r).pending;pt[p]=pt[p]||{b:0,c:0,d};pt[p].b+=b;pt[p].c++;pt[p].d=d;if(d){dt[d]=dt[d]||{b:0,c:0};dt[d].b+=b;dt[d].c++;}}const pe=Object.entries(pt).sort((a,b)=>b[1].b-a[1].b);document.getElementById("kpiTodayBales").textContent=tb;document.getElementById("kpiTodayCount").textContent=`${tc} (${today})`;document.getElementById("kpiMonthBales").textContent=mb;document.getElementById("kpiMonthCount").textContent=`${mc}`;document.getElementById("kpiTotalBales").textContent=tot;document.getElementById("kpiTotalCount").textContent=`${all.length}`;document.getElementById("kpiReportStatus").textContent=String(pend);document.getElementById("kpiTopParty").textContent=pe.length?`Top: ${pe[0][0]} (${pe[0][1].b})`:"Top: -";document.getElementById("kpiEntriesVal").textContent=String(all.length);document.getElementById("kpiPartiesVal").textContent=String(pe.length);const stType=document.getElementById("dashTypeFilter").value,stSt=document.getElementById("dashStatusFilter").value,stP=document.getElementById("dashPartyFilter").value,stD=document.getElementById("dashDateFilter").value.trim();dashFilteredRows=all.filter(r=>{const isDo=isDoRecord(r);if(stType==="PAVATI"&&isDo)return false;if(stType==="DO"&&!isDo)return false;if(stSt!=="ALL"&&isDo){const sp=getDoSplit(r);if(stSt==="OK"&&sp.status!=="OK")return false;if(stSt==="PARTIAL"&&sp.status!=="PARTIAL")return false;if(stSt==="PENDING"&&sp.pending<=0)return false;}if(stP!=="ALL"&&r.party!==stP)return false;if(stD&&r.v_date!==stD)return false;return true;});document.getElementById("dashFilteredSummary").textContent=`Filtered: ${dashFilteredRows.length} • ${dashFilteredRows.reduce((s,r)=>s+(parseInt(r.bales,10)||0),0)} Bales`;const maxB=(pe[0]&&pe[0][1].b)||1;document.getElementById("dashPartyList").innerHTML=pe.map(([n,v])=>`<div class="party-row"><div class="party-top"><span>${escapeHtml(n)}</span><span>${v.b} Bales</span></div><div class="bar-bg"><div class="bar-fill" style="width:${Math.max(6,Math.round(v.b/maxB*100))}%"></div></div><div class="party-meta"><span>${v.c} Entries</span><span>Last: ${escapeHtml(v.d)}</span></div></div>`).join("");document.getElementById("dashDateList").innerHTML=Object.entries(dt).slice(0,15).map(([d,v])=>`<div class="item"><b>${escapeHtml(d)}</b><span>${v.b} Bales</span></div>`).join("");}
+function buildRegisterReportCanvas(rows,opts={}){const isDo=Boolean(opts.isDoReport),ord=isDo?rows.slice():rows.slice().reverse(),H=250+Math.max(1,ord.length)*46,c=document.createElement("canvas");c.width=920;c.height=H;const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,920,H);ctx.fillStyle="#0f294a";ctx.fillRect(20,20,880,66);ctx.fillStyle="#fff";ctx.font="bold 28px Arial";ctx.fillText("HANUMAN TRANSPORT",40,63);ctx.fillStyle="#0f172a";ctx.font="bold 18px Arial";ctx.fillText(opts.partyLabel||"REPORT",24,116);return c;}
+function showReportCanvasInModal(c,title,lbl){activeReportLabel=lbl;activeReportDataUrl=c.toDataURL("image/png");document.getElementById("reportPhotoTitle").textContent=title;document.getElementById("reportPreviewImg").src=activeReportDataUrl;c.toBlob(b=>{activeReportBlob=b;},"image/png");document.getElementById("reportPhotoModal").style.display="flex";}
+function openDoReportPhoto(){const r=getFilteredDoRows();if(r.length)showReportCanvasInModal(buildRegisterReportCanvas(r,{isDoReport:true,partyLabel:getDoSmartLabel()}),"ALL DO PHOTO","DO_All");}
+function openPartyWiseDoPhoto(){const r=getFilteredDoRows();if(!r.length)return;const p=document.getElementById("doPartyFilter").value;const rows=p!=="ALL"?r:r.filter(x=>x.party===r[0].party);showReportCanvasInModal(buildRegisterReportCanvas(rows,{isDoReport:true,partyLabel:p!=="ALL"?p:r[0].party}),"PARTY DO PHOTO","DO_Party");}
+function openRegisterReportModal(){if(dashFilteredRows.length)showReportCanvasInModal(buildRegisterReportCanvas(dashFilteredRows,{isDoReport:document.getElementById("dashTypeFilter").value==="DO"}),"REPORT PHOTO","HT_Report");}
+async function shareRegisterReportPhoto(){if(navigator.share&&activeReportBlob){try{const f=new File([activeReportBlob],`${activeReportLabel}.png`,{type:"image/png"});if(!navigator.canShare||navigator.canShare({files:[f]})){await navigator.share({files:[f]});return;}}catch(e){}}downloadRegisterReportPhoto();}
+function downloadRegisterReportPhoto(){const a=document.createElement("a");a.href=activeReportDataUrl;a.download=`${activeReportLabel}.png`;a.click();}
+function sendDoReportWhatsApp(){const r=getFilteredDoRows();if(!r.length)return;const lines=["*HANUMAN TRANSPORT - DO REPORT*",`Filter: ${getDoSmartLabel()}`].concat(r.map(x=>{const sp=getDoSplit(x);return`${x.v_date} | DO-${x.p_no} | ${x.party} | T:${x.token} | ${x.bale_no} | ${x.press_name||"-"} | *${formatDoPhotoStatusLabel(sp)}*`;}));const m=lines.join("\n");navigator.clipboard&&navigator.clipboard.writeText(m).catch(()=>{});window.open(`https://wa.me/?text=${encodeURIComponent(m)}`,"_blank");}
+function sendPartyWiseDoWhatsApp(){const r=getFilteredDoRows();if(!r.length)return;const map={};for(const x of r){const sp=getDoSplit(x),d=map[x.party]||(map[x.party]={t:0,ok:0,p:0});d.t+=sp.total;d.ok+=sp.ok;d.p+=sp.pending;}const m=["*HANUMAN TRANSPORT - PARTY-WISE DO*"].concat(Object.entries(map).map(([k,v])=>`*${k}* | T:${v.t} | OK:${v.ok} | P:*${v.p}*`)).join("\n");window.open(`https://wa.me/?text=${encodeURIComponent(m)}`,"_blank");}
+function sendDashboardWhatsApp(){if(!dashFilteredRows.length)return;const m=["*HANUMAN TRANSPORT*"].concat(dashFilteredRows.map(r=>`${r.v_date} | ${r.party} | ${r.bale_no} | *${r.bales} Bales*`)).join("\n");window.open(`https://wa.me/?text=${encodeURIComponent(m)}`,"_blank");}
+function openSearchPopup(type){if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();popupType=type;popupNextField={party:"token",token:"quality",quality:"bales",tempo:"press_name",press:"bales"}[type]||"bales";document.getElementById("searchModalTitle").textContent=`Select ${type.toUpperCase()}`;document.getElementById("searchModalInput").value="";document.getElementById("searchModal").style.display="flex";filterPopupList();}
+function filterPopupList(){let all=popupType==="press"?getPressList():popupType==="tempo"?getTempoList():(getMasterCache()[{party:"parties",token:"tokens",quality:"qualities"}[popupType]]||[]);all=all.slice().sort();const q=document.getElementById("searchModalInput").value.trim().toLowerCase();popupFiltered=q?all.filter(x=>x.toLowerCase().includes(q)):all;popupActiveIdx=0;renderPopupOptions();}
+function renderPopupOptions(){const b=document.getElementById("searchPopupList"),t=document.getElementById("searchModalInput").value.trim();b.innerHTML=popupFiltered.length?popupFiltered.map((x,i)=>`<div class="popup-option ${i===popupActiveIdx?"active":""}" onclick="pickPopupValue('${escapeHtml(x)}')">${escapeHtml(x)}</div>`).join(""):(t?`<div class="popup-option active" onclick="pickPopupValue('${escapeHtml(t)}')">+ Use "${escapeHtml(t)}"</div>`:"<div style='padding:12px;color:var(--muted);'>Empty</div>");}
+function onPopupSearchKey(e){if(e.key==="Enter"){e.preventDefault();const v=popupFiltered[popupActiveIdx]||document.getElementById("searchModalInput").value.trim();v&&pickPopupValue(v);}}
+function pickPopupValue(v){if(popupType==="press"){document.getElementById("press_name").value=v;rememberPressName(v);}else if(popupType==="tempo"){document.getElementById("than").value=v;rememberTempoName(v);}else document.getElementById(popupType).value=v;closeModal("searchModal");if(popupNextField==="press_name")openSearchPopup("press");else document.getElementById("bales").focus();}
+function openCalendarPopup(t="entry"){calendarTarget=t;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();const p=(document.getElementById(t==="dash"?"dashDateFilter":t==="do"?"doDateFilter":"v_date").value.trim()||todayStr()).split("/");if(p.length===3){calMonth=+p[1]-1;calYear=+p[2];}document.getElementById("calendarModal").style.display="flex";renderCalendar();}
+function changeCalMonth(d){calMonth+=d;if(calMonth<0){calMonth=11;calYear--;}if(calMonth>11){calMonth=0;calYear++;}renderCalendar();}
+function renderCalendar(){const mn=["January","February","March","April","May","June","July","August","September","October","November","December"];document.getElementById("calMonthTitle").textContent=`${mn[calMonth]} ${calYear}`;let h=["Mo","Tu","We","Th","Fr","Sa","Su"].map(d=>`<div class="cal-dow">${d}</div>`).join("");const off=(new Date(calYear,calMonth,1).getDay()+6)%7,days=new Date(calYear,calMonth+1,0).getDate(),now=new Date();for(let i=0;i<off;i++)h+="<div></div>";for(let d=1;d<=days;d++){const f=`${String(d).padStart(2,"0")}/${String(calMonth+1).padStart(2,"0")}/${calYear}`,isT=d===now.getDate()&&calMonth===now.getMonth()&&calYear===now.getFullYear();h+=`<button type="button" class="cal-day ${isT?"cal-today":""}" onclick="selectCalDate('${f}')">${d}</button>`;}document.getElementById("calGrid").innerHTML=h;}
+function selectCalDate(v){closeModal("calendarModal");if(calendarTarget==="dash"){document.getElementById("dashDateFilter").value=v;renderDashboard();}else if(calendarTarget==="do"){document.getElementById("doDateFilter").value=v;renderDoReportTab();}else document.getElementById("v_date").value=v;}
+function pickTodayDate(){selectCalDate(todayStr());}
+function prependStoredRecord(it){const l=getStoredRecords();l.unshift(it);saveStoredRecords(l.slice(0,300));renderRecent();populateDashDropdowns();renderDashboard();populateDoPressDropdown();populateDoPartyDropdown();renderDoReportTab();}
+function renderRecent(){const all=getStoredRecords(),gm=getPartyGroupMap(),q=(document.getElementById("dataFilterInp").value||"").trim().toLowerCase(),isDo=entryMode==="DO",f=r=>!q||`${r.v_date} ${r.party} ${r.p_no} ${r.token} ${r.bale_no}`.toLowerCase().includes(q);recentOpenList=all.filter(r=>!isDoRecord(r)&&f(r)).slice(0,25);recentDoList=all.filter(r=>isDoRecord(r)&&f(r)).slice(0,25);const b=document.getElementById("recentList");b.innerHTML=isDo?recentDoList.map((r,i)=>{const sp=getDoSplit(r);return`<div class="item"><div><b>DO-${escapeHtml(r.p_no)}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})<br><small style="color:var(--muted);">${escapeHtml(r.v_date)} • Token: <b>${escapeHtml(r.token)}</b></small></div><button type="button" class="st-toggle-pend" onclick="openRecentDoStatusModal(${i})">${formatDoPhotoStatusLabel(sp)}</button></div>`;}).join(""):recentOpenList.map((r,i)=>`<div class="item"><div><b>#${escapeHtml(r.p_no)}</b> ${escapeHtml(r.party)} (${escapeHtml(r.bale_no)})<br><small style="color:var(--muted);">${escapeHtml(r.v_date)} • ${r.bales} Bales</small><br><span class="grp-tag">Group: ${escapeHtml(gm[r.party]||"Slip")}</span></div><div class="item-actions"><button type="button" class="btn-grp-send" onclick="openSlipModal(${i})">Group / Slip</button><button type="button" class="btn-slip" onclick="manualPhotoOnly(${i})">WA Slip</button><button type="button" class="btn-wa" onclick="manualTextOnly(${i})">WA Text</button><button type="button" class="btn-edit" onclick="openEditOpenRecord(${i})">EDIT</button><button type="button" class="btn-del" onclick="deleteOpenRecord(${i})">DEL</button></div></div>`).join("");}
+function buildSlipCanvas(r){const W=720,H=900,c=document.createElement("canvas");c.width=W;c.height=H;const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);ctx.strokeStyle="#8e99a8";ctx.lineWidth=2.5;ctx.strokeRect(16,16,W-32,H-32);const logo=document.getElementById("slipLogoSource");if(logo&&logo.complete&&logo.naturalWidth>0)ctx.drawImage(logo,34,26,150,74);ctx.fillStyle="#0f294a";ctx.font="bold 32px Arial";ctx.fillText("HANUMAN TRANSPORT",205,74);ctx.font="bold 17px Arial";ctx.fillStyle="#1f2937";ctx.fillText("150/3/2, Trupati Market, Motibag Naka, Malegaon - 423203",38,134);ctx.fillText("Dist. Nashik (Maharastra) Mob. : 93254 12149, 77269 70691",38,162);ctx.beginPath();ctx.moveTo(28,188);ctx.lineTo(W-28,188);ctx.stroke();ctx.fillStyle="#dc2626";ctx.font="bold 32px Arial";ctx.fillText(`No. ${r.p_no||""}`,36,242);ctx.fillStyle="#1d4ed8";ctx.font="bold 26px Arial";ctx.fillText(`Date: ${r.v_date||""}`,420,240);let y=326;for(const[l,v]of[["M/s.",r.party],["Token",r.token],["Quality",r.quality],["Bales",r.bale_no],["Than",r.than],["Total Bale",r.bales]]){ctx.fillStyle="#1f2937";ctx.font="bold 24px Arial";ctx.fillText(l,36,y);ctx.beginPath();ctx.moveTo(165,y+10);ctx.lineTo(W-34,y+10);ctx.stroke();ctx.fillStyle="#1d4ed8";ctx.fillText(String(v||""),185,y);y+=84;}const sig=document.getElementById("slipSigSource");if(sig&&sig.complete&&sig.naturalWidth>0)ctx.drawImage(sig,W-245,H-155,180,74);ctx.fillStyle="#374151";ctx.font="bold 22px Arial";ctx.fillText("Signature",W-180,H-62);return c;}
+function openSlipModal(i){const r=recentOpenList[i];if(!r)return;activeSlipItem=r;const c=buildSlipCanvas(r);activeSlipDataUrl=c.toDataURL("image/png");document.getElementById("slipPreviewImg").src=activeSlipDataUrl;document.getElementById("slipModalTitle").textContent=`${r.party} • #${r.p_no}`;document.getElementById("slipWaGroupName").value=getPartyGroupMap()[r.party]||"";c.toBlob(b=>{activeSlipBlob=b;},"image/png");document.getElementById("slipModal").style.display="flex";}
+function manualPhotoOnly(i){const r=recentOpenList[i];if(!r)return;const c=buildSlipCanvas(r);c.toBlob(async b=>{if(navigator.share&&b){try{const f=new File([b],`Pavati_${r.p_no}.png`,{type:"image/png"});if(!navigator.canShare||navigator.canShare({files:[f]})){await navigator.share({files:[f]});return;}}catch(e){}}const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download=`Pavati_${r.p_no}.png`;a.click();},"image/png");}
+function manualTextOnly(i){const r=recentOpenList[i];if(!r)return;const m=`*HANUMAN TRANSPORT*\nNo.: ${r.p_no} | Date: ${r.v_date}\nM/s.: ${r.party}\nToken: ${r.token}\nQuality: ${r.quality}\nBales: ${r.bale_no}\nTotal Bale: *${r.bales}*`;window.open(`https://wa.me/?text=${encodeURIComponent(m)}`,"_blank");}
+function sendSlipTextOnly(){activeSlipItem&&savePartyGroupName(activeSlipItem.party,document.getElementById("slipWaGroupName").value.trim());manualTextOnly(recentOpenList.indexOf(activeSlipItem));}
+function shareSlipPhotoOnly(){activeSlipItem&&savePartyGroupName(activeSlipItem.party,document.getElementById("slipWaGroupName").value.trim());manualPhotoOnly(recentOpenList.indexOf(activeSlipItem));}
+function escapeHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function clearForm(){["party","token","quality","bales","start_no","bale_no","than","press_name"].forEach(id=>document.getElementById(id).value="");applyNextSerialPno();}
+function submitEntry(){const apiUrl=(localStorage.getItem(STORAGE_URL_KEY)||"").trim(),isDo=entryMode==="DO",docLabel=isDo?"DO NO.":"Pavati No.",pnoVal=document.getElementById("p_no").value.trim();if(!pnoVal){setStatus(`${docLabel} zaroori hai!`,"#ffcccc");return;}if(isDuplicatePno(pnoVal)){alert(`Duplicate ${docLabel} "${pnoVal}"!`);return;}const totalBalesVal=parseInt(document.getElementById("bales").value,10)||0,payload={sync_id:"MOB-"+Date.now()+"-"+Math.random().toString(36).slice(2,6),entry_type:entryMode,v_date:document.getElementById("v_date").value.trim()||todayStr(),party:document.getElementById("party").value.trim(),p_no:pnoVal,token:document.getElementById("token").value.trim(),quality:document.getElementById("quality").value.trim(),bales:totalBalesVal,bale_no:document.getElementById("bale_no").value.trim(),than:document.getElementById("than").value.trim(),press_name:isDo?document.getElementById("press_name").value.trim():"",ok_bales:isDo?0:totalBalesVal,pending_bales:isDo?totalBalesVal:0,report_status:isDo?"PENDING":"OK"};if(!payload.party||!payload.bales||!payload.bale_no){setStatus("Party, Bales aur Bale No zaroori hai!","#ffcccc");return;}rememberMaster(payload.party,payload.token,payload.quality,payload.press_name,isDo?payload.than:"");prependStoredRecord(payload);enqueuePendingPayload(payload);clearForm();setStatus(`Saved ${docLabel} ${payload.p_no} (Syncing...)`,"#d4edda");if(apiUrl)fetch(apiUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}).then(r=>r.json()).then(j=>{if(j&&j.status==="ok"){savePendingQueue(getPendingQueue().filter(q=>q.sync_id!==payload.sync_id));setStatus(`Saved & Synced ${docLabel} ${payload.p_no}`,"#d4edda");}}).catch(()=>{});}
+document.getElementById("v_date").value=todayStr();document.getElementById("apiUrlInput").value=localStorage.getItem(STORAGE_URL_KEY)||"";setEntryMode("PAVATI");renderRecent();populateDashDropdowns();renderDashboard();populateDoPressDropdown();populateDoPartyDropdown();renderDoReportTab();pullFromCloud(true);
 </script>
 </body>
 </html>
